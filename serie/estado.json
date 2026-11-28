@@ -546,6 +546,48 @@
         "lido_em": "2026-11-28T15:14-03:00",
         "obs": "'Opção A' (@igaocs29hotmailcom, 28/11 12:19 BRT); 'Mantém a constância❤️' (@s.c.iago) é apoio, não voto"
       }
+    },
+    {
+      "n": 9,
+      "titulo": "Uma Runa Só",
+      "publicado_em": "2026-11-28",
+      "horario": "20h",
+      "media_id": "17937664134147456",
+      "video": "episodios/ep09.mp4",
+      "story_video": "episodios/ep09_story.mp4",
+      "historia": "episodios/ep09_historia.json",
+      "duracao_video_s": 62.0,
+      "duracao_com_anuncio_s": 68.8,
+      "motor": "3d",
+      "acabamento": "HyperFrames: cartão Seguir @tronoabissal nos últimos 4,5 s",
+      "escolha": {
+        "pergunta": "Os rosnados voltaram. E agora?",
+        "a": "Fica e luta",
+        "a_sub": "Fogo barato, mana no fim",
+        "b": "Foge com o Leif",
+        "b_sub": "Os rosnados vêm atrás"
+      },
+      "votos": null,
+      "vencedora": null,
+      "creditos_elevenlabs": 968,
+      "story_id": "18134951263876947",
+      "gancho": "Olha só: Ren desceu sozinho pro Abismo. Uma runa só.",
+      "formula": "#18 Abre na ação",
+      "nota_gancho": 94.8,
+      "ganchos_testados": {
+        "#27 E se...?": "E se você descesse no Abismo com uma runa só? (87,0)",
+        "#3 Ninguém te conta": "Ninguém te conta o que rosna no escuro do andar 1. (87,0)",
+        "#21 Começa no meio da frase": "...e o Ren desceu no Abismo com uma runa só. (55,4)"
+      },
+      "vozes": {
+        "narrador": "acdKA5HckGxoxxvy40dA",
+        "ren": "gzQG1wjdcAjdmmsny6Y8"
+      },
+      "mudancas_testadas": [
+        "gancho #18 partido em 2 frases curtas (1ª com ~2,5 s)",
+        "episódio mais curto (62 s) com revelação aos ~12 s"
+      ],
+      "legenda_1a_linha": "Ren desceu sozinho pro Abismo com uma runa só. O Leif tinha três e não conseguiu subir."
     }
   ],
   "promo": [
