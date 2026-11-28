@@ -1593,6 +1593,93 @@
           }
         },
         "notas": "Cache do Windsor atualizou. Ep8 com 3,1 h: 165 views (ep7 tinha 157 com 3,4 h), tempo médio 11,3 s (melhor desde o ep3), pulo 3 s 55%, 2 comentários. Parcial ep8: A 1 x B 0. Ep7 subiu para 188 views, pulo 3 s 58%. Ep6 chegou a 8 compartilhamentos. Seguidores 16. Sem disparo nem trava."
+      },
+      {
+        "data_hora": "2026-11-28T17:14-03:00",
+        "seguidores": 16,
+        "por_episodio": {
+          "1": {
+            "views": 338,
+            "alcance": 291,
+            "tempo_medio": 5.52,
+            "pulo_3s": 0.805,
+            "comentarios": 1,
+            "compart": 0,
+            "salvos": 1,
+            "curtidas": 5
+          },
+          "2": {
+            "views": 272,
+            "alcance": 245,
+            "tempo_medio": 28.84,
+            "pulo_3s": 0.476,
+            "comentarios": 0,
+            "compart": 0,
+            "salvos": 0,
+            "curtidas": 5
+          },
+          "3": {
+            "views": 215,
+            "alcance": 184,
+            "tempo_medio": 11.14,
+            "pulo_3s": 0.446,
+            "comentarios": 1,
+            "compart": 0,
+            "salvos": 0,
+            "curtidas": 4
+          },
+          "4": {
+            "views": 180,
+            "alcance": 160,
+            "tempo_medio": 9.83,
+            "pulo_3s": 0.503,
+            "comentarios": 0,
+            "compart": 0,
+            "salvos": 0,
+            "curtidas": 4
+          },
+          "5": {
+            "views": 311,
+            "alcance": 268,
+            "tempo_medio": 9.54,
+            "pulo_3s": 0.518,
+            "comentarios": 0,
+            "compart": 1,
+            "salvos": 0,
+            "curtidas": 7
+          },
+          "6": {
+            "views": 176,
+            "alcance": 142,
+            "tempo_medio": 9.15,
+            "pulo_3s": 0.531,
+            "comentarios": 1,
+            "compart": 8,
+            "salvos": 0,
+            "curtidas": 7
+          },
+          "7": {
+            "views": 188,
+            "alcance": 165,
+            "tempo_medio": 9.2,
+            "pulo_3s": 0.58,
+            "comentarios": 0,
+            "compart": 0,
+            "salvos": 0,
+            "curtidas": 4
+          },
+          "8": {
+            "views": 165,
+            "alcance": 145,
+            "tempo_medio": 11.28,
+            "pulo_3s": 0.55,
+            "comentarios": 2,
+            "compart": 1,
+            "salvos": 0,
+            "curtidas": 5
+          }
+        },
+        "notas": "Windsor no mesmo cache das 15h13 (sem atualização sob demanda): números idênticos. Ep8 165 views, parcial A 1 x B 0 (mesmo voto já anotado). Comentário novo de apoio no ep8 (s.c.iago, 'Mantém a constância') já estava no cache. Seguidores 16. Sem sinal novo."
       }
     ],
     "resumo_diario": [],
