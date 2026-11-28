@@ -6,13 +6,14 @@
   "estado_do_ren": {
     "etica": 1,
     "usou_arma_abissal": false,
-    "local": "Frostheim, vila viking (ep. 8)",
+    "local": "Mor'Drakath, andar 1 (túnel de Frostheim), com o Leif (ep. 9)",
     "inimigos": [
       "Kuroha e Kagegakure: Ren recusou a missão de matar o desertor; reputação local caiu e Kuroha o expulsou (ep. 5)"
     ],
     "aliados": [
       "Bjorn, líder de Frostheim: treina o Ren; viu que a mana exata dele é dom de runa (ep. 7)",
-      "Desertor (cunhado de Kuroha): ofereceu as sombras, mas o Ren foi para Frostheim; ficou na floresta (ep. 6)"
+      "Desertor (cunhado de Kuroha): ofereceu as sombras, mas o Ren foi para Frostheim; ficou na floresta (ep. 6)",
+      "Leif, filho de Bjorn: achado vivo no andar 1, sem força (ep. 9)"
     ],
     "itens": [
       "Túnica de mana (mais mana máxima, feitiço mais barato, nenhuma defesa)"
@@ -24,7 +25,8 @@
       "O desertor que caça Kuroha há dez anos diz que Kuroha também desertou e manda Ren perguntar como a esposa dele morreu (ep. 5)",
       "O desertor era irmão da esposa de Kuroha. Dez anos atrás, doze ninjas cercaram a casa de Kuroha; ele só carregou o filho e a esposa ficou para trás. A vila nunca soube (ep. 6)",
       "Leif, filho de Bjorn, correu sozinho para o túnel do Abismo com uma tocha há três dias e não voltou; ninguém em Frostheim teve coragem de descer atrás dele (ep. 7)",
-      "Foi o próprio Bjorn que mandou o Leif descer ('só volta quando for homem'). Leif está vivo no andar 1, mas a tocha está no fim (ep. 8)"
+      "Foi o próprio Bjorn que mandou o Leif descer ('só volta quando for homem'). Leif está vivo no andar 1, mas a tocha está no fim (ep. 8)",
+      "Leif tinha três runas e mesmo assim não conseguiu subir do andar 1; está vivo, mas sem força para andar sozinho (ep. 9)"
     ],
     "historico_etica": [
       {
@@ -68,6 +70,12 @@
         "escolha": "B",
         "etica": "mantém (1): treinou as runas antes de descer",
         "arma_abissal": false
+      },
+      {
+        "ep": 8,
+        "escolha": "A",
+        "etica": "mantém (1): desceu para salvar o Leif",
+        "arma_abissal": false
       }
     ],
     "habilidades": [
@@ -97,7 +105,7 @@
       },
       "vencedora": "B",
       "metricas": {
-        "coletado_em": "2026-11-28T15:14-03:00",
+        "coletado_em": "2026-11-28T19:35-03:00",
         "views": 338,
         "alcance": 291,
         "tempo_medio_s": 5.52,
@@ -141,7 +149,7 @@
       },
       "vencedora": "B",
       "metricas": {
-        "coletado_em": "2026-11-28T15:14-03:00",
+        "coletado_em": "2026-11-28T19:35-03:00",
         "views": 272,
         "alcance": 245,
         "tempo_medio_s": 28.84,
@@ -191,7 +199,7 @@
       },
       "vencedora": "A",
       "metricas": {
-        "coletado_em": "2026-11-28T15:14-03:00",
+        "coletado_em": "2026-11-28T19:35-03:00",
         "horas_no_ar": 22.7,
         "views": 215,
         "alcance": 184,
@@ -246,7 +254,7 @@
       },
       "vencedora": "A",
       "metricas": {
-        "coletado_em": "2026-11-28T15:14-03:00",
+        "coletado_em": "2026-11-28T19:35-03:00",
         "views": 180,
         "alcance": 160,
         "tempo_medio_s": 9.83,
@@ -300,7 +308,7 @@
       },
       "vencedora": "A",
       "metricas": {
-        "coletado_em": "2026-11-28T15:14-03:00",
+        "coletado_em": "2026-11-28T19:35-03:00",
         "views": 311,
         "alcance": 268,
         "tempo_medio_s": 9.54,
@@ -388,7 +396,7 @@
       },
       "refeito": "27/11 ~12h45: flashback na vila (ninja avança, Kuroha golpeia, ninja responde com fogo, aura protegendo o filho), sem ataques durante diálogo, sem teleporte",
       "metricas": {
-        "coletado_em": "2026-11-28T15:14-03:00",
+        "coletado_em": "2026-11-28T19:35-03:00",
         "views": 176,
         "alcance": 142,
         "tempo_medio_s": 9.15,
@@ -451,7 +459,7 @@
         "vida em jogo na escolha (Leif)"
       ],
       "metricas": {
-        "coletado_em": "2026-11-28T15:14-03:00",
+        "coletado_em": "2026-11-28T19:35-03:00",
         "views": 188,
         "alcance": 165,
         "tempo_medio_s": 9.2,
@@ -489,8 +497,12 @@
         "b": "Treina mais 3 dias",
         "b_sub": "Ren forte, a tocha apaga"
       },
-      "votos": null,
-      "vencedora": null,
+      "votos": {
+        "A": 1,
+        "B": 0,
+        "detalhe": "'Opção A' (@igaocs29hotmailcom, 28/11 12:19 BRT); 'Mantém a constância❤️' (@s.c.iago) é apoio, não voto"
+      },
+      "vencedora": "A",
       "creditos_elevenlabs": 1187,
       "story_id": "18157443658491579",
       "gancho": "Olha só: o pai mandou o Leif sozinho pro Abismo.",
@@ -511,7 +523,7 @@
       ],
       "legenda_1a_linha": "O pai mandou o Leif sozinho pro Abismo. E o Ren ficou treinando.",
       "metricas": {
-        "coletado_em": "2026-11-28T15:14-03:00",
+        "coletado_em": "2026-11-28T19:35-03:00",
         "views": 165,
         "alcance": 145,
         "tempo_medio_s": 11.28,

@@ -1,0 +1,254 @@
+{
+ "titulo": "Uma Runa Só",
+ "parte": 9,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "recap": {
+  "letra": "A",
+  "texto": "Descer agora"
+ },
+ "escolha": {
+  "pergunta": "Os rosnados voltaram. E agora?",
+  "a": "Fica e luta",
+  "a_sub": "Fogo barato, mana no fim",
+  "b": "Foge com o Leif",
+  "b_sub": "Os rosnados vêm atrás"
+ },
+ "elenco": {
+  "ren": {
+   "nome": "Ren",
+   "voz": "ren",
+   "corpo": "magro",
+   "altura": 1.65,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "preto",
+   "olhos": "castanho",
+   "roupa": "tunica",
+   "roupa_cor": "oliva",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "leif": {
+   "nome": "Leif",
+   "voz": "narrador",
+   "corpo": "magro",
+   "altura": 1.7,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "ruivo",
+   "olhos": "azul",
+   "roupa": "tunica",
+   "roupa_cor": "azul",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  }
+ },
+ "cenas": [
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.15,
+     "olhando": "direita",
+     "segura": "tocha"
+    },
+    {
+     "id": "leif",
+     "x": 0.82,
+     "olhando": "esquerda",
+     "segura": "tocha"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "Olha só: Ren desceu sozinho pro Abismo. Uma runa só.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "investida",
+       "dist": 0.3,
+       "em": 0.15
+      },
+      {
+       "id": "ren",
+       "tipo": "aura",
+       "cor": "dourado",
+       "palavra": "runa"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Vocês escolheram A. No andar 1, lá no fundo, estava o Leif.",
+     "acao": {
+      "id": "leif",
+      "tipo": "impacto",
+      "palavra": "Leif"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Vivo. Mas sem força pra ficar de pé.",
+     "acao": {
+      "id": "leif",
+      "tipo": "ofegante",
+      "palavra": "Vivo"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "E o Leif tinha três runas.",
+     "acao": {
+      "id": "leif",
+      "tipo": "aura",
+      "cor": "dourado",
+      "palavra": "três"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Três runas? E eu desci com uma? Cara, eu sou o tutorial.",
+     "expressao": "medo",
+     "pose": "bracos_abertos"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Aí, do escuro do andar 1, vieram os rosnados, primeiro um, depois dez.",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "palavra": "rosnados"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Muitos, e cada vez mais perto.",
+     "acao": {
+      "id": "leif",
+      "tipo": "impacto",
+      "palavra": "perto"
+     }
+    }
+   ]
+  },
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.5,
+     "olhando": "esquerda"
+    },
+    {
+     "id": "leif",
+     "x": 0.85,
+     "olhando": "esquerda",
+     "segura": "tocha"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "Ren não tem espada nem machado de Frostheim. Tem a túnica de mana.",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "azul",
+      "palavra": "túnica"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Então jogou uma bola de fogo no escuro.",
+     "acao": {
+      "id": "ren",
+      "tipo": "feitico",
+      "cor": "vermelho",
+      "palavra": "jogou"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Gastou quase nada.",
+     "acao": {
+      "id": "ren",
+      "tipo": "faisca",
+      "cor": "azul",
+      "palavra": "Gastou"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Jogou outra. E mais outra.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "feitico",
+       "cor": "vermelho",
+       "palavra": "outra"
+      },
+      {
+       "id": "ren",
+       "tipo": "feitico",
+       "cor": "vermelho",
+       "palavra": "mais"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Os rosnados pararam. Por um instante.",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "palavra": "pararam"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Gente, acho que eles foram chamar os amigos.",
+     "expressao": "medo",
+     "pose": "apontando"
+    },
+    {
+     "quem": "narrador",
+     "txt": "A mana do Ren está no fim. E o Leif não anda sozinho.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "ofegante",
+       "palavra": "fim"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "O que o Ren faz?",
+     "le_escolha": "pergunta"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Opção A: fica e luta no escuro.",
+     "le_escolha": "a"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Opção B: foge com o Leif, com os rosnados atrás.",
+     "le_escolha": "b"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Comenta A ou B, segue o perfil e manda pra quem curte RPG.",
+     "le_escolha": "comenta"
+    }
+   ]
+  }
+ ]
+}

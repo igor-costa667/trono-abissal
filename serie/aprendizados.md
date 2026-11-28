@@ -70,3 +70,12 @@ O que está funcionando e o que não está, episódio a episódio. A tarefa diá
 - Hipótese: o gancho de golpe genérico (ep. 7) segura menos que o segredo pessoal na 1ª frase (ep. 6). A revelação aos 13 s chegou tarde demais.
 - Mudança do ep. 8 (ajuste do monitor aplicado): gancho #18 com o segredo na 1ª frase, "Olha só: o pai mandou o Leif sozinho pro Abismo." (94,8, a maior nota da série até agora), com o Leif correndo com a tocha já aos 1,8 s, em flashback na aldeia. Segunda revelação aos ~37 s ("só o Leif tinha conseguido isso") e cliffhanger (Leif vivo, tocha no fim). Medir: pulo nos 3 s abaixo de 52,9% e compartilhamentos como no ep. 6.
 - Técnica: o faster-whisper novo quebra com caminho de arquivo (av 19: "metadata_errors"); passar o áudio como array numpy (como o kit e o produzir3d já fazem). No 3D, um `impacto` no Bjorn na abertura levou a câmera para ele e o Leif sumiu da tela; com só a investida do Leif na 1ª fala, ele aparece correndo.
+
+## 28/11 (rodada das 20h, ep. 9)
+- Números (Windsor em cache desde 15h14, iguais aos do monitor): ep. 8 com ~3 h medidas: 165 views, alcance 145, tempo médio 11,3 s (16% de 70,8 s, o melhor desde o ep. 3), pulo nos 3 s 55% (ep. 7: 58%; ep. 6: 53,1%), 1 compartilhamento, 5 curtidas, 2 comentários (1 voto). Ep. 6 segue o mais compartilhado (8). Seguidores: 16 (sem mudança desde 26/11). Faltam 99.984 em 13 dias: 7.691,1 por dia; ritmo real: 0 por dia.
+- Anúncio do curso: segue sem derrubar nada (ep. 1 sem anúncio: 5,5 s de tempo médio; eps. 2 a 8 com anúncio: 9,2 a 28,8 s).
+- Votação do ep. 8: 1 voto, A (descer agora). O público decidiu.
+- Hipótese: o gancho com segredo (94,8) segurou um pouco mais (tempo médio 11,3 s), mas o pulo nos 3 s quase não mudou (55%). A 1ª frase do ep. 8 durava ~4 s; quem pula sai antes de ouvir o segredo inteiro.
+- Mudanças do ep. 9: (1) gancho #18 partido em duas frases curtas, a 1ª com ~2,5 s ("Olha só: Ren desceu sozinho pro Abismo. Uma runa só.", nota 94,8); (2) episódio mais curto, 62 s de história (ep. 8: 70,8 s), com a revelação aos ~12 s ("o Leif tinha três runas") e a ameaça aos ~19 s. Medir: pulo nos 3 s abaixo de 55% e tempo médio acima de 11,3 s.
+- Roteiro: o andar 1 tem bichos corrompidos (lore), mas o motor 3D não tem bichos; o perigo ficou só no som ("rosnados") e nas bolas de fogo jogadas no escuro, sem alvo na tela.
+- Técnica: o montar_historia separou as 18 falas certinhas sem precisar colar silêncio (o narrador desta vez fez pausas maiores entre as frases).
