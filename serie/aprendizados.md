@@ -79,3 +79,13 @@ O que está funcionando e o que não está, episódio a episódio. A tarefa diá
 - Mudanças do ep. 9: (1) gancho #18 partido em duas frases curtas, a 1ª com ~2,5 s ("Olha só: Ren desceu sozinho pro Abismo. Uma runa só.", nota 94,8); (2) episódio mais curto, 62 s de história (ep. 8: 70,8 s), com a revelação aos ~12 s ("o Leif tinha três runas") e a ameaça aos ~19 s. Medir: pulo nos 3 s abaixo de 55% e tempo médio acima de 11,3 s.
 - Roteiro: o andar 1 tem bichos corrompidos (lore), mas o motor 3D não tem bichos; o perigo ficou só no som ("rosnados") e nas bolas de fogo jogadas no escuro, sem alvo na tela.
 - Técnica: o montar_historia separou as 18 falas certinhas sem precisar colar silêncio (o narrador desta vez fez pausas maiores entre as frases).
+
+## 02/12 (rodada das 20h, ep. 10)
+- Pausa: nenhum episódio nem monitor rodou de 29/11 a 01/12 (último commit 28/11 21h). O ep. 9 ficou 4 dias sozinho no ar.
+- Números (Windsor, 02/12): ep. 9 com ~4 dias: 233 views, alcance 210, tempo médio 7,1 s (11% de 62 s, o pior desde o ep. 1), pulo nos 3 s 61,8% (o pior desde o ep. 1), 0 compartilhamento, 7 curtidas, 2 comentários (2 votos). Ep. 8: 196 views, 9,9 s, 56,5%, 1 compart. Ep. 6 segue o mais compartilhado (8). Seguidores: 18 (16 em 28/11). Faltam 99.982 em 9 dias: 11.109,1 por dia; ritmo real: 0,5 por dia (+2 em 4 dias).
+- Pulo nos 3 s subindo desde o ep. 5, sempre com "Olha só:" (#18): 51,8% → 53,6% → 58,6% → 56,5% → 61,8%. O menor pulo da série foi o #3 "Ninguém te conta" no ep. 3 (44,4%).
+- Votação do ep. 9: empate 1 x 1 (A @regianecosta969, B @igaocs29hotmailcom). O destino seguiu a lore: B, fugir com o Leif (crescer antes de descer; mana no fim).
+- Hipótese: a abertura "Olha só:" cansou (5 episódios seguidos). Quem já viu um episódio reconhece e pula.
+- Mudança do ep. 10 (só uma): gancho #27 E se...? com o drama pessoal na 1ª frase, "E se seu pai te mandasse pro Abismo?" (81,4; ~1,9 s). Mantidos: ~59 s de história, confronto pessoal (Leif x Bjorn) e um segredo novo no fim (a forja do andar 8, ficha da temporada). Medir: pulo nos 3 s abaixo de 56,5% e tempo médio acima de 9,9 s.
+- Leif ganhou voz própria: Will - Dynamic Voiceover (0YziWIrqiRTHCxeg1lyc).
+- Técnica: silêncio de 0,6 s colado entre as falas usando os tempos de palavra que o próprio ElevenLabs devolve (campo `words` do creative_get_flow_run_status), no ponto mais silencioso a ±0,15 s; o montar_historia separou as 19 falas de primeira. "Deu as costas" virou investida do Leif para longe do pai (o motor não vira o personagem no meio da cena).

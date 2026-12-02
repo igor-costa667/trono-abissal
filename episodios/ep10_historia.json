@@ -1,0 +1,288 @@
+{
+ "titulo": "O Segredo do Bjorn",
+ "parte": 10,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "recap": {
+  "letra": "B",
+  "texto": "Fugir com o Leif"
+ },
+ "escolha": {
+  "pergunta": "O segredo do Bjorn. E agora?",
+  "a": "Vai atrás da forja",
+  "a_sub": "Poder rápido, preço escuro",
+  "b": "Fica e ganha a 2ª runa",
+  "b_sub": "Mais lento, mas limpo"
+ },
+ "elenco": {
+  "ren": {
+   "nome": "Ren",
+   "voz": "ren",
+   "corpo": "magro",
+   "altura": 1.65,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "preto",
+   "olhos": "castanho",
+   "roupa": "tunica",
+   "roupa_cor": "oliva",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "leif": {
+   "nome": "Leif",
+   "voz": "leif",
+   "corpo": "magro",
+   "altura": 1.7,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "ruivo",
+   "olhos": "azul",
+   "roupa": "tunica",
+   "roupa_cor": "azul",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "bjorn": {
+   "nome": "Bjorn",
+   "voz": "bjorn",
+   "corpo": "forte",
+   "altura": 1.95,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "ruivo",
+   "barba": "longa",
+   "olhos": "azul",
+   "roupa": "tunica",
+   "roupa_cor": "marrom",
+   "baixo": "calca",
+   "baixo_cor": "cinza"
+  }
+ },
+ "cenas": [
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.15,
+     "olhando": "direita"
+    },
+    {
+     "id": "leif",
+     "x": 0.42,
+     "olhando": "direita",
+     "segura": "tocha"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "E se seu pai te mandasse pro Abismo?",
+     "acao": [
+      {
+       "id": "leif",
+       "tipo": "impacto",
+       "em": 0.1
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Deu empate nos votos. O destino escolheu B: fugir.",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "palavra": "fugir"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Ren e o Leif correram pro túnel de Frostheim.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "investida",
+       "dist": 0.18,
+       "palavra": "correram"
+      },
+      {
+       "id": "leif",
+       "tipo": "investida",
+       "dist": 0.18,
+       "palavra": "correram"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "O Leif caiu.",
+     "acao": {
+      "id": "leif",
+      "tipo": "queda",
+      "palavra": "caiu"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "E os rosnados, logo atrás.",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "palavra": "rosnados"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Levanta, Leif! Eu não tenho mana pra dois!",
+     "expressao": "medo",
+     "pose": "apontando"
+    }
+   ]
+  },
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.62,
+     "olhando": "esquerda"
+    },
+    {
+     "id": "leif",
+     "x": 0.88,
+     "olhando": "esquerda",
+     "segura": "tocha"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "Ren jogou a última bola de fogo no escuro.",
+     "acao": {
+      "id": "ren",
+      "tipo": "feitico",
+      "cor": "vermelho",
+      "palavra": "jogou"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "E o túnel ficou quieto.",
+     "acao": {
+      "id": "ren",
+      "tipo": "ofegante",
+      "palavra": "quieto"
+     }
+    }
+   ]
+  },
+  {
+   "cenario": "aldeia",
+   "luz": "dia",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.15,
+     "olhando": "direita"
+    },
+    {
+     "id": "leif",
+     "x": 0.45,
+     "olhando": "esquerda"
+    },
+    {
+     "id": "bjorn",
+     "x": 0.85,
+     "olhando": "esquerda"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "Em Frostheim, o Bjorn correu até o filho.",
+     "acao": {
+      "id": "bjorn",
+      "tipo": "investida",
+      "dist": 0.12,
+      "palavra": "correu"
+     }
+    },
+    {
+     "quem": "leif",
+     "txt": "Você me mandou morrer, pai.",
+     "expressao": "raiva"
+    },
+    {
+     "quem": "bjorn",
+     "txt": "Eu mandei você virar homem.",
+     "expressao": "raiva"
+    },
+    {
+     "quem": "narrador",
+     "txt": "O Leif deu as costas. E o Bjorn olhou pro Ren.",
+     "acao": [
+      {
+       "id": "leif",
+       "tipo": "investida",
+       "dist": 0.1,
+       "palavra": "costas"
+      },
+      {
+       "id": "bjorn",
+       "tipo": "impacto",
+       "palavra": "Ren"
+      }
+     ]
+    },
+    {
+     "quem": "bjorn",
+     "txt": "Você trouxe meu filho. Te devo um segredo."
+    },
+    {
+     "quem": "narrador",
+     "txt": "No andar 8 do castelo, existe uma forja. Com armas de poder rápido.",
+     "acao": {
+      "id": "bjorn",
+      "tipo": "impacto",
+      "palavra": "forja"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Mas a segunda runa de Frostheim também espera o Ren.",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "dourado",
+      "palavra": "runa"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O que o Ren faz?",
+     "le_escolha": "pergunta"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Opção A: vai atrás da forja do andar 8.",
+     "le_escolha": "a"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Opção B: fica e ganha a segunda runa.",
+     "le_escolha": "b"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Comenta A ou B, segue o perfil e manda pra quem curte RPG.",
+     "le_escolha": "comenta"
+    }
+   ]
+  }
+ ]
+}
