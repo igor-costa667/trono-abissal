@@ -611,6 +611,49 @@
     "comentarios": 2,
     "obs": "leitura de 02/12 (Windsor)"
    }
+  },
+  {
+   "n": 10,
+   "titulo": "O Segredo do Bjorn",
+   "publicado_em": "2026-12-02",
+   "horario": "20h",
+   "media_id": "18353224678281297",
+   "video": "episodios/ep10.mp4",
+   "story_video": "episodios/ep10_story.mp4",
+   "historia": "episodios/ep10_historia.json",
+   "duracao_video_s": 58.6,
+   "duracao_com_anuncio_s": 65.3,
+   "motor": "3d",
+   "acabamento": "HyperFrames: cartão Seguir @tronoabissal nos últimos 4,5 s",
+   "escolha": {
+    "pergunta": "O segredo do Bjorn. E agora?",
+    "a": "Vai atrás da forja",
+    "a_sub": "Poder rápido, preço escuro",
+    "b": "Fica e ganha a 2ª runa",
+    "b_sub": "Mais lento, mas limpo"
+   },
+   "votos": null,
+   "vencedora": null,
+   "creditos_elevenlabs": 1226,
+   "story_id": "18115340528631165",
+   "gancho": "E se seu pai te mandasse pro Abismo?",
+   "formula": "#27 E se...?",
+   "nota_gancho": 81.4,
+   "ganchos_testados": {
+    "#3 Ninguém te conta": "Ninguém te conta o que o Leif disse pro pai. (81,4)",
+    "#18 Abre na ação": "Olha só: o Leif voltou. E foi direto no pai. (80,2)",
+    "#21 Começa no meio da frase": "...e o Leif voltou vivo, só pra encarar o pai. (56,0)"
+   },
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8",
+    "leif": "0YziWIrqiRTHCxeg1lyc (Will)",
+    "bjorn": "H6CTgG0uZDmiNsMwijeo (Neto)"
+   },
+   "mudancas_testadas": [
+    "gancho #27 E se...? no lugar do 'Olha só:' (#18), que vinha subindo o pulo nos 3 s desde o ep. 5"
+   ],
+   "legenda_1a_linha": "E se seu pai te mandasse pro Abismo? O Leif voltou vivo e disse tudo na cara do Bjorn."
   }
  ],
  "promo": [
