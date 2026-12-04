@@ -89,3 +89,13 @@ O que está funcionando e o que não está, episódio a episódio. A tarefa diá
 - Mudança do ep. 10 (só uma): gancho #27 E se...? com o drama pessoal na 1ª frase, "E se seu pai te mandasse pro Abismo?" (81,4; ~1,9 s). Mantidos: ~59 s de história, confronto pessoal (Leif x Bjorn) e um segredo novo no fim (a forja do andar 8, ficha da temporada). Medir: pulo nos 3 s abaixo de 56,5% e tempo médio acima de 9,9 s.
 - Leif ganhou voz própria: Will - Dynamic Voiceover (0YziWIrqiRTHCxeg1lyc).
 - Técnica: silêncio de 0,6 s colado entre as falas usando os tempos de palavra que o próprio ElevenLabs devolve (campo `words` do creative_get_flow_run_status), no ponto mais silencioso a ±0,15 s; o montar_historia separou as 19 falas de primeira. "Deu as costas" virou investida do Leif para longe do pai (o motor não vira o personagem no meio da cena).
+
+## 04/12 (rodada das 12h, ep. 11)
+- Pausa de novo: nenhuma rodada (episódio nem monitor) em 03/12. O ep. 10 ficou ~1,6 dia sozinho no ar.
+- Números (Windsor, cache, 04/12): ep. 10: 205 views, alcance 175, tempo médio 9,8 s (15% de 65,3 s; ep. 9: 7,1 s), pulo nos 3 s 55,9% (ep. 9: 61,8%), 0 compartilhamento, 7 curtidas, 1 comentário (1 voto). Ep. 6 segue o mais compartilhado (8). Seguidores: 18 (igual a 02/12). Faltam 99.982 em 7 dias: 14.283,1 por dia; ritmo real: 0 por dia desde 02/12 (0,25 por dia desde 26/11).
+- O #27 E se...? no lugar do "Olha só:" baixou o pulo nos 3 s em 5,9 pontos e subiu o tempo médio em 2,7 s. Mantido.
+- Anúncio do curso: segue sem sinal de derrubar nada (ep. 1 sem anúncio: 5,5 s; eps. 2 a 10 com anúncio: 7,1 a 28,8 s).
+- Votação do ep. 10: 1 voto, A (ir atrás da forja, @plhx01). O público decidiu. Ética mantém (1): ainda não pegou arma abissal.
+- Hipótese: cada pessoa que comenta precisa ver que o voto dela mudou a história; isso pode puxar mais comentários.
+- Mudança do ep. 11 (só uma): o narrador diz aos ~3 s "Um voto só decidiu." e a legenda agradece o votante pelo nome. Mantidos: #27 E se...? ("E se uma espada deixasse seus olhos vermelhos?", 81,4; ~2,4 s), ~51 s de história, segredo/ameaça nova (o Vorgath no caminho). Medir: comentários por view acima do ep. 10 (1/205) e pulo nos 3 s até 55,9%.
+- Técnica: o Whisper "small" do montar_historia parou de transcrever no meio do áudio do narrador (perdeu as 5 últimas frases) e deslocou as falas da cena 2. Com `WHISPER_MODELO=base` (ou medium) as 13 falas saíram certas. Conferir sempre a lista de falas × trechos antes do render.

@@ -1,0 +1,259 @@
+{
+ "titulo": "O Caminho da Forja",
+ "parte": 11,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "recap": {
+  "letra": "A",
+  "texto": "Ir atrás da forja"
+ },
+ "escolha": {
+  "pergunta": "O Vorgath no caminho. E agora?",
+  "a": "Desce direto pro andar 5",
+  "a_sub": "Forja perto, risco total",
+  "b": "Caça no andar 2 antes",
+  "b_sub": "Ren cresce, o uivo espera"
+ },
+ "elenco": {
+  "ren": {
+   "nome": "Ren",
+   "voz": "ren",
+   "corpo": "magro",
+   "altura": 1.65,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "preto",
+   "olhos": "castanho",
+   "roupa": "tunica",
+   "roupa_cor": "oliva",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "leif": {
+   "nome": "Leif",
+   "voz": "leif",
+   "corpo": "magro",
+   "altura": 1.7,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "ruivo",
+   "olhos": "azul",
+   "roupa": "tunica",
+   "roupa_cor": "azul",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "bjorn": {
+   "nome": "Bjorn",
+   "voz": "bjorn",
+   "corpo": "forte",
+   "altura": 1.95,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "ruivo",
+   "barba": "longa",
+   "olhos": "azul",
+   "roupa": "tunica",
+   "roupa_cor": "marrom",
+   "baixo": "calca",
+   "baixo_cor": "cinza"
+  }
+ },
+ "cenas": [
+  {
+   "cenario": "aldeia",
+   "luz": "dia",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.15,
+     "olhando": "direita"
+    },
+    {
+     "id": "leif",
+     "x": 0.45,
+     "olhando": "esquerda"
+    },
+    {
+     "id": "bjorn",
+     "x": 0.85,
+     "olhando": "esquerda",
+     "segura": "machado"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "E se uma espada deixasse seus olhos vermelhos?",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "aura",
+       "cor": "roxo",
+       "em": 0.1
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Um voto só decidiu. Vocês escolheram A: a forja.",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "palavra": "forja"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Bjorn, eu vou pro andar 8.",
+     "expressao": "determinado",
+     "pose": "apontando"
+    },
+    {
+     "quem": "bjorn",
+     "txt": "Pra chegar no 8, você passa pelo Vorgath. O lobo do andar 5.",
+     "expressao": "serio"
+    },
+    {
+     "quem": "narrador",
+     "txt": "E quem pega arma de lá não volta o mesmo.",
+     "acao": {
+      "id": "bjorn",
+      "tipo": "impacto",
+      "palavra": "arma"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O Leif correu pro lado do Ren.",
+     "acao": {
+      "id": "leif",
+      "tipo": "investida",
+      "dist": 0.07,
+      "palavra": "correu"
+     }
+    },
+    {
+     "quem": "leif",
+     "txt": "Eu vou junto. Eu conheço o túnel.",
+     "expressao": "determinado"
+    }
+   ]
+  },
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.15,
+     "olhando": "direita"
+    },
+    {
+     "id": "leif",
+     "x": 0.45,
+     "olhando": "direita",
+     "segura": "tocha"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "No túnel, o Ren jogou fogo no escuro. De novo e de novo.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "feitico",
+       "cor": "vermelho",
+       "palavra": "jogou"
+      },
+      {
+       "id": "ren",
+       "tipo": "feitico",
+       "cor": "vermelho",
+       "palavra": "novo"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Mana cresce com o uso. E a dele cresceu.",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "azul",
+      "palavra": "cresceu"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Eles desceram pro andar dois.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "investida",
+       "dist": 0.15,
+       "palavra": "desceram"
+      },
+      {
+       "id": "leif",
+       "tipo": "investida",
+       "dist": 0.15,
+       "palavra": "desceram"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Lá embaixo, um uivo fez a terra tremer.",
+     "acao": {
+      "id": "leif",
+      "tipo": "impacto",
+      "palavra": "uivo"
+     }
+    },
+    {
+     "quem": "leif",
+     "txt": "Isso veio do andar 5. É o Vorgath.",
+     "expressao": "medo"
+    },
+    {
+     "quem": "ren",
+     "txt": "Três andares longe, e eu já tô tremendo.",
+     "expressao": "medo"
+    },
+    {
+     "quem": "narrador",
+     "txt": "A forja fica depois dele.",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "palavra": "forja"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O que o Ren faz?",
+     "le_escolha": "pergunta"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Opção A: desce direto e enfrenta o Vorgath.",
+     "le_escolha": "a"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Opção B: caça no andar dois antes.",
+     "le_escolha": "b"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Comenta A ou B, segue o perfil e manda pra quem curte RPG.",
+     "le_escolha": "comenta"
+    }
+   ]
+  }
+ ]
+}
