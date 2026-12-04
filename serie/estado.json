@@ -683,7 +683,53 @@
     "curtidas": 7,
     "comentarios": 1,
     "obs": "leitura de 04/12 (Windsor, cache)"
-   }
+   },
+   "link": "https://www.instagram.com/reel/Dgdq8LABrBZ/"
+  },
+  {
+   "n": 11,
+   "titulo": "O Caminho da Forja",
+   "publicado_em": "2026-12-04",
+   "horario": "12h",
+   "media_id": "18102793892096168",
+   "video": "episodios/ep11.mp4",
+   "story_video": "episodios/ep11_story.mp4",
+   "historia": "episodios/ep11_historia.json",
+   "duracao_video_s": 56.8,
+   "duracao_com_anuncio_s": 63.5,
+   "motor": "3d",
+   "acabamento": "HyperFrames: cartão Seguir @tronoabissal nos últimos 4,5 s",
+   "escolha": {
+    "pergunta": "O Vorgath no caminho. E agora?",
+    "a": "Desce direto pro andar 5",
+    "a_sub": "Forja perto, risco total",
+    "b": "Caça no andar 2 antes",
+    "b_sub": "Ren cresce, o uivo espera"
+   },
+   "votos": null,
+   "vencedora": null,
+   "creditos_elevenlabs": 1088,
+   "story_id": "18143750059622301",
+   "gancho": "E se uma espada deixasse seus olhos vermelhos?",
+   "formula": "#27 E se...?",
+   "nota_gancho": 81.4,
+   "ganchos_testados": {
+    "#3 Ninguém te conta": "Ninguém te conta o que tem no andar 8 do Abismo. (84,4)",
+    "#18 Abre na ação": "Olha só: Ren foi atrás da arma amaldiçoada. (80,2)",
+    "#21 Começa no meio da frase": "...e o Ren escolheu a forja amaldiçoada. (39,2)",
+    "#27 E se...? (mais longo)": "E se uma espada do Abismo te deixasse com olhos vermelhos? (84,4; passou de 3 s)"
+   },
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8",
+    "leif": "0YziWIrqiRTHCxeg1lyc (Will)",
+    "bjorn": "H6CTgG0uZDmiNsMwijeo (Neto)"
+   },
+   "mudancas_testadas": [
+    "narrador diz 'Um voto só decidiu.' aos ~3 s e a legenda agradece o votante (@plhx01) pelo nome"
+   ],
+   "legenda_1a_linha": "E se uma espada deixasse seus olhos vermelhos? O Ren foi atrás da forja amaldiçoada do Abismo.",
+   "link": "https://www.instagram.com/reel/Dgh_ASqIPpu/"
   }
  ],
  "promo": [
