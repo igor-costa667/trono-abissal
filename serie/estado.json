@@ -754,6 +754,50 @@
     "comentarios": 0,
     "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    }
+  },
+  {
+   "n": 12,
+   "titulo": "A Caçada no Andar 2",
+   "publicado_em": "2026-12-04",
+   "horario": "20h",
+   "media_id": "17947337787377789",
+   "video": "episodios/ep12.mp4",
+   "story_video": "episodios/ep12_story.mp4",
+   "historia": "episodios/ep12_historia.json",
+   "duracao_video_s": 61.9,
+   "duracao_com_anuncio_s": 68.6,
+   "motor": "3d",
+   "acabamento": "HyperFrames: cartão Seguir @tronoabissal nos últimos 4,5 s",
+   "escolha": {
+    "pergunta": "O Leif quer a forja. E agora?",
+    "a": "Leva o Leif junto",
+    "a_sub": "Dois contra o lobo",
+    "b": "Manda o Leif pra casa",
+    "b_sub": "Leif salvo, Ren sozinho"
+   },
+   "votos": null,
+   "vencedora": null,
+   "creditos_elevenlabs": 1217,
+   "story_id": "18150898816587113",
+   "gancho": "E se seu amigo quisesse uma espada maldita?",
+   "formula": "#27 E se...?",
+   "nota_gancho": 81.4,
+   "ganchos_testados": {
+    "#3 Ninguém te conta": "Ninguém te conta por que o Leif desceu da primeira vez. (84,4)",
+    "#18 Abre na ação": "Olha o fogo: o Ren jogou no escuro, e algo rosnou. (80,2)",
+    "#21 Começa no meio da frase": "...e o Leif quer a mesma arma que o Ren. (42,2)",
+    "#27 E se...? (mais longo)": "E se seu amigo quisesse a arma do andar 8? (81,4; passou de 3 s)"
+   },
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8",
+    "leif": "0YziWIrqiRTHCxeg1lyc (Will)"
+   },
+   "mudancas_testadas": [
+    "dilema pessoal sobre o Leif (levar ou mandar para casa) no lugar de um dilema só de caminho"
+   ],
+   "legenda_1a_linha": "E se seu amigo quisesse uma espada maldita? O Leif contou por que desceu ao Abismo da primeira vez.",
+   "link": "https://www.instagram.com/reel/Dgi0YOOg3Wc/"
   }
  ],
  "promo": [
