@@ -6,7 +6,7 @@
  "estado_do_ren": {
   "etica": 1,
   "usou_arma_abissal": false,
-  "local": "Mor'Drakath, andar 2, com o Leif, a caminho da forja do andar 8 (ep. 11)",
+  "local": "Mor'Drakath, andar 2, caçando com o Leif antes de descer ao andar 5 (ep. 12)",
   "inimigos": [
    "Kuroha e Kagegakure: Ren recusou a missão de matar o desertor; reputação local caiu e Kuroha o expulsou (ep. 5)"
   ],
@@ -28,7 +28,8 @@
    "Foi o próprio Bjorn que mandou o Leif descer ('só volta quando for homem'). Leif está vivo no andar 1, mas a tocha está no fim (ep. 8)",
    "Leif tinha três runas e mesmo assim não conseguiu subir do andar 1; está vivo, mas sem força para andar sozinho (ep. 9)",
    "Bjorn, em dívida, contou a lenda da forja do andar 8 do castelo: armas de poder rápido (ep. 10)",
-   "Bjorn avisou: para chegar ao andar 8, é preciso passar pelo Vorgath, o lobo do andar 5; quem pega arma da forja não volta o mesmo. Um uivo do Vorgath chegou até o andar 2 (ep. 11)"
+   "Bjorn avisou: para chegar ao andar 8, é preciso passar pelo Vorgath, o lobo do andar 5; quem pega arma da forja não volta o mesmo. Um uivo do Vorgath chegou até o andar 2 (ep. 11)",
+   "Leif confessou que da primeira vez desceu ao Abismo pela forja: quer uma arma do andar 8 para o pai respeitá-lo (ep. 12)"
   ],
   "historico_etica": [
    {
@@ -90,11 +91,18 @@
     "escolha": "A",
     "etica": "mantém (1): foi atrás da forja, mas ainda não pegou nenhuma arma abissal",
     "arma_abissal": false
+   },
+   {
+    "ep": 11,
+    "escolha": "B",
+    "etica": "mantém (1): caçou no andar 2 antes de descer (sem voto, destino pela lore)",
+    "arma_abissal": false
    }
   ],
   "habilidades": [
    "Primeira runa de Frostheim (dourada, no braço): só o Leif tinha conseguido isso na vila (ep. 8)",
-   "Mana cresce com o uso: a bola de fogo do Ren ficou mais forte treinando no túnel (ep. 11)"
+   "Mana cresce com o uso: a bola de fogo do Ren ficou mais forte treinando no túnel (ep. 11)",
+   "Caçando no andar 2 com o Leif, a bola de fogo do Ren ficou maior (ep. 12)"
   ]
  },
  "episodios": [
@@ -120,21 +128,20 @@
    },
    "vencedora": "B",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 338,
     "alcance": 291,
-    "tempo_medio_s": 5.52,
+    "tempo_medio_s": 5.5,
+    "tempo_medio": 5.5,
     "skip_rate": 0.805,
+    "pulo_3s": 0.805,
     "compartilhamentos": 0,
+    "compart": 0,
     "salvamentos": 1,
+    "salvos": 1,
     "curtidas": 5,
     "comentarios": 1,
-    "duracao_video_s": 59.5,
-    "tempo_medio": 5.52,
-    "pulo_3s": 0.805,
-    "compart": 0,
-    "salvos": 1,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    },
    "creditos_elevenlabs": 968,
    "story_id": "18159285514517251"
@@ -164,21 +171,20 @@
    },
    "vencedora": "B",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 272,
     "alcance": 245,
-    "tempo_medio_s": 28.84,
+    "tempo_medio_s": 28.8,
+    "tempo_medio": 28.8,
     "skip_rate": 0.476,
+    "pulo_3s": 0.476,
     "compartilhamentos": 0,
+    "compart": 0,
     "salvamentos": 0,
+    "salvos": 0,
     "curtidas": 5,
     "comentarios": 0,
-    "duracao_video_s": 69.0,
-    "tempo_medio": 28.84,
-    "pulo_3s": 0.476,
-    "compart": 0,
-    "salvos": 0,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    },
    "creditos_elevenlabs": 1049,
    "story_id": "18320978512304307",
@@ -214,21 +220,20 @@
    },
    "vencedora": "A",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 216,
     "alcance": 185,
     "tempo_medio_s": 11.1,
+    "tempo_medio": 11.1,
     "skip_rate": 0.444,
+    "pulo_3s": 0.444,
     "compartilhamentos": 0,
+    "compart": 0,
     "salvamentos": 0,
+    "salvos": 0,
     "curtidas": 4,
     "comentarios": 1,
-    "duracao_video_s": 76.6,
-    "tempo_medio": 11.1,
-    "pulo_3s": 0.444,
-    "compart": 0,
-    "salvos": 0,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    },
    "creditos_elevenlabs": 1067,
    "story_id": "17997263322055541",
@@ -268,21 +273,20 @@
    },
    "vencedora": "A",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 180,
     "alcance": 160,
-    "tempo_medio_s": 9.83,
+    "tempo_medio_s": 9.8,
+    "tempo_medio": 9.8,
     "skip_rate": 0.503,
+    "pulo_3s": 0.503,
     "compartilhamentos": 0,
+    "compart": 0,
     "salvamentos": 0,
+    "salvos": 0,
     "curtidas": 4,
     "comentarios": 0,
-    "duracao_video_s": 69.5,
-    "tempo_medio": 9.83,
-    "pulo_3s": 0.503,
-    "compart": 0,
-    "salvos": 0,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    },
    "creditos_elevenlabs": 972,
    "story_id": "17916908889560503",
@@ -321,21 +325,20 @@
    },
    "vencedora": "A",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 311,
     "alcance": 268,
-    "tempo_medio_s": 9.54,
+    "tempo_medio_s": 9.5,
+    "tempo_medio": 9.5,
     "skip_rate": 0.518,
+    "pulo_3s": 0.518,
     "compartilhamentos": 1,
+    "compart": 1,
     "salvamentos": 0,
+    "salvos": 0,
     "curtidas": 7,
     "comentarios": 0,
-    "duracao_video_s": 64.5,
-    "tempo_medio": 9.54,
-    "pulo_3s": 0.518,
-    "compart": 1,
-    "salvos": 0,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    },
    "creditos_elevenlabs": 1066,
    "story_id": "18097178375485587",
@@ -408,20 +411,20 @@
    },
    "refeito": "27/11 ~12h45: flashback na vila (ninja avança, Kuroha golpeia, ninja responde com fogo, aura protegendo o filho), sem ataques durante diálogo, sem teleporte",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 183,
     "alcance": 149,
     "tempo_medio_s": 8.9,
+    "tempo_medio": 8.9,
     "skip_rate": 0.532,
+    "pulo_3s": 0.532,
     "compartilhamentos": 8,
+    "compart": 8,
     "salvamentos": 0,
+    "salvos": 0,
     "curtidas": 8,
     "comentarios": 1,
-    "tempo_medio": 8.9,
-    "pulo_3s": 0.532,
-    "compart": 8,
-    "salvos": 0,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    }
   },
   {
@@ -470,21 +473,20 @@
     "vida em jogo na escolha (Leif)"
    ],
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 201,
     "alcance": 176,
-    "tempo_medio_s": 8.92,
+    "tempo_medio_s": 8.9,
+    "tempo_medio": 8.9,
     "skip_rate": 0.586,
+    "pulo_3s": 0.586,
     "compartilhamentos": 0,
+    "compart": 0,
     "salvamentos": 0,
+    "salvos": 0,
     "curtidas": 5,
     "comentarios": 0,
-    "duracao_video_s": 62.8,
-    "tempo_medio": 8.92,
-    "pulo_3s": 0.586,
-    "compart": 0,
-    "salvos": 0,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    }
   },
   {
@@ -533,11 +535,11 @@
    ],
    "legenda_1a_linha": "O pai mandou o Leif sozinho pro Abismo. E o Ren ficou treinando.",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 196,
     "alcance": 170,
-    "tempo_medio_s": 9.87,
-    "tempo_medio": 9.87,
+    "tempo_medio_s": 9.9,
+    "tempo_medio": 9.9,
     "skip_rate": 0.565,
     "pulo_3s": 0.565,
     "compartilhamentos": 1,
@@ -546,7 +548,7 @@
     "salvos": 0,
     "curtidas": 6,
     "comentarios": 2,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    },
    "votos_parcial": {
     "A": 1,
@@ -604,11 +606,11 @@
    ],
    "legenda_1a_linha": "Ren desceu sozinho pro Abismo com uma runa só. O Leif tinha três e não conseguiu subir.",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 233,
     "alcance": 210,
-    "tempo_medio_s": 7.13,
-    "tempo_medio": 7.13,
+    "tempo_medio_s": 7.1,
+    "tempo_medio": 7.1,
     "skip_rate": 0.618,
     "pulo_3s": 0.618,
     "compartilhamentos": 0,
@@ -617,7 +619,7 @@
     "salvos": 0,
     "curtidas": 7,
     "comentarios": 2,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    }
   },
   {
@@ -669,11 +671,11 @@
    ],
    "legenda_1a_linha": "E se seu pai te mandasse pro Abismo? O Leif voltou vivo e disse tudo na cara do Bjorn.",
    "metricas": {
-    "coletado_em": "2026-12-04T11:45-03:00",
+    "coletado_em": "2026-12-04T19:35-03:00",
     "views": 205,
     "alcance": 175,
-    "tempo_medio_s": 9.8,
-    "tempo_medio": 9.8,
+    "tempo_medio_s": 10.0,
+    "tempo_medio": 10.0,
     "skip_rate": 0.559,
     "pulo_3s": 0.559,
     "compartilhamentos": 0,
@@ -682,7 +684,7 @@
     "salvos": 0,
     "curtidas": 7,
     "comentarios": 1,
-    "obs": "leitura de 04/12 (Windsor, cache)"
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
    },
    "link": "https://www.instagram.com/reel/Dgdq8LABrBZ/"
   },
@@ -706,8 +708,14 @@
     "b": "Caça no andar 2 antes",
     "b_sub": "Ren cresce, o uivo espera"
    },
-   "votos": null,
-   "vencedora": null,
+   "votos": {
+    "A": 0,
+    "B": 0,
+    "total_pessoas": 0,
+    "detalhe": "nenhum comentário até 04/12 19h35",
+    "obs": "sem voto: o destino seguiu a lore (crescer antes de descer)"
+   },
+   "vencedora": "B",
    "creditos_elevenlabs": 1088,
    "story_id": "18143750059622301",
    "gancho": "E se uma espada deixasse seus olhos vermelhos?",
@@ -729,7 +737,23 @@
     "narrador diz 'Um voto só decidiu.' aos ~3 s e a legenda agradece o votante (@plhx01) pelo nome"
    ],
    "legenda_1a_linha": "E se uma espada deixasse seus olhos vermelhos? O Ren foi atrás da forja amaldiçoada do Abismo.",
-   "link": "https://www.instagram.com/reel/Dgh_ASqIPpu/"
+   "link": "https://www.instagram.com/reel/Dgh_ASqIPpu/",
+   "metricas": {
+    "coletado_em": "2026-12-04T19:35-03:00",
+    "views": 165,
+    "alcance": 142,
+    "tempo_medio_s": 10.7,
+    "tempo_medio": 10.7,
+    "skip_rate": 0.397,
+    "pulo_3s": 0.397,
+    "compartilhamentos": 0,
+    "compart": 0,
+    "salvamentos": 0,
+    "salvos": 0,
+    "curtidas": 2,
+    "comentarios": 0,
+    "obs": "leitura de 04/12 19h35 (Windsor, cache)"
+   }
   }
  ],
  "promo": [
@@ -777,6 +801,11 @@
    {
     "data": "2026-12-04",
     "seguidores": 18
+   },
+   {
+    "data": "2026-12-04",
+    "seguidores": 18,
+    "obs": "rodada das 20h"
    }
   ]
  },

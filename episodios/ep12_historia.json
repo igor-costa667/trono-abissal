@@ -1,0 +1,244 @@
+{
+ "titulo": "A Caçada no Andar 2",
+ "parte": 12,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "recap": {
+  "letra": "B",
+  "texto": "Caçar antes de descer"
+ },
+ "escolha": {
+  "pergunta": "O Leif quer a forja. E agora?",
+  "a": "Leva o Leif junto",
+  "a_sub": "Dois contra o lobo",
+  "b": "Manda o Leif pra casa",
+  "b_sub": "Leif salvo, Ren sozinho"
+ },
+ "elenco": {
+  "ren": {
+   "nome": "Ren",
+   "voz": "ren",
+   "corpo": "magro",
+   "altura": 1.65,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "preto",
+   "olhos": "castanho",
+   "roupa": "tunica",
+   "roupa_cor": "oliva",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "leif": {
+   "nome": "Leif",
+   "voz": "leif",
+   "corpo": "magro",
+   "altura": 1.7,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "ruivo",
+   "olhos": "azul",
+   "roupa": "tunica",
+   "roupa_cor": "azul",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  }
+ },
+ "cenas": [
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.15,
+     "olhando": "direita"
+    },
+    {
+     "id": "leif",
+     "x": 0.45,
+     "olhando": "direita",
+     "segura": "machado"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "E se seu amigo quisesse uma espada maldita?",
+     "acao": [
+      {
+       "id": "leif",
+       "tipo": "impacto",
+       "em": 0.1
+      },
+      {
+       "id": "leif",
+       "tipo": "aura",
+       "cor": "roxo",
+       "palavra": "maldita"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Ninguém votou. Então o destino escolheu B: caçar antes de descer.",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "palavra": "caçar"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Andar 2. Um rosnado no escuro. O Ren jogou fogo.",
+     "acao": {
+      "id": "ren",
+      "tipo": "feitico",
+      "cor": "vermelho",
+      "palavra": "fogo"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O Leif golpeou com o machado.",
+     "acao": {
+      "id": "leif",
+      "tipo": "golpe",
+      "arma": "machado",
+      "palavra": "golpeou"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "De novo e de novo, até o silêncio.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "feitico",
+       "cor": "vermelho",
+       "em": 0.1
+      },
+      {
+       "id": "leif",
+       "tipo": "golpe",
+       "arma": "machado",
+       "palavra": "novo"
+      }
+     ]
+    },
+    {
+     "quem": "ren",
+     "txt": "Minha bola de fogo tá maior. Tô subindo de nível!",
+     "expressao": "feliz",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "azul",
+      "em": 0.3
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Mana cresce com o uso. E a do Ren não parava de crescer.",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "azul",
+      "palavra": "crescer"
+     }
+    }
+   ]
+  },
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.15,
+     "olhando": "direita"
+    },
+    {
+     "id": "leif",
+     "x": 0.45,
+     "olhando": "direita",
+     "segura": "machado"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "Mas o Leif ficou olhando pra baixo. Pro andar 8.",
+     "acao": {
+      "id": "leif",
+      "tipo": "impacto",
+      "palavra": "8"
+     }
+    },
+    {
+     "quem": "leif",
+     "txt": "Da primeira vez, eu não desci pra provar nada. Eu desci pela forja.",
+     "expressao": "serio"
+    },
+    {
+     "quem": "leif",
+     "txt": "Com uma arma de lá, meu pai me respeita.",
+     "expressao": "bravo"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Quem pega arma de lá não volta o mesmo.",
+     "acao": {
+      "id": "leif",
+      "tipo": "aura",
+      "cor": "roxo",
+      "palavra": "arma"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Leif, isso é fala de vilão de anime.",
+     "expressao": "surpreso"
+    },
+    {
+     "quem": "narrador",
+     "txt": "O Vorgath está no caminho, três andares abaixo. E agora o Leif também quer a forja.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "impacto",
+       "palavra": "Vorgath"
+      },
+      {
+       "id": "leif",
+       "tipo": "impacto",
+       "palavra": "forja"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "O que o Ren faz?",
+     "le_escolha": "pergunta"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Opção A: leva o Leif junto pro andar 5.",
+     "le_escolha": "a"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Opção B: manda o Leif de volta pra Frostheim.",
+     "le_escolha": "b"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Comenta A ou B, segue o perfil e manda pra quem curte RPG.",
+     "le_escolha": "comenta"
+    }
+   ]
+  }
+ ]
+}
