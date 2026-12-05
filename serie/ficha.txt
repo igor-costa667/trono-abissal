@@ -6,13 +6,13 @@ público: jovens de 14 a 30 anos que gostam de anime, RPG e isekai
 objetivo: seguidores e criar público para o jogo Trono Abissal
 tom: sombrio e épico, com tensão e mistério; pitadas de humor só nas falas do Ren (otaku, fora do lugar)
 modo padrão: Historinha (cenário, narrador, diálogos, personagens de corpo inteiro), com escolha A ou B no final de todo episódio
-formato da escolha: "Comenta A ou B. A mais votada decide o próximo episódio."
+formato da escolha (Igor, 05/12/2026): opções A/B escritas no topo o vídeo inteiro e lidas pelo narrador até os 5 s e no fim; fecha com "Comenta A ou B." + um pedido só (salvar ou mandar pra alguém).
 frequência: 1 episódio por dia (19h). O episódio seguinte usa a opção mais votada nos comentários do anterior.
-duracao: 60 a 90 (140 a 240 palavras)
-ritmo: rápido (padrão do kit) — corte a cada ~2 s, legenda karaokê, narrador conduzindo com frases curtas, personagens só nas falas de efeito, cortes sem som, etiqueta na 1ª aparição de cada personagem, cartão A vs B com a consequência de cada opção (a_sub / b_sub). Do episódio 2 em diante, abrir com o recap "VOCÊS ESCOLHERAM ..."
+duracao (Igor, 05/12/2026): 35 a 45 s (95 a 120 palavras), uma decisão só, sem recap
+ritmo: rápido (padrão do kit) — corte a cada ~2 s, legenda karaokê, narrador conduzindo com frases curtas, personagens só nas falas de efeito, cortes sem som, etiqueta na 1ª aparição de cada personagem, cartão A vs B com a consequência de cada opção (a_sub / b_sub). Desde 05/12/2026: sem recap e sem título no começo; abre direto no dilema com o gancho escrito na tela (gancho_tela)
 formato: ambos (vertical para Reels; horizontal guardado para juntar em vídeo longo no YouTube)
 idiomas: pt
-cta: Comenta A ou B: você decide se o Ren vira herói ou Knox.
+cta: Comenta A ou B + um pedido só (sem anúncio do curso no vídeo; link só na bio, Igor 05/12/2026).
 
 vozes (ouvir antes e trocar se quiser):
 - narrador: Nassif - Documentary, History & Thriller | id: acdKA5HckGxoxxvy40dA

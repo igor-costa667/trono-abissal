@@ -27,6 +27,17 @@
   #escolha .cta { position: absolute; left: 40px; right: 40px; top: 1750px; display: flex; justify-content: center; gap: 18px; }
   #escolha .cta span { background: #ffffff; color: #1a1020; font-weight: 900; font-size: 34px; padding: 12px 22px; border-radius: 40px; white-space: nowrap; box-shadow: 0 6px 0 #0008; }
   #flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; }
+  /* Igor, 05/12/2026: gancho escrito na tela desde o 1º quadro e as opções A/B fixas no topo do vídeo todo */
+  #gancho { position: absolute; left: 60px; right: 60px; top: 430px; text-align: center; opacity: 0; color: #fff; font-weight: 900; font-size: 80px; line-height: 1.1;
+    -webkit-text-stroke: 13px #0b0a12; paint-order: stroke fill; text-transform: uppercase; }
+  #gancho b { color: #ffd23c; }
+  #barra { position: absolute; left: 50px; right: 110px; top: 235px; display: flex; gap: 16px; opacity: 0; }
+  #barra .bp { flex: 1; display: flex; align-items: center; gap: 14px; border-radius: 22px; padding: 12px 16px; box-shadow: 0 6px 0 #0008; color: #fff; font-weight: 900; font-size: 34px; line-height: 1.08; min-height: 96px; box-sizing: border-box; }
+  #barra .bp .l { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 46px; }
+  #bpA { background: linear-gradient(135deg, #2f6bff, #1b3fb3); } #bpA .l { color: #1b3fb3; }
+  #bpB { background: linear-gradient(135deg, #ff3d5a, #b3172f); } #bpB .l { color: #b3172f; }
+  #barra .vt { position: absolute; left: 0; right: 0; top: 108px; text-align: center; color: #ffd23c; font-weight: 900; font-size: 34px; -webkit-text-stroke: 7px #0b0a12; paint-order: stroke fill; }
+  #escolha .pedido { position: absolute; left: 60px; right: 60px; top: 1735px; text-align: center; color: #fff; font-weight: 900; font-size: 46px; -webkit-text-stroke: 8px #0b0a12; paint-order: stroke fill; text-transform: uppercase; }
 </style></head><body>
 <div class="camada" id="ov">
   <div id="topo"><span class="ep" id="epn"></span><span class="tit" id="ept"></span></div>
@@ -36,7 +47,10 @@
     <div class="op" id="opA"><div class="l">A</div><div class="x"><b id="ea"></b><i id="eas"></i></div></div>
     <div class="op" id="opB"><div class="l">B</div><div class="x"><b id="eb"></b><i id="ebs"></i></div></div>
     <div class="c">COMENTA A OU B</div>
-    <div class="cta"><span>SEGUE</span><span>COMPARTILHA</span><span>SALVA</span><span>CURTE</span></div></div>
+    <div class="cta" id="ctas"><span>SEGUE</span><span>COMPARTILHA</span><span>SALVA</span><span>CURTE</span></div>
+    <div class="pedido" id="pedido"></div></div>
+  <div id="gancho"></div>
+  <div id="barra"><div class="bp" id="bpA"><div class="l">A</div><div id="bta"></div></div><div class="bp" id="bpB"><div class="l">B</div><div id="btb"></div></div><div class="vt">VOTA NOS COMENTÁRIOS</div></div>
   <div id="flash"></div>
 </div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
@@ -459,6 +473,15 @@ $('epn').textContent = `${(HS.rotulo_parte || 'Episódio').toUpperCase()} ${HS.p
 $('ept').textContent = HS.titulo || '';
 if (HS.recap) { $('rcv').textContent = `VOCÊS ESCOLHERAM ${HS.recap.letra}`; $('rct').textContent = HS.recap.texto || ''; }
 if (HS.escolha) { const E = HS.escolha; $('esp').textContent = E.pergunta; $('ea').textContent = E.a; $('eas').textContent = E.a_sub || ''; $('eb').textContent = E.b; $('ebs').textContent = E.b_sub || ''; }
+// formato curto (Igor, 05/12/2026): "gancho_tela" escreve o dilema desde o 1º quadro, as opções ficam fixas no topo,
+// o cartão final pede uma ação só ("escolha.pedido") e não tem título nem recap
+const CURTO = !!HS.gancho_tela;
+if (CURTO) {
+  $('gancho').innerHTML = String(HS.gancho_tela).replace(/</g, '').replace(/\*([^*]+)\*/g, '<b>$1</b>');
+  if (HS.escolha) { $('bta').textContent = HS.escolha.a_curta || HS.escolha.a; $('btb').textContent = HS.escolha.b_curta || HS.escolha.b; }
+  $('ctas').style.display = 'none';
+  $('pedido').textContent = (HS.escolha && HS.escolha.pedido) || '';
+} else { $('pedido').style.display = 'none'; }
 const ETQ = [];
 FALAS.forEach(f => { if (f.etiqueta) { const d = document.createElement('div'); d.className = 'etq'; d.textContent = f.etiqueta.txt; $('ov').appendChild(d); ETQ.push({ d, id: f.etiqueta.id, t: f.bloco.start }); } });
 // legenda: grupos de até 3 palavras / 16 letras
@@ -475,8 +498,13 @@ for (const f of FALAS) {
 let grupoAtual = null;
 function textos(t) {
   const inicio = 0, fimTopo = Math.max(2.6, (FALAS[0]?.bloco.start || 1.6) + 1.2);
-  $('topo').style.opacity = env(t, inicio, fimTopo, 0.2);
-  $('recap').style.opacity = HS.recap ? env(t, 0.1, fimTopo + 0.8, 0.2) : 0;
+  $('topo').style.opacity = CURTO ? 0 : env(t, inicio, fimTopo, 0.2);
+  $('recap').style.opacity = HS.recap && !CURTO ? env(t, 0.1, fimTopo + 0.8, 0.2) : 0;
+  if (CURTO) {
+    const fimG = (FALAS[0]?.bloco.end || 2.5) + 0.9;
+    $('gancho').style.opacity = t < fimG ? 1 : Math.max(0, 1 - (t - fimG) / 0.25);   // já no 1º quadro (capa)
+    $('barra').style.opacity = HS.escolha ? (t < T_ESC ? 1 : Math.max(0, 1 - (t - T_ESC) / 0.25)) : 0;
+  }
   // legenda
   const g = GRUPOS.find(g => t >= g[0][1] - 0.05 && t < g[g.length - 1][2] + 0.25 && t < T_ESC);
   if (g !== grupoAtual) { $('leg').innerHTML = g ? g.map(w => `<span>${w[0].replace(/</g, '')}</span>`).join(' ') : ''; grupoAtual = g; }
@@ -494,7 +522,7 @@ function textos(t) {
   // destaca a opção que o narrador está lendo
   const lendo = LE.find(f => t >= f.bloco.start - 0.1 && t <= f.bloco.end + 0.2);
   const qual = lendo ? String(lendo.le_escolha).toLowerCase() : '';
-  for (const [k, el] of [['a', $('opA')], ['b', $('opB')]]) { if (qual === k) { el.style.transform += ' scale(1.07)'; el.style.filter = 'brightness(1.15)'; el.style.opacity = 1; } else { el.style.filter = ''; el.style.opacity = qual ? 0.55 : 1; } }
+  for (const [k, el] of [['a', $('opA')], ['b', $('opB')]]) { if (qual === k) { el.style.transform += ' scale(1.07)'; el.style.filter = 'brightness(1.15)'; el.style.opacity = 1; } else { el.style.filter = ''; el.style.opacity = (qual === 'a' || qual === 'b') ? 0.55 : 1; } }
 }
 
 // ---------------- boca (fala) e piscar
