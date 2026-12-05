@@ -1,12 +1,12 @@
-# Teste de 7 dias: arco "A Forja" (eps. 13 a 26, 05 a 11/12/2026)
+# Teste de 7 dias: arco "A Forja" (eps. 13 a 23, 05 a 11/12/2026)
 
-Plano que o Igor mandou em 05/12/2026, juntando ideias de dois criadores de referência (Pedro e Gabriel). É um teste de 7 dias, não uma mudança para sempre: no dia 11/12 a rotina compara os eps. 13 a 26 com o ep. 12 e manda ao Igor a decisão sugerida (formato curto ou longo, 2 por dia ou 1, arco seguinte).
+Plano que o Igor mandou em 05/12/2026, juntando ideias de dois criadores de referência (Pedro e Gabriel). É um teste de 7 dias, não uma mudança para sempre: no dia 11/12 a rotina compara os eps. 13 a 23 com o ep. 12 e manda ao Igor a decisão sugerida (formato curto ou longo, 3 a cada 2 dias ou outra frequência, arco seguinte).
 
 ## Ponto de partida (05/12)
 - 18 seguidores, 13 posts. Últimos 28 dias: 3.149 views, 2.419 viewers, 17 visitas ao perfil, 140 interações.
 - Ep. 12: pulo nos 3 s 64,6% a 65,4%, tempo médio 7,9 a 8,1 s em 69 s, 0 salvamentos, 0 compartilhamentos, 1 voto.
 
-## Meta do teste (por episódio, eps. 13 a 26)
+## Meta do teste (por episódio, eps. 13 a 23)
 - Pulo nos 3 s abaixo de 50%; tempo médio acima de 15 s; pelo menos 5 votos; pelo menos 1 salvamento ou compartilhamento.
 - Não é promessa de viralizar: é o sinal de que o formato novo segura mais que o antigo.
 
@@ -31,12 +31,12 @@ Plano que o Igor mandou em 05/12/2026, juntando ideias de dois criadores de refe
 3. Pergunta pessoal: "E você, no lugar do Ren, faria o quê?"
 4. Quem decidiu o anterior, pelo nome: "A @lisandrathaina decidiu sozinha o Episódio 12."
 5. Voto com prazo + UM pedido extra, alternando: "Manda pra aquele amigo que sempre escolhe lutar." ou "Segue pra ver o fim da Forja." (o `legenda.py` reprova 3 pedidos; o plano original tinha 3).
-- Prazo do voto: episódio das 12h → "a votação fecha hoje às 19h"; episódio das 20h → "fecha amanhã às 11h" (é quando a rotina conta).
+- Prazo do voto: a hora em que o próximo episódio é produzido. Episódio das 12h → "fecha hoje às 19h"; das 20h em dia ímpar → "fecha amanhã às 19h"; das 20h em dia par → "fecha amanhã às 11h".
 - Hashtags: até 5 (limite do `legenda.py`): #tronoabissal + o monstro, o item ou a habilidade do episódio (ex.: #vorgath #lobo #rpg) e #curiosidades quando houver um fato curioso no vídeo.
 
-## 5. Frequência
-- 12h: episódio principal. 20h: episódio seguinte (ou, se o dia tiver teoria e votos para responder, um episódio que cita quem votou e responde a teoria, sem deixar de avançar a história).
-- Se a produção não aguentar 2 por dia, fica 1 às 12h e as 20h só com Story.
+## 5. Frequência (Igor, 05/12/2026: 3 episódios a cada 2 dias, no lugar dos 2 por dia do plano)
+- Dias ímpares: 12h e 20h. Dias pares: só 20h. Com 3 a cada 2 dias, o teste de 05 a 11/12 vai do ep. 13 ao ep. 23 (não 26).
+- Episódio que cita quem votou e responde uma teoria só quando houver teoria e votos para responder, sem deixar de avançar a história.
 - Feito pelo Igor no app (a API não faz): enquete A/B no Story todo dia e fixar o Episódio 1 no perfil.
 
 ## 6. Comunidade
@@ -49,4 +49,4 @@ Plano que o Igor mandou em 05/12/2026, juntando ideias de dois criadores de refe
 - Tempo médio abaixo de 10 s num episódio longo → voltar para o curto.
 - Muitas views e poucos comentários → o dilema não era debatível: dilema moral.
 - Muitos comentários e poucos seguidores novos → pedir para seguir na legenda e lembrar o Igor de fixar o Episódio 1.
-- 11/12: comparar os eps. 13 a 26 com o 12 e mandar a decisão sugerida ao Igor.
+- 11/12: comparar os eps. 13 a 23 com o 12 e mandar a decisão sugerida ao Igor.
