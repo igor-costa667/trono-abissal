@@ -834,6 +834,49 @@
     "comentarios": 2,
     "obs": "leitura de 05/12 11h35 (Windsor, cache)"
    }
+  },
+  {
+   "n": 13,
+   "titulo": "O Lobo do Andar 5",
+   "arco": "A FORJA · PARTE 1 DE 6",
+   "publicado_em": "2026-12-05",
+   "horario": "12h",
+   "media_id": "17925223359458071",
+   "video": "episodios/ep13.mp4",
+   "story_video": "episodios/ep13_story.mp4",
+   "historia": "episodios/ep13_historia.json",
+   "duracao_video_s": 43.4,
+   "formato": "curto",
+   "motor": "3d",
+   "acabamento": "sem anúncio e sem cartão Seguir (formato curto, Igor 05/12)",
+   "escolha": {
+    "pergunta": "Vorgath na frente. E agora?",
+    "a": "Enfrentar o Vorgath",
+    "a_sub": "Tudo num fogo só",
+    "b": "Passar sem lutar",
+    "b_sub": "Guarda a mana, sem fuga"
+   },
+   "pedido": "salvar",
+   "creditos_elevenlabs": 703,
+   "story_id": "17908497816605016",
+   "gancho": "E se o lobo já sentiu seu cheiro?",
+   "gancho_tela": "O *Vorgath* sentiu o cheiro. Luta ou passa?",
+   "formula": "#27 E se...?",
+   "nota_gancho": 87.0,
+   "ganchos_testados": {
+    "#3 Ninguém te conta": "Ninguém te conta o que dorme no andar 5. (81,4)",
+    "sem fórmula": "Sozinho no andar 5. E o Vorgath acordou. (62,6)",
+    "#21 Começa no meio da frase": "...e o Vorgath já sentiu o cheiro dele. (59,6)"
+   },
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8"
+   },
+   "mudancas_testadas": [
+    "formato curto do Igor: dilema escrito na tela desde o quadro 0, A/B fixas no topo, Vorgath em 3D na abertura, ficha do Ren, 43 s, sem recap, sem anúncio, um pedido só (salvar)"
+   ],
+   "legenda_1a_linha": "E se o lobo já sentiu seu cheiro? Andar 5, Vorgath na frente, e o Ren com mana pra 1 bola de fogo só.",
+   "link": "https://www.instagram.com/tronoabissal/"
   }
  ],
  "promo": [
