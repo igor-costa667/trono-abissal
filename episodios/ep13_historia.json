@@ -1,0 +1,255 @@
+{
+ "titulo": "O Lobo do Andar 5",
+ "parte": 13,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "arco": "A FORJA · PARTE 1 DE 6",
+ "ficha": {
+  "nivel": 7,
+  "mana": "1 bola de fogo",
+  "runas": 1,
+  "ouro": 0,
+  "extra": "🔥 tocha: 10 min"
+ },
+ "gancho_tela": "O *Vorgath* sentiu o cheiro. Luta ou passa?",
+ "cauda": 1.5,
+ "escolha": {
+  "pergunta": "Vorgath na frente. E agora?",
+  "a": "Enfrentar o Vorgath",
+  "a_sub": "Tudo num fogo só",
+  "b": "Passar sem lutar",
+  "b_sub": "Guarda a mana, sem fuga",
+  "a_curta": "Enfrentar o Vorgath",
+  "b_curta": "Passar sem lutar",
+  "pedido": "Salva pra ver o Episódio 14"
+ },
+ "elenco": {
+  "ren": {
+   "nome": "Ren",
+   "voz": "ren",
+   "corpo": "magro",
+   "altura": 1.65,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "preto",
+   "olhos": "castanho",
+   "roupa": "tunica",
+   "roupa_cor": "oliva",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "vorgath": {
+   "nome": "Vorgath",
+   "tipo": "lobo",
+   "cor": "preto",
+   "olhos": "vermelho",
+   "tamanho": 1.8
+  }
+ },
+ "cenas": [
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.12,
+     "olhando": "direita",
+     "segura": "tocha"
+    },
+    {
+     "id": "vorgath",
+     "x": 1.15,
+     "z": -1.2,
+     "olhando": "esquerda"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "E se o lobo já sentiu seu cheiro?",
+     "acao": [
+      {
+       "id": "vorgath",
+       "tipo": "rosna",
+       "em": -1.4,
+       "dur": 3.0
+      },
+      {
+       "id": "ren",
+       "tipo": "impacto",
+       "palavra": "cheiro"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Enfrenta o Vorgath? Ou passa sem lutar?",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "impacto",
+       "palavra": "Enfrenta"
+      },
+      {
+       "id": "vorgath",
+       "tipo": "rosna",
+       "palavra": "passa"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Andar 5. O Ren desceu sozinho.",
+     "acao": {
+      "id": "ren",
+      "tipo": "investida",
+      "dist": 0.08,
+      "palavra": "desceu"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O lobo uivou. O chão rachou em vermelho.",
+     "acao": [
+      {
+       "id": "vorgath",
+       "tipo": "uivo",
+       "palavra": "uivou"
+      },
+      {
+       "id": "ren",
+       "tipo": "impacto",
+       "palavra": "rachou"
+      }
+     ],
+     "etiqueta": {
+      "id": "vorgath",
+      "txt": "VORGATH · LOBO DO ANDAR 5"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Mana pra uma bola de fogo. Uma só.",
+     "acao": {
+      "id": "ren",
+      "tipo": "faisca",
+      "cor": "vermelho",
+      "palavra": "fogo"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Tá, isso é chefe de fase. E eu sou nível 7.",
+     "expressao": "surpreso",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "em": 0.2
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Se lutar, é tudo num tiro. Errou, acabou.",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "vermelho",
+      "palavra": "tiro"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Se passar, guarda a mana. Mas se for visto, não tem fuga.",
+     "acao": [
+      {
+       "id": "ren",
+       "tipo": "investida",
+       "dist": 0.05,
+       "palavra": "passar"
+      },
+      {
+       "id": "vorgath",
+       "tipo": "rosna",
+       "palavra": "visto"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.2,
+     "olhando": "direita",
+     "segura": "tocha"
+    },
+    {
+     "id": "vorgath",
+     "x": 1.15,
+     "z": -1.2,
+     "olhando": "esquerda"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "O Vorgath deu um passo. E deu o bote.",
+     "acao": [
+      {
+       "id": "vorgath",
+       "tipo": "investida",
+       "dist": 0.05,
+       "palavra": "passo"
+      },
+      {
+       "id": "vorgath",
+       "tipo": "golpe",
+       "palavra": "bote"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "O Ren pulou pro lado, por um palmo.",
+     "acao": {
+      "id": "ren",
+      "tipo": "pulo",
+      "palavra": "pulou"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O que o Ren faz?",
+     "le_escolha": "pergunta",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "vermelho",
+      "em": 0.1
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "A: enfrenta o lobo, com tudo num fogo só.",
+     "le_escolha": "a"
+    },
+    {
+     "quem": "narrador",
+     "txt": "B: passa sem lutar, e torce pra não ser visto.",
+     "le_escolha": "b"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Comenta A ou B. E salva pra ver o 14 hoje à noite.",
+     "le_escolha": "comenta"
+    }
+   ]
+  }
+ ]
+}
