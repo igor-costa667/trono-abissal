@@ -103,7 +103,7 @@ const usados = new Set(); HS.cenas.forEach(c => (c.personagens || []).forEach(p 
 const PER = {};
 for (const id of usados) {
   const f = (HS.elenco || {})[id] || {};
-  if (eCriatura(f)) { const per = criarCriatura(id, f); cena.add(per.raiz); PER[id] = per; continue; }   // bicho/inimigo modelado (criatura3d.js)
+  if (eCriatura(f)) { const per = await criarCriatura(id, f); cena.add(per.raiz); PER[id] = per; continue; }   // bicho/inimigo modelado (criatura3d.js)
   const per = criarDoElenco(id, f);
   cena.add(per.raiz); prepararRen(per);
   per.molas = criarMolas(per);

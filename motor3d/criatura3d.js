@@ -30,7 +30,36 @@ function sprite(tex, aditivo = false) {
 }
 const brilho = (cor) => { const m = new THREE.MeshBasicMaterial({ color: cor }); m.userData.outlineParameters = { visible: false }; return m; };
 
-// ---------------- lobo (Vorgath: lobo negro colossal e corrompido do andar 5)
+// corrupção: rachaduras vermelhas no chão e fumaça preta (lobo do Igor e lobo de peças)
+function corrupcao(raiz, S, f) {
+  let chao = null, fumaca = [];
+  if (f.corrompido !== false) {
+    chao = grupo(raiz, [0, 0.012, 0]);
+    const lava = brilho(0xff2a12), lava2 = new THREE.MeshBasicMaterial({ color: 0xff5a1a, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
+    lava2.userData.outlineParameters = { visible: false };
+    const rr = (() => { let a = 7; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
+    for (let i = 0; i < 12; i++) {
+      let x = (rr() - 0.5) * 0.35, z = (rr() - 0.5) * 0.9, an = rr() * Math.PI * 2;
+      for (let k = 0; k < 3; k++) {
+        const len = 0.07 + rr() * 0.12; an += (rr() - 0.5) * 1.1;
+        const nx = x + Math.cos(an) * len, nz = z + Math.sin(an) * len;
+        const seg = new THREE.Mesh(new THREE.BoxGeometry(len, 0.004, 0.018 - k * 0.003), lava);
+        seg.position.set((x + nx) / 2, 0, (z + nz) / 2); seg.rotation.y = -an; chao.add(seg);
+        const glow = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.05), lava2);
+        glow.position.set((x + nx) / 2, 0.003, (z + nz) / 2); glow.rotation.set(-Math.PI / 2, 0, an); chao.add(glow);
+        x = nx; z = nz;
+      }
+    }
+    const luzChao = new THREE.PointLight(0xff3010, 1.4, 2.2 * S, 2); luzChao.position.set(0, 0.15, 0); chao.add(luzChao);
+    const tf = manchaMacia(0x07060a, 0.9);
+    for (let i = 0; i < 26; i++) {
+      const b = sprite(tf); raiz.add(b); fumaca.push({ b, x: (rr() - 0.5) * 0.7, z: (rr() - 0.5) * 1.5, ph: rr(), v: 0.25 + rr() * 0.2, y0: rr() * 0.9 });
+    }
+  }
+  return { chao, fumaca };
+}
+
+// ---------------- lobo de peças (o primeiro, de 05/12; hoje é o tipo "lobo_pecas")
 function criarLobo(id, f) {
   const S = f.tamanho || (f.colossal ? 1.8 : 1);
   const base = CORES[f.cor] ?? CORES.preto;
@@ -105,31 +134,7 @@ function criarLobo(id, f) {
   }
   for (let k = 0; k < 7; k++) { const a = (k - 3) * 0.22; peca(new THREE.ConeGeometry(0.09, 0.36, 5), escuro, corpo, [Math.sin(a) * 0.3, -0.12 - Math.abs(a) * 0.1, 0.62], [-150, 0, a * 40]); }   // juba do peito
   for (const L of pernas) for (let k = 0; k < 3; k++) peca(new THREE.ConeGeometry(0.06, 0.2, 5), pelo, L.ombro, [(k - 1) * 0.06, -0.33, L.tras ? -0.1 : -0.06], [-150, 0, (k - 1) * 20]);
-  // corrupção: rachaduras vermelhas no chão e fumaça preta
-  let chao = null, fumaca = [];
-  if (f.corrompido !== false) {
-    chao = grupo(raiz, [0, 0.012, 0]);
-    const lava = brilho(0xff2a12), lava2 = new THREE.MeshBasicMaterial({ color: 0xff5a1a, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
-    lava2.userData.outlineParameters = { visible: false };
-    const rr = (() => { let a = 7; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
-    for (let i = 0; i < 12; i++) {
-      let x = (rr() - 0.5) * 0.35, z = (rr() - 0.5) * 0.9, an = rr() * Math.PI * 2;
-      for (let k = 0; k < 3; k++) {
-        const len = 0.07 + rr() * 0.12; an += (rr() - 0.5) * 1.1;
-        const nx = x + Math.cos(an) * len, nz = z + Math.sin(an) * len;
-        const seg = new THREE.Mesh(new THREE.BoxGeometry(len, 0.004, 0.018 - k * 0.003), lava);
-        seg.position.set((x + nx) / 2, 0, (z + nz) / 2); seg.rotation.y = -an; chao.add(seg);
-        const glow = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.05), lava2);
-        glow.position.set((x + nx) / 2, 0.003, (z + nz) / 2); glow.rotation.set(-Math.PI / 2, 0, an); chao.add(glow);
-        x = nx; z = nz;
-      }
-    }
-    const luzChao = new THREE.PointLight(0xff3010, 1.4, 2.2 * S, 2); luzChao.position.set(0, 0.15, 0); chao.add(luzChao);
-    const tf = manchaMacia(0x07060a, 0.9);
-    for (let i = 0; i < 26; i++) {
-      const b = sprite(tf); raiz.add(b); fumaca.push({ b, x: (rr() - 0.5) * 0.7, z: (rr() - 0.5) * 1.5, ph: rr(), v: 0.25 + rr() * 0.2, y0: rr() * 0.9 });
-    }
-  }
+  const { chao, fumaca } = corrupcao(raiz, S, f);
   raiz.traverse(o => { if (o.isMesh && o.material && !o.material.isMeshBasicMaterial) o.castShadow = true; else if (o.isMesh) o.castShadow = false; });
   return {
     id, raiz, criatura: 'lobo', escala: S, mats,
@@ -139,9 +144,102 @@ function criarLobo(id, f) {
   };
 }
 
-const TIPOS = { lobo: criarLobo, vorgath: criarLobo, cao: criarLobo, warg: criarLobo };
+// ---------------- lobo modelado pelo Igor (Tripo, 05/12/2026): modelos/vorgath.glb, com o esqueleto do próprio Tripo.
+// Convertido por ferramentas/converter_lobo.py (malha reduzida, olhos achados pela textura, ombro = 1,22 m no tamanho 1).
+// Frente do modelo: +X (no GLB); viramos para +Z como os outros personagens.
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+let _gltfLobo = null, _olhosLobo = null;
+async function carregarLobo() {
+  if (!_gltfLobo) {
+    _gltfLobo = await new GLTFLoader().loadAsync('modelos/vorgath.glb');
+    _olhosLobo = await (await fetch('modelos/vorgath_olhos.json')).json();
+  }
+  return _gltfLobo;
+}
+const limpa = (n) => n.replace(/[^A-Za-z0-9]/g, '').replace(/^tripo/, '');
+async function criarLoboModelo(id, f) {
+  const S = (f.tamanho || 1.8);
+  const g = await carregarLobo();
+  const { clone } = await import('three/addons/utils/SkeletonUtils.js');
+  const modelo = clone(g.scene);
+  const raiz = new THREE.Group(); raiz.scale.setScalar(S * 0.78);   // no tamanho 1,8 a cabeça fica ~1,6x a altura do Ren (referência do Igor)
+  const corpo = grupo(raiz, [0, 0.92, 0]);                // pivô do corpo (sobe, desce, inclina, cai de lado)
+  const giro = grupo(corpo, [0, -0.92, 0]); giro.rotation.y = -Math.PI / 2; giro.add(modelo);
+  const mats = [];
+  const osso = {};
+  modelo.traverse(o => {
+    if (o.isBone) osso[limpa(o.name)] = o;
+    if (o.isMesh) {
+      o.castShadow = true; o.frustumCulled = false;
+      const m = o.material.clone(); m.metalness = 0; m.roughness = 0.82; m.emissive = new THREE.Color(0, 0, 0);
+      if (f.contorno === false) m.userData.outlineParameters = { visible: false }; else m.userData.outlineParameters = { thickness: 0.002 };
+      o.material = m; mats.push(m);
+    }
+  });
+  raiz.updateMatrixWorld(true);
+  // pose de repouso de cada osso: rotação local e rotação no espaço do modelo (para girar em eixos do modelo)
+  const inv = new THREE.Quaternion(); modelo.getWorldQuaternion(inv); inv.invert();
+  for (const b of Object.values(osso)) {
+    b.userData.q0 = b.quaternion.clone();
+    const w = new THREE.Quaternion(); b.getWorldQuaternion(w); b.userData.qm = inv.clone().multiply(w);
+    b.userData.qmi = b.userData.qm.clone().invert();
+  }
+  const pega = (n) => osso[n] || null;
+  const cabeca = pega('bone16') || pega('Head0'), focinho = pega('bone18') || cabeca;
+  // olhos vermelhos brilhando (os do modelo são laranja)
+  const corOlho = OLHOS[f.olhos] ?? OLHOS.vermelho;
+  for (const lado of ['esq', 'dir']) {
+    const pm = _olhosLobo && _olhosLobo[lado]; if (!pm || !cabeca) continue;
+    const pw = modelo.localToWorld(new THREE.Vector3(...pm)); const pl = cabeca.worldToLocal(pw.clone());
+    const gl = sprite(manchaMacia(corOlho), true); gl.position.copy(pl);
+    const esc = 0.16 / (S * cabeca.getWorldScale(new THREE.Vector3()).x / S); gl.scale.set(esc * 1.1 / S, esc * 0.6 / S, 1); cabeca.add(gl);
+    const nucleo = sprite(manchaMacia(0xffd0c0), true); nucleo.position.copy(pl); nucleo.scale.set(esc * 0.3 / S, esc * 0.16 / S, 1); cabeca.add(nucleo);
+  }
+  const luzOlho = new THREE.PointLight(corOlho, 0.8, 1.6 * S, 2); if (cabeca) { cabeca.add(luzOlho); }
+  const fill = new THREE.PointLight(0xc4ccdf, 2.2, 3.4 * S, 1.6); fill.position.set(0.3, 1.9, 1.6); raiz.add(fill);
+  const recorte = new THREE.PointLight(0x9aa6c8, 2.4, 3.2 * S, 1.6); recorte.position.set(-0.2, 1.9, -1.4); raiz.add(recorte);
+  const { chao, fumaca } = corrupcao(raiz, S, f);
+  const pernas = [['0LeftLimb', false], ['0RightLimb', false], ['1LeftLimb', true], ['1RightLimb', true]]
+    .map(([n, tras]) => ({ a: pega(n + '0'), b: pega(n + '1'), c: pega(n + '2'), tras }));
+  const cauda = ['bone19', 'bone20', 'Tail0', 'Tail1', 'Tail2', 'Tail3'].map(pega).filter(Boolean);
+  return {
+    id, raiz, criatura: 'lobo', modelo: true, escala: S, mats,
+    B: { head: cabeca, hips: pega('Spine1') || corpo, handR: focinho, cabelo: new THREE.Group() },
+    partes: { corpo, osso, pernas, cauda, pescoco: [pega('Head0'), pega('bone15')], cab: cabeca, luzOlho, chao, fumaca, y0: 0.92, modelo: true },
+    molas() {},
+  };
+}
+// gira um osso em torno de eixos do espaço do modelo (frente +X, cima +Y, lado +Z), a partir da pose de repouso
+const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+const EIXO = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+function girar(b, rots) {
+  if (!b) return;
+  _q.identity(); for (const [e, a] of rots) if (a) _q.premultiply(_q2.setFromAxisAngle(EIXO[e], a));
+  b.quaternion.copy(b.userData.q0).multiply(_q2.copy(b.userData.qmi).multiply(_q).multiply(b.userData.qm));
+}
+function aplicarModelo(per, p, t) {
+  const A = per.partes;
+  const tr = p.tremor ? Math.sin(t * 47) * 0.02 * p.tremor : 0;
+  A.corpo.position.y = A.y0 + p.y; A.corpo.rotation.set(p.pitch, 0, p.roll);
+  // pescoço (2 ossos) e cabeça: + no eixo Z do modelo levanta o focinho
+  girar(A.pescoco[0], [['z', p.pesc * 0.55 + tr], ['y', p.gira * 0.3]]);
+  girar(A.pescoco[1], [['z', p.pesc * 0.45], ['y', p.gira * 0.3]]);
+  girar(A.cab, [['z', -(p.cab - p.pesc * 0.2)], ['y', tr]]);
+  const bal = Math.sin(t * 3.1) * p.caudaBal;
+  A.cauda.forEach((b, i) => girar(b, [['z', -p.cauda * (i < 2 ? 0.35 : 0.15)], ['y', bal * (0.15 + i * 0.08)]]));
+  A.pernas.forEach((L, i) => {
+    const [sw, dob] = p.pernas[i];
+    girar(L.a, [['z', sw * 0.9]]);
+    if (L.tras) { girar(L.b, [['z', dob * 0.55]]); girar(L.c, [['z', -dob * 0.55]]); }
+    else { girar(L.b, [['z', -dob * 0.7]]); girar(L.c, [['z', dob * 0.35]]); }
+  });
+  if (A.luzOlho) A.luzOlho.intensity = 0.8 + 0.4 * Math.sin(t * 5);
+  fumacaEChao(A, p, t);
+}
+
+const TIPOS = { lobo: criarLoboModelo, vorgath: criarLoboModelo, warg: criarLoboModelo, lobo_pecas: criarLobo, cao: criarLobo };
 export const eCriatura = (f) => !!(f && f.tipo && TIPOS[f.tipo]);
-export function criarCriatura(id, f) { return TIPOS[f.tipo](id, f); }
+export async function criarCriatura(id, f) { return await TIPOS[f.tipo](id, f); }
 
 // ---------------- animação
 // parâmetros de pose (números, para misturar entre animações)
@@ -206,6 +304,9 @@ function aplicar(per, p, t) {
   A.pernas.forEach((L, i) => { L.ombro.rotation.x = -p.pernas[i][0]; L.joelho.rotation.x = (L.tras ? -1 : 1) * p.pernas[i][1]; });
   A.cabeca.children.forEach(o => { if (o.geometry && o.geometry.type === 'ConeGeometry' && o.position.y > 0.2) o.rotation.x = (-8 - 40 * p.orelha) * DEG; });
   A.luzOlho.intensity = 0.8 + 0.4 * Math.sin(t * 5);
+  fumacaEChao(A, p, t);
+}
+function fumacaEChao(A, p, t) {
   // fumaça preta subindo do corpo e das patas; rachaduras pulsando
   for (const f of A.fumaca) {
     const k = (t * f.v + f.ph) % 1;
@@ -230,5 +331,5 @@ export function animarCriatura(per, t, evs, movendo) {
     }
   }
   if (!evs.length || i < 0) { const m = evs.filter(e => e.t1 <= t).pop(); if (m && m.anim === 'morte') p = poseDe('morte', 9, t, 9); }
-  aplicar(per, p, t);
+  (per.modelo ? aplicarModelo : aplicar)(per, p, t);
 }

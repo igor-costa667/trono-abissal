@@ -15,7 +15,7 @@ const s = new THREE.Scene();
 const set = criarCenario(q.get('cenario') || 'masmorra', 'noite'); s.add(set);
 if (set.userData.fundo !== undefined) s.background = new THREE.Color(set.userData.fundo);
 if (set.userData.fog) s.fog = new THREE.Fog(...set.userData.fog);
-const lobo = criarCriatura('vorgath', { tipo: q.get('tipo') || 'lobo', tamanho: parseFloat(q.get('tam') || '1.8'), cor: q.get('cor') || 'preto' });
+const lobo = await criarCriatura('vorgath', { tipo: q.get('tipo') || 'lobo', tamanho: parseFloat(q.get('tam') || '1.8'), cor: q.get('cor') || 'preto' });
 s.add(lobo.raiz); lobo.raiz.position.set(0.9, 0, -0.6); lobo.raiz.rotation.y = -62 * Math.PI / 180;
 const ren = criarDoElenco('ren', { nome: 'Ren', roupa: 'tunica' }); ren.raiz.position.set(-1.3, 0, 0.3); ren.raiz.rotation.y = 62 * Math.PI / 180; s.add(ren.raiz);
 const cam = new THREE.PerspectiveCamera(38, 1080 / 1920, 0.05, 200);

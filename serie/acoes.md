@@ -52,7 +52,7 @@ No personagem da cena: `"segura": "espada"` (ou machado, cajado, tocha, escudo) 
 - Teste antes do render completo: renderize 3 ou 4 quadros das ações com `motor_video.py still` (veja o passo 6 do CLAUDE.md).
 
 ## Criaturas em 3D (Igor, 05/12/2026)
-Todo animal ou inimigo que aparece ganha modelo 3D (`motor3d/criatura3d.js`). Hoje: `"tipo": "lobo"` (Vorgath: `"tamanho": 1.8`, `"cor": "preto"`, `"olhos": "vermelho"`; rachaduras vermelhas no chão e fumaça preta saem sozinhas; `"corrompido": false` tira).
+Todo animal ou inimigo que aparece ganha modelo 3D (`motor3d/criatura3d.js`). Hoje: `"tipo": "lobo"` = modelo 3D do Igor (`motor3d/modelos/vorgath.glb`, com esqueleto; Vorgath: `"tamanho": 1.8`, `"cor": "preto"`, `"olhos": "vermelho"`; rachaduras vermelhas no chão e fumaça preta saem sozinhas; `"corrompido": false` tira).
 
 | tipo (no bicho) | o que aparece |
 | --- | --- |
