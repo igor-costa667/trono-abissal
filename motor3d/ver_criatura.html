@@ -22,8 +22,11 @@ const cam = new THREE.PerspectiveCamera(38, 1080 / 1920, 0.05, 200);
 const anim = q.get('anim') || 'idle', vista = q.get('vista') || 'tres4';
 window.quadro = (t) => {
   animarCriatura(lobo, t, anim === 'idle' ? [] : [{ t0: 0, t1: parseFloat(q.get('dur') || '2.4'), anim, pri: 5 }], anim === 'corre');
-  const V = { lado: [[0.2, 1.6, 10], [0, 1.4, -0.3]], frente: [[-3.2, 1.5, 4.6], [0.6, 1.7, -0.6]], tres4: [[-2.2, 1.4, 9], [0, 1.4, -0.3]], baixo: [[-1.2, 0.5, 4.2], [0.6, 2.0, -0.6]], close: [[-0.6, 2.2, 2.4], [0.5, 2.3, -0.4]] }[vista];
-  cam.position.set(...V[0]); cam.lookAt(...V[1]); cam.updateProjectionMatrix(); fx.render(s, cam);
+  const V = vista === 'rosto' ? null : { lado: [[0.2, 1.6, 10], [0, 1.4, -0.3]], frente: [[-3.2, 1.5, 4.6], [0.6, 1.7, -0.6]], tres4: [[-2.2, 1.4, 9], [0, 1.4, -0.3]], baixo: [[-1.2, 0.5, 4.2], [0.6, 2.0, -0.6]], close: [[-0.6, 2.2, 2.4], [0.5, 2.3, -0.4]] }[vista];
+  if (vista === 'rosto') {   // close no focinho, de lado e um pouco de frente
+    lobo.raiz.updateMatrixWorld(true); const h = new THREE.Vector3(); lobo.B.head.getWorldPosition(h);
+    const ry = lobo.raiz.rotation.y, d = 2.4; cam.position.set(h.x + Math.sin(ry + 1.0) * d, h.y + 0.1, h.z + Math.cos(ry + 1.0) * d); cam.lookAt(h.x + Math.sin(ry) * 0.5, h.y - 0.15, h.z + Math.cos(ry) * 0.5);
+  } else { cam.position.set(...V[0]); cam.lookAt(...V[1]); } cam.updateProjectionMatrix(); fx.render(s, cam);
 };
 window.pronto = true;
 </script></body></html>

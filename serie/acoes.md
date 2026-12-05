@@ -58,7 +58,7 @@ Todo animal ou inimigo que aparece ganha modelo 3D (`motor3d/criatura3d.js`). Ho
 | --- | --- |
 | `rosna` | cabeça baixa, dentes à mostra, orelhas para trás, tremendo |
 | `uivo` | cabeça para cima, boca aberta, a tela treme (não use nos 3 primeiros s: o texto do gancho cobre a cabeça) |
-| `golpe` | bote: agacha, salta para a frente com a boca aberta até o `alvo` (o alvo reage) |
+| `golpe` | bote: agacha, salta com a boca escancarada e fecha na mordida no `alvo` (o alvo reage) |
 | `investida` | corre (trote rápido) |
 | `recua` | anda para trás, encolhido (`dist` em fração da tela) |
 | `atingido` / `queda` | tranco para trás / cai de lado e levanta |

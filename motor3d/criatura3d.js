@@ -205,7 +205,7 @@ async function criarLoboModelo(id, f) {
   return {
     id, raiz, criatura: 'lobo', modelo: true, escala: S, mats,
     B: { head: cabeca, hips: pega('Spine1') || corpo, handR: focinho, cabelo: new THREE.Group() },
-    partes: { corpo, osso, pernas, cauda, pescoco: [pega('Head0'), pega('bone15')], cab: cabeca, luzOlho, chao, fumaca, y0: 0.92, modelo: true },
+    partes: { corpo, osso, pernas, cauda, pescoco: [pega('Head0'), pega('bone15')], cab: cabeca, mandibula: pega('Mandibula'), luzOlho, chao, fumaca, y0: 0.92, modelo: true },
     molas() {},
   };
 }
@@ -225,6 +225,9 @@ function aplicarModelo(per, p, t) {
   girar(A.pescoco[0], [['z', p.pesc * 0.55 + tr], ['y', p.gira * 0.3]]);
   girar(A.pescoco[1], [['z', p.pesc * 0.45], ['y', p.gira * 0.3]]);
   girar(A.cab, [['z', -(p.cab - p.pesc * 0.2)], ['y', tr]]);
+  // mandíbula (osso criado em 05/12): o modelo vem com a boca aberta. boca 0 = fechada (+0,42 rad), 0,85 = como o modelo veio, 1 = escancarada
+  const bo = Math.max(0, Math.min(1.05, p.boca));
+  girar(A.mandibula, [['z', bo <= 0.85 ? 0.42 * (1 - bo / 0.85) : -0.44 * (bo - 0.85) / 0.15]]);
   const bal = Math.sin(t * 3.1) * p.caudaBal;
   A.cauda.forEach((b, i) => girar(b, [['z', -p.cauda * (i < 2 ? 0.35 : 0.15)], ['y', bal * (0.15 + i * 0.08)]]));
   A.pernas.forEach((L, i) => {
@@ -275,8 +278,8 @@ function poseDe(anim, u, t, dur) {
     case 'ataque': return chaves([
       [0, { y: 0, pesc: -0.1 }],
       [0.3, { y: -0.16, pitch: 0.12, pesc: -0.35, cab: 0.3, boca: 0.25, orelha: 0.8, pernas: AGACHA, cauda: -0.4 }],
-      [0.48, { y: 0.12, pitch: -0.25, pesc: 0.1, cab: -0.1, boca: 0.95, orelha: 0.8, pernas: [[-1.0, 0.1], [-1.0, 0.1], [0.7, 0.1], [0.7, 0.1]], cauda: -0.2 }],
-      [0.62, { y: 0.0, pitch: 0.08, pesc: -0.15, cab: 0.2, boca: 0.1, orelha: 0.7, pernas: [[0.3, 0.5], [0.2, 0.5], [-0.2, 0.6], [-0.2, 0.6]] }],
+      [0.48, { y: 0.12, pitch: -0.25, pesc: 0.1, cab: -0.1, boca: 1.0, orelha: 0.8, pernas: [[-1.0, 0.1], [-1.0, 0.1], [0.7, 0.1], [0.7, 0.1]], cauda: -0.2 }],
+      [0.62, { y: 0.0, pitch: 0.08, pesc: -0.15, cab: 0.2, boca: 0.0, orelha: 0.7, pernas: [[0.3, 0.5], [0.2, 0.5], [-0.2, 0.6], [-0.2, 0.6]] }],
       [1.0, { y: 0, pesc: -0.15, cab: 0.15, boca: 0.2, orelha: 0.5, tremor: 0.4 }]], u / Math.max(0.6, dur) * 1.0);
     case 'uivo': return chaves([
       [0, {}],

@@ -26,6 +26,31 @@ dec = me.modifiers.new('dec', 'DECIMATE'); dec.ratio = 0.085
 bpy.ops.object.modifier_move_to_index(modifier='dec', index=0)
 bpy.ops.object.modifier_apply(modifier='dec')
 print('faces depois', len(me.data.polygons))
+# 2b) mandíbula (Igor, 05/12): o esqueleto do Tripo não tem; a boca vinha aberta, presa à cabeça.
+#     Osso "Mandibula" com a articulação no canto da boca, filho da cabeça (bone_16). Recebe o maxilar de baixo
+#     (abaixo da linha que vai do canto da boca até entre o dente de cima e o lábio de baixo), com transição suave.
+def linha(x):  # z da linha que separa a parte de cima da boca da de baixo
+    x0, z0, x1, z1 = 0.395, 0.300, 0.50, 0.268
+    return z0 + (z1 - z0) * (x - x0) / (x1 - x0)
+def sm(a, b, x):
+    t = max(0.0, min(1.0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
+bpy.ops.object.select_all(action='DESELECT'); arm.select_set(True); bpy.context.view_layer.objects.active = arm
+bpy.ops.object.mode_set(mode='EDIT')
+eb = arm.data.edit_bones; mi = arm.matrix_world.inverted()
+jaw = eb.new('Mandibula'); jaw.head = mi @ mathutils.Vector((0.395, 0, 0.298)); jaw.tail = mi @ mathutils.Vector((0.475, 0, 0.255))
+jaw.parent = eb['tripo::bone_16'] if 'tripo::bone_16' in eb else eb['bone_16']; jaw.use_connect = False
+bpy.ops.object.mode_set(mode='OBJECT')
+bpy.ops.object.select_all(action='DESELECT'); me.select_set(True); bpy.context.view_layer.objects.active = me
+vg = me.vertex_groups.new(name='Mandibula')
+n = 0
+for v in me.data.vertices:
+    w = me.matrix_world @ v.co
+    if w.x < 0.37 or abs(w.y) > 0.09: continue
+    k = sm(0.37, 0.405, w.x) * sm(0.004, -0.012, w.z - linha(w.x))   # para frente do canto e abaixo da linha
+    if k <= 0.01: continue
+    for g in v.groups: g.weight *= (1 - k)
+    vg.add([v.index], k, 'REPLACE'); n += 1
+print('vertices na mandibula', n)
 # 3) material simples: só cor e normal (o resto vira parâmetro no motor)
 mat = me.data.materials[0]; nt = mat.node_tree; bsdf = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
 for inp in ('Metallic', 'Roughness'):
