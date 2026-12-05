@@ -64,6 +64,7 @@ import { EXPR, rosto, mistExpr, criarMolas, suave } from './anim.js';
 import { carregarClipe, prepararRen, poseDoClipe, misturarPoses, aplicarPose } from './mixamo.js';
 import { criarDoElenco, criarObjeto } from './elenco3d.js';
 import { criarCenario, animarCenario } from './cenarios3d.js';
+import { eCriatura, criarCriatura, animarCriatura } from './criatura3d.js';
 
 const W = 1080, H = 1920;
 const q = new URLSearchParams(location.search);
@@ -94,6 +95,7 @@ const usados = new Set(); HS.cenas.forEach(c => (c.personagens || []).forEach(p 
 const PER = {};
 for (const id of usados) {
   const f = (HS.elenco || {})[id] || {};
+  if (eCriatura(f)) { const per = criarCriatura(id, f); cena.add(per.raiz); PER[id] = per; continue; }   // bicho/inimigo modelado (criatura3d.js)
   const per = criarDoElenco(id, f);
   cena.add(per.raiz); prepararRen(per);
   per.molas = criarMolas(per);
@@ -130,7 +132,12 @@ const EV = {}; for (const id of usados) EV[id] = [];
 const FX = [];                                  // efeitos visuais com tempo
 const MOV = {}; for (const id of usados) MOV[id] = [];   // deslocamentos no chão (investida, empurrão)
 const MIRA = {}; for (const id of usados) MIRA[id] = []; // virar para o alvo
-function ev(id, t0, dur, clipe, o = {}) { if (EV[id] && CLIP[clipe]) EV[id].push({ t0, t1: t0 + dur, clipe, pri: 1, ...o }); }
+const EVC = {}; for (const id of usados) EVC[id] = [];   // eventos das criaturas (animação procedural)
+const CRI = { golpe: 'ataque', golpe2: 'ataque', golpe3: 'ataque', corre: 'corre', anda: 'anda', atingido: 'atingido', tropeca: 'queda', levanta: 'levanta',
+  morte: 'morte', fala: 'rosna', discute: 'rosna', raiva: 'rosna', surpreso: 'rosna', magia: 'uivo', magia2: 'uivo', medo: 'recua', triste: 'idle', idle: 'idle' };
+function ev(id, t0, dur, clipe, o = {}) {
+  if (PER[id] && PER[id].criatura) { const an = o.anim || CRI[clipe]; if (an) EVC[id].push({ t0, t1: t0 + dur, anim: an, pri: o.pri || 1 }); return; }
+  if (EV[id] && CLIP[clipe]) EV[id].push({ t0, t1: t0 + dur, clipe, pri: 1, ...o }); }
 const prot = HS.protagonista || 'ren';
 const quemFaz = (a, f) => a.id || (f.quem !== 'narrador' && PER[f.quem] ? f.quem : prot);
 
@@ -150,6 +157,7 @@ FALAS.forEach((f, fi) => {
       case 'golpe': {
         const c = (a.arma === 'machado' || a.arma === 'tocha') ? 'golpe2' : 'golpe';
         ev(id, t - 0.35, 1.35, c, { pri: 5, de: 0.3, arma: a.arma || 'espada' });
+        if (PER[id].criatura) MOV[id].push({ t0: t + 0.05, t1: t + 0.3, dist: 0.9 * (PER[id].escala || 1) * 0.5, alvo, gap: 0.9 + (PER[id].escala || 1) * 0.7 });
         const ti = t + 0.55;
         FX.push({ tipo: 'rastro', t: t + 0.25, dur: 0.35, id });
         if (alvo) { FX.push({ tipo: 'impacto', t: ti, id: alvo }); reacao(alvo, ti, a.reacao, id); }
@@ -184,6 +192,10 @@ FALAS.forEach((f, fi) => {
       case 'queda': reacao(id, t, 'queda'); break;
       case 'ofegante': ev(id, t, a.dur || 2.2, 'triste', { pri: 4 }); FX.push({ tipo: 'suor', t, dur: a.dur || 2.2, id }); break;
       case 'aura': FX.push({ tipo: 'aura', t, dur: a.dur || 3, id, cor: a.cor || 'roxo' }); break;
+      case 'uivo': ev(id, t - 0.15, a.dur || 2.6, 'uivo', { pri: 5, anim: 'uivo' }); FX.push({ tipo: 'linhas', t: t + 0.3, dur: 1.4, id }); FX.push({ tipo: 'tremor', t: t + 0.3, dur: 1.6 }); break;
+      case 'rosna': ev(id, t - 0.1, a.dur || 2.2, 'raiva', { pri: 4, anim: 'rosna' }); break;
+      case 'recua': ev(id, t - 0.1, a.dur || 1.6, 'medo', { pri: 4, anim: 'recua' }); MOV[id].push({ t0: t, t1: t + (a.dur || 1.6) * 0.8, dist: -(a.dist ?? 0.12) * ESPACO }); break;
+      case 'morte': ev(id, t, 99, 'morte', { pri: 7, anim: 'morte' }); FX.push({ tipo: 'poeira', t: t + 0.8, id }); break;
       case 'impacto': FX.push({ tipo: 'linhas', t, dur: 0.6, id }); FX.push({ tipo: 'flash', t, dur: 0.12 }); break;
     }
   }
@@ -201,6 +213,11 @@ function reacao(id, t, tipo = 'atingido', de = null) {
 // ---------------- sequência por personagem: eventos de maior prioridade por cima, idle preenchendo os buracos
 const SEQ = {};
 for (const id of usados) {
+  if (PER[id].criatura) {   // criaturas: resolve sobreposição dos eventos pela prioridade
+    const ok = [];
+    for (const e of EVC[id].sort((a, b) => a.t0 - b.t0)) { const e2 = { ...e }; for (const o of ok) if (e2.t0 < o.t1 && e2.t1 > o.t0) { if (e2.pri >= o.pri) o.t1 = Math.min(o.t1, e2.t0); else e2.t0 = Math.max(e2.t0, o.t1); } if (e2.t1 - e2.t0 > 0.1) ok.push(e2); }
+    EVC[id] = ok.filter(e => e.t1 - e.t0 > 0.1).sort((a, b) => a.t0 - b.t0); continue;
+  }
   const evs = EV[id].sort((a, b) => a.t0 - b.t0);
   // resolve sobreposição: quem tem prioridade maior corta o outro
   const lim = [];
@@ -258,7 +275,7 @@ function baseEm(id, t, ci) {
     const u = suave(Math.min(1, (t - m.t0) / (m.t1 - m.t0)));
     let dx, dz;
     if (m.de && PER[m.de]) { const o = posBase(m.de, m.t0, ci); dx = x - o.x; dz = z - o.z; const n = Math.hypot(dx, dz) || 1; dx /= -n; dz /= -n; }
-    else if (m.alvo && PER[m.alvo]) { const o = posBase(m.alvo, m.t0, ci); dx = o.x - x; dz = o.z - z; const n = Math.hypot(dx, dz) || 1; const d = Math.min(m.dist, n - 0.75); dx = dx / n * d / m.dist; dz = dz / n * d / m.dist; }
+    else if (m.alvo && PER[m.alvo]) { const o = posBase(m.alvo, m.t0, ci); dx = o.x - x; dz = o.z - z; const n = Math.hypot(dx, dz) || 1; const gap = m.gap || 0.75 + 0.8 * ((PER[id].escala || 1) - 1 + (PER[m.alvo].escala || 1) - 1); const d = Math.max(0, Math.min(m.dist, n - gap)); dx = dx / n * d / m.dist; dz = dz / n * d / m.dist; }
     else { dx = Math.sin(ry); dz = Math.cos(ry); }
     x += dx * m.dist * u; z += dz * m.dist * u;
   }
@@ -322,7 +339,7 @@ const PLANOS = [];
   PLANOS.push({ tipo: 'escolha', t0: T_ESC, t1: D + 1, ci: HS.cenas.length - 1, id: prot, lado: 1, seed: 0.5 });
 }
 function enquadrar(pl, t) {
-  const u = (t - pl.t0) / Math.max(0.1, pl.t1 - pl.t0), push = 1 - 0.08 * suave(u);
+  const u = (t - pl.t0) / Math.max(0.1, pl.t1 - pl.t0), push = (1 - 0.08 * suave(u)) * (PER[pl.id] && PER[pl.id].criatura ? 0.55 + 0.45 * PER[pl.id].escala : 1);
   const L = pl.lado;
   const h = cabeca(pl.id), q = quadril(pl.id);
   const fr = PER[pl.id].raiz.rotation.y;                     // para onde o personagem olha
@@ -330,7 +347,8 @@ function enquadrar(pl, t) {
   const ids = (HS.cenas[pl.ci].personagens || []).map(p => p.id).filter(id => PER[id] && PER[id].raiz.visible);
   if (pl.tipo === 'geral' || pl.tipo === 'escolha') {
     const c = V(0, 0, 0); ids.forEach(i => c.add(quadril(i))); c.divideScalar(Math.max(1, ids.length));
-    const larg = Math.max(1.6, ...ids.map(i => Math.abs(quadril(i).x - c.x) * 2 + 1.0));
+    const larg = Math.max(1.6, ...ids.map(i => Math.abs(quadril(i).x - c.x) * 2 + 1.0 + (PER[i].criatura ? PER[i].escala * 1.2 : 0)));
+    if (ids.some(i => PER[i].criatura)) { const d = (larg / 2) / Math.tan(10.8 * DEG) * 0.95 * push; const hy = Math.max(...ids.map(i => cabeca(i).y)); return { p: V(c.x + L * 0.6, 1.2 + d * 0.08, c.z + d), o: V(c.x, Math.max(1.05, hy * 0.55), c.z), fov: 38 }; }
     const d = (larg / 2) / Math.tan(10.8 * DEG) * 0.95 * push;
     return { p: V(c.x + L * 0.6, 1.55 + d * 0.05, c.z + d), o: V(c.x, 1.05, c.z), fov: 38 };
   }
@@ -349,10 +367,17 @@ function enquadrar(pl, t) {
   }
   if (pl.tipo === 'acao') {
     let c = q.clone(), larg = 1.4;
-    if (pl.alvo && PER[pl.alvo]) { const o = quadril(pl.alvo); c = q.clone().add(o).multiplyScalar(0.5); larg = q.distanceTo(o) + 1.4; }
+    if (pl.alvo && PER[pl.alvo]) { const o = quadril(pl.alvo); c = q.clone().add(o).multiplyScalar(0.5); larg = q.distanceTo(o) + 1.4 + (PER[pl.alvo].criatura ? PER[pl.alvo].escala : 0); }
+    if (PER[pl.id].criatura) larg += PER[pl.id].escala * 1.2;
     if (pl.a === 'investida') larg += 1.2;
     const d = Math.max(4.2, (larg / 2) / Math.tan(10.5 * DEG) * 0.72);
     const alto = pl.a === 'pulo' ? 0.35 : 0;
+    const cri = [pl.id, pl.alvo].find(i => i && PER[i] && PER[i].criatura);
+    if (cri) {   // bicho grande: enquadra até a cabeça dele (uivo, bote)
+      const hc = cabeca(cri), alvoY = Math.max(1.0, hc.y * (pl.a === 'uivo' ? 0.8 : 0.6));
+      const d2 = Math.max(d, (hc.y + 0.6) / Math.tan(17 * DEG) * 0.62);
+      return { p: V(c.x + L * 1.2, 1.2 + (pl.a === 'uivo' ? 0.3 : 0), c.z + d2), o: V(c.x, alvoY, c.z), fov: 40 };
+    }
     return { p: V(c.x + L * 1.2, 1.15 + alto, c.z + d), o: V(c.x, 0.95 + alto, c.z), fov: 40 };
   }
   return { p: V(h.x + fx * 2.2, 1.35, h.z + fz * 2.2 + 0.5), o: V(q.x, 1.15, q.z), fov: 34 };
@@ -402,7 +427,8 @@ const auras = {};
 function auraDe(id) {
   if (auras[id]) return auras[id];
   const g = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 18), new THREE.MeshBasicMaterial({ color: 0xa64dff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-  g.scale.set(0.85, 1.55, 0.85); cena.add(g); auras[id] = g; return g;
+  g.scale.set(0.85, 1.55, 0.85); if (PER[id] && PER[id].criatura) { const S = PER[id].escala; g.scale.set(0.9 * S, 0.9 * S, 1.8 * S); }
+  cena.add(g); auras[id] = g; return g;
 }
 [bola, halo].forEach(o => { o.material.userData.outlineParameters = { visible: false }; });
 const mao = (id) => { const v = V(0, 0, 0); PER[id].B.handR.getWorldPosition(v); return v; };
@@ -415,6 +441,7 @@ function efeitos(t) {
     const u = t - e.t; const dur = e.dur ?? 0.4;
     if (u < 0 || u > dur + 0.5) continue;
     const per = e.id && PER[e.id]; if (e.id && (!per || !per.raiz.visible)) continue;
+    if (e.tipo === 'tremor' && u < dur) tremer = Math.max(tremer, 0.035 * (1 - u / dur));
     if (e.tipo === 'flash' && u < dur) flash = Math.max(flash, 0.8 * (1 - u / dur));
     if (e.tipo === 'impacto' && u < 0.34) {
       const [x, y] = proj(cabeca(e.id).add(V(0, -0.25, 0))); const k = u / 0.34;
@@ -446,7 +473,7 @@ function efeitos(t) {
       fx2.globalAlpha = 1; estrela(x, y, 46 * pis, 4, '#ffffff', u * 6); estrela(x, y, 26 * pis, 4, cssCor(e.cor), u * 6 + 0.4);
     }
     if (e.tipo === 'aura' && u < dur) {
-      const a = auraDe(e.id); a.position.copy(quadril(e.id)).add(V(0, 0.15, 0)); a.material.color.set(COR[e.cor] || COR.roxo);
+      const a = auraDe(e.id); a.position.copy(quadril(e.id)).add(V(0, 0.15, 0)); a.rotation.y = per.raiz.rotation.y; a.material.color.set(COR[e.cor] || COR.roxo);
       a.material.opacity = (0.32 + 0.12 * Math.sin(u * 9)) * Math.min(suave(u / 0.3), 1 - suave((u - dur + 0.4) / 0.4));
       const rr = mulberry(3); const c = cssCor(e.cor);
       for (let i = 0; i < 26; i++) { const ph = (u * 0.8 + rr()) % 1; const p = quadril(e.id).add(V((rr() - 0.5) * 0.9, -0.8 + ph * 2.2, (rr() - 0.5) * 0.5)); const [x, y] = proj(p); fx2.fillStyle = c; fx2.globalAlpha = (1 - ph) * 0.9; fx2.fillRect(x - 5, y - 14, 10, 28); }
@@ -550,6 +577,11 @@ window.quadro = (t) => {
   for (const id of usados) {
     const per = PER[id]; const b = baseEm(id, t, ci);
     per.raiz.visible = !!b; if (!b) continue;
+    if (per.criatura) {
+      per.raiz.position.set(b.x, 0, b.z); per.raiz.rotation.set(0, b.ry, 0);
+      const c0 = TL.cenas[ci].start, movendo = MOV[id].some(m => m.t0 >= c0 && t >= m.t0 && t < m.t1 && !m.de);
+      animarCriatura(per, t, EVC[id], movendo); per.raiz.updateMatrixWorld(true); continue;
+    }
     const { p, s } = poseEm(id, t);
     aplicarPose(per, p, b);
     per.raiz.position.y = puloAltura(id, t);

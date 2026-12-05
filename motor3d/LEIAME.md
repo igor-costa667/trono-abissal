@@ -39,3 +39,9 @@ Decisão do Igor: os episódios passam para o 3D usando o Ren de peças/cápsula
 - Render: ~0,6 s por quadro em cada processo; `--partes 2` usa 2 núcleos (1 min de vídeo ≈ 9 a 10 min).
 - Teste: `testes/teste_3d_ep02.mp4` (o ep. 2 refeito em 3D com o áudio publicado).
 - A rotina só usa o 3D quando `serie/estado.json` tiver `"motor": "3d"` (passo 6-3D do CLAUDE.md).
+
+## Criaturas (05/12/2026)
+- `criatura3d.js`: bichos e inimigos no estilo dos bonecos, com animação procedural (sem Mixamo): idle, anda, corre, ataque (bote), uivo, rosna, recua, atingido, queda, levanta, morte. `criarCriatura(id, ficha)` devolve o mesmo formato dos personagens (`raiz`, `B.head`, `B.hips`, `B.handR` = boca, `mats`), então câmera, efeitos, alvo de feitiço e golpe funcionam igual. O `episodio.html` usa a criatura quando o elenco tem `"tipo"` conhecido (`lobo`).
+- Vorgath (referência do Igor em `serie/referencias/vorgath_referencia.png`): lobo negro colossal, pelo eriçado, olhos vermelhos brilhando, rachaduras vermelhas no chão e fumaça preta.
+- `ver_criatura.html?anim=<anim>&vista=lado|frente|tres4|baixo&tam=1.8`: folha de conferência com o Ren ao lado.
+- Bicho novo: escreva `criarX()` no mesmo formato e registre em `TIPOS`.

@@ -50,3 +50,17 @@ No personagem da cena: `"segura": "espada"` (ou machado, cajado, tocha, escudo) 
 - Pelo menos uma ação a cada ~5 s. Se o narrador conta algo físico, o personagem faz.
 - Separe os personagens na cena (x 0.15 / 0.45 / 0.85) para que golpes e quedas não fiquem atrás de outro personagem.
 - Teste antes do render completo: renderize 3 ou 4 quadros das ações com `motor_video.py still` (veja o passo 6 do CLAUDE.md).
+
+## Criaturas em 3D (Igor, 05/12/2026)
+Todo animal ou inimigo que aparece ganha modelo 3D (`motor3d/criatura3d.js`). Hoje: `"tipo": "lobo"` (Vorgath: `"tamanho": 1.8`, `"cor": "preto"`, `"olhos": "vermelho"`; rachaduras vermelhas no chão e fumaça preta saem sozinhas; `"corrompido": false` tira).
+
+| tipo (no bicho) | o que aparece |
+| --- | --- |
+| `rosna` | cabeça baixa, dentes à mostra, orelhas para trás, tremendo |
+| `uivo` | cabeça para cima, boca aberta, a tela treme (não use nos 3 primeiros s: o texto do gancho cobre a cabeça) |
+| `golpe` | bote: agacha, salta para a frente com a boca aberta até o `alvo` (o alvo reage) |
+| `investida` | corre (trote rápido) |
+| `recua` | anda para trás, encolhido (`dist` em fração da tela) |
+| `atingido` / `queda` | tranco para trás / cai de lado e levanta |
+| `morte` | cai de lado e fica |
+Conferir o modelo: `node motor3d/servidor.js "ver_criatura.html?anim=uivo&vista=tres4" still 1.2 q.png` (de dentro de `motor3d/`).
