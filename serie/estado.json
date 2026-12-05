@@ -775,8 +775,14 @@
     "b": "Manda o Leif pra casa",
     "b_sub": "Leif salvo, Ren sozinho"
    },
-   "votos": null,
-   "vencedora": null,
+   "votos": {
+    "A": 0,
+    "B": 1,
+    "total_pessoas": 1,
+    "detalhe": "'B' (@lisandrathaina, 04/12 20h52 BRT); 'Up' (@s.c.iago) não é voto",
+    "obs": "havendo voto, o público decide (regra do Igor)"
+   },
+   "vencedora": "B",
    "creditos_elevenlabs": 1010,
    "story_id": "18150898816587113",
    "gancho": "E se seu amigo quisesse uma espada maldita?",
@@ -797,7 +803,22 @@
     "dilema pessoal sobre o Leif (levar ou mandar para casa) no lugar de um dilema só de caminho"
    ],
    "legenda_1a_linha": "E se seu amigo quisesse uma espada maldita? O Leif contou por que desceu ao Abismo da primeira vez.",
-   "link": "https://www.instagram.com/reel/Dgi0YOOg3Wc/"
+   "link": "https://www.instagram.com/reel/Dgi0YOOg3Wc/",
+   "metricas": {
+    "coletado_em": "2026-12-05T07:08-03:00",
+    "views": 145,
+    "alcance": 132,
+    "tempo_medio_s": 7.9,
+    "tempo_medio": 7.9,
+    "skip_rate": 0.654,
+    "pulo_3s": 0.654,
+    "compartilhamentos": 0,
+    "compart": 0,
+    "salvamentos": 0,
+    "salvos": 0,
+    "comentarios": 2,
+    "obs": "leitura de 05/12 7h08 (Windsor)"
+   }
   }
  ],
  "promo": [
@@ -2047,7 +2068,13 @@
    }
   ],
   "resumo_diario": [],
-  "ajustes_para_o_proximo": [],
+  "ajustes_para_o_proximo": [
+   {
+    "criado_em": "2026-12-05T07:10-03:00",
+    "motivo": "Roteiro do ep. 13 pedido pelo Igor em 05/12 (B venceu o ep. 12 com 1 voto; ep. 12 teve pulo nos 3 s de 65,4% e tempo médio de 7,9 s)",
+    "ajuste": "Ep. 13 (12h): o Leif voltou para Frostheim e o Ren desceu SOZINHO ao andar 5, com o Vorgath no caminho da forja. Escolha: A = 'Enfrentar o Vorgath' (força total, mas a mana pode acabar no meio da luta) / B = 'Passar sem lutar' (economiza mana; se for descoberto, não tem pra onde fugir). a_curta 'Enfrentar o Vorgath', b_curta 'Passar sem lutar'. gancho_tela: 'Sozinho no andar 5. O *Vorgath* já sentiu o cheiro dele.' Gancho falado até 3 s (ex.: 'O Ren desceu sozinho pro andar 5.'), sem recap: 'B venceu, o Leif voltou pra Frostheim' vai só na legenda. 3-15 s: consequência de A (Ren encara o escuro com a bola de fogo crescendo na mão: feitiço/aura; o lobo NÃO aparece, o motor não tem bichos: só o uivo, sombra e impacto). 15-27 s: consequência de B (passar quieto guardando mana: sem 'sumir nas sombras', que o motor não mostra; use investida curta ou nenhuma ação). 27-35 s: Ren no meio da ação, sem resumo. Fim: pergunta + A + B lidas e 'Comenta A ou B. E salva pra não perder o Episódio 14 às 20h.' (pedido = salvar), corte seco. Legenda do Igor como base: 'EPISÓDIO 13 🟣 B venceu: o Leif voltou pra Frostheim e o Ren desceu sozinho pro andar 5. Agora o Vorgath está no caminho da forja.' + A/B + 'Comenta A ou B 👇 Salva pra não perder o Episódio 14, que sai hoje às 20h.' (ajustar para passar no legenda.py). Teste contra o ep. 12: pulo nos 3 s abaixo de 65,4% e tempo médio acima de 7,9 s."
+   }
+  ],
   "ajustes_aplicados": [
    {
     "criado_em": "2026-11-26T15:10-03:00",
