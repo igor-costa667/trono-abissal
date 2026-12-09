@@ -29,7 +29,8 @@
    "Leif tinha três runas e mesmo assim não conseguiu subir do andar 1; está vivo, mas sem força para andar sozinho (ep. 9)",
    "Bjorn, em dívida, contou a lenda da forja do andar 8 do castelo: armas de poder rápido (ep. 10)",
    "Bjorn avisou: para chegar ao andar 8, é preciso passar pelo Vorgath, o lobo do andar 5; quem pega arma da forja não volta o mesmo. Um uivo do Vorgath chegou até o andar 2 (ep. 11)",
-   "Leif confessou que da primeira vez desceu ao Abismo pela forja: quer uma arma do andar 8 para o pai respeitá-lo (ep. 12)"
+   "Leif confessou que da primeira vez desceu ao Abismo pela forja: quer uma arma do andar 8 para o pai respeitá-lo (ep. 12)",
+   "Um filhote de lobo sem trevas (olhos amarelos) vive no andar 5 e foge do Vorgath; correu para o Ren (ep. 14)"
   ],
   "historico_etica": [
    {
@@ -907,6 +908,51 @@
     "obs": "sem voto: o destino seguiu a lore (crescer antes de descer; guardar a mana)"
    },
    "vencedora": "B"
+  },
+  {
+   "n": 14,
+   "titulo": "O Filhote do Andar 5",
+   "arco": "A FORJA · PARTE 2 DE 6",
+   "publicado_em": "2026-12-09",
+   "horario": "20h",
+   "media_id": "18119138986858771",
+   "video": "episodios/ep14.mp4",
+   "story_video": "episodios/ep14_story.mp4",
+   "historia": "episodios/ep14_historia.json",
+   "duracao_video_s": 44.8,
+   "formato": "curto",
+   "motor": "3d",
+   "acabamento": "sem anúncio e sem cartão Seguir (formato curto, Igor 05/12)",
+   "escolha": {
+    "pergunta": "O filhote ou a mana?",
+    "a": "Salvar o filhote",
+    "a_sub": "Gasta o único fogo",
+    "b": "Fugir pela escada",
+    "b_sub": "Desce inteiro, filhote fica"
+   },
+   "pedido": "mandar",
+   "pedido_legenda": "segue pra ver o fim da Forja",
+   "creditos_elevenlabs": 705,
+   "story_id": "18137072218801113",
+   "gancho": "Ninguém te conta quem o Vorgath caça.",
+   "gancho_tela": "O Vorgath caça um *filhote*. Salva ou foge?",
+   "formula": "#3 Ninguém te conta",
+   "nota_gancho": 81.4,
+   "ganchos_testados": {
+    "#27 E se...?": "E se o Vorgath caçasse um filhote na sua frente? (81,4)",
+    "#3 (mais longo)": "Ninguém te conta o que o Vorgath caça no escuro. (87,0; passou de 3 s)",
+    "#21 Começa no meio da frase": "...e o filhote correu direto pro Ren. (39,2)"
+   },
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8"
+   },
+   "mudancas_testadas": [
+    "dilema moral com uma vida em jogo (filhote de lobo sem trevas)",
+    "gancho #3 Ninguém te conta no lugar do #27 (4 episódios seguidos)"
+   ],
+   "legenda_1a_linha": "Ninguém te conta quem o Vorgath caça. Andar 5: um filhote de lobo sem trevas correu direto pro Ren.",
+   "link": "https://www.instagram.com/tronoabissal/"
   }
  ],
  "promo": [
