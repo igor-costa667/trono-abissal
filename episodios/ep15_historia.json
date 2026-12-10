@@ -1,0 +1,83 @@
+{
+ "titulo": "O Lobo que Parou",
+ "parte": 15,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "arco": "A FORJA · PARTE 3 DE 6",
+ "ficha": {"nivel": 7, "mana": "1 bola de fogo", "runas": 1, "ouro": 0, "extra": "🔥 tocha: 10 min"},
+ "gancho_tela": "O Vorgath parou pelo *filhote*. Leva ou deixa?",
+ "cauda": 1.5,
+ "escolha": {
+  "pergunta": "Leva o filhote ou deixa?",
+  "a": "Levar o filhote",
+  "a_sub": "Desce sem mana pra proteger",
+  "b": "Deixar com o Vorgath",
+  "b_sub": "Desce sozinho, filhote fica",
+  "a_curta": "Levar o filhote",
+  "b_curta": "Deixar com o Vorgath",
+  "pedido": "Salva pra votar amanhã"
+ },
+ "elenco": {
+  "ren": {"nome": "Ren", "voz": "ren", "corpo": "magro", "altura": 1.65, "pele": "clara", "cabelo": "curto", "cabelo_cor": "preto", "olhos": "castanho", "roupa": "tunica", "roupa_cor": "oliva", "baixo": "calca", "baixo_cor": "marrom"},
+  "vorgath": {"nome": "Vorgath", "tipo": "lobo", "cor": "preto", "olhos": "vermelho", "tamanho": 1.8},
+  "filhote": {"nome": "Filhote", "tipo": "lobo_pecas", "cor": "cinza", "olhos": "amarelo", "tamanho": 0.42, "corrompido": false}
+ },
+ "cenas": [
+  {
+   "cenario": "masmorra", "luz": "noite",
+   "personagens": [
+    {"id": "ren", "x": 0.12, "olhando": "direita", "segura": "tocha"},
+    {"id": "filhote", "x": 0.62, "z": -0.2, "olhando": "esquerda"},
+    {"id": "vorgath", "x": 1.15, "z": -1.2, "olhando": "esquerda"}
+   ],
+   "falas": [
+    {"quem": "narrador", "txt": "E se seu fogo não parasse o lobo?",
+     "acao": [
+      {"id": "vorgath", "tipo": "rosna", "em": -1.4, "dur": 1.6},
+      {"id": "ren", "tipo": "feitico", "cor": "vermelho", "alvo": "vorgath", "reacao": "queda", "palavra": "fogo"}
+     ]},
+    {"quem": "narrador", "txt": "Leva o filhote? Ou deixa com o lobo?",
+     "acao": [
+      {"id": "filhote", "tipo": "recua", "dist": 0.04, "palavra": "filhote"},
+      {"id": "vorgath", "tipo": "rosna", "palavra": "lobo"}
+     ]},
+    {"quem": "narrador", "txt": "Andar 5. A última bola de fogo do Ren acabou.",
+     "ficha": {"mana": "0"},
+     "acao": {"id": "ren", "tipo": "ofegante", "palavra": "acabou"}},
+    {"quem": "narrador", "txt": "O Vorgath caiu. E levantou.",
+     "acao": {"id": "vorgath", "tipo": "queda", "palavra": "caiu"}},
+    {"quem": "narrador", "txt": "Aí o filhote correu e parou na frente do Ren.",
+     "acao": {"id": "filhote", "tipo": "investida", "dist": 0.3, "palavra": "correu"}},
+    {"quem": "ren", "txt": "Ei... sai daí, pequeno!", "expressao": "surpreso",
+     "acao": {"id": "ren", "tipo": "impacto", "em": 0.2}},
+    {"quem": "narrador", "txt": "O Vorgath rosnou. E não atacou.",
+     "acao": {"id": "vorgath", "tipo": "rosna", "palavra": "rosnou"}},
+    {"quem": "narrador", "txt": "Ele só olhou pro filhote. E uivou.",
+     "acao": {"id": "vorgath", "tipo": "uivo", "palavra": "uivou"}}
+   ]
+  },
+  {
+   "cenario": "masmorra", "luz": "noite",
+   "personagens": [
+    {"id": "ren", "x": 0.15, "olhando": "direita", "segura": "tocha"},
+    {"id": "filhote", "x": 0.38, "z": 0.1, "olhando": "direita"},
+    {"id": "vorgath", "x": 1.15, "z": -1.2, "olhando": "esquerda"}
+   ],
+   "falas": [
+    {"quem": "narrador", "txt": "Se levar, desce pro andar 6 sem mana.",
+     "acao": {"id": "ren", "tipo": "investida", "dist": 0.05, "palavra": "desce"}},
+    {"quem": "narrador", "txt": "Se deixar, desce sozinho. Mas o filhote fica com o Vorgath.",
+     "acao": {"id": "filhote", "tipo": "recua", "dist": 0.03, "palavra": "fica"}},
+    {"quem": "narrador", "txt": "E se o Vorgath for o pai dele?",
+     "acao": {"id": "vorgath", "tipo": "rosna", "palavra": "pai"}},
+    {"quem": "narrador", "txt": "O que o Ren faz?", "le_escolha": "pergunta",
+     "acao": {"id": "ren", "tipo": "impacto", "em": 0.1}},
+    {"quem": "narrador", "txt": "A: leva o filhote, e desce sem mana nenhuma.", "le_escolha": "a"},
+    {"quem": "narrador", "txt": "B: deixa o filhote com o Vorgath, e desce sozinho.", "le_escolha": "b"},
+    {"quem": "narrador", "txt": "Comenta A ou B. E salva pra votar amanhã.", "le_escolha": "comenta"}
+   ]
+  }
+ ]
+}
