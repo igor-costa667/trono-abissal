@@ -984,6 +984,53 @@
     "obs": "sem voto: o destino seguiu a lore (A, salvar o filhote: o Ren tem ética, e a mana cresce com o uso)"
    },
    "vencedora": "A"
+  },
+  {
+   "n": 15,
+   "titulo": "O Lobo que Parou",
+   "arco": "A FORJA · PARTE 3 DE 6",
+   "publicado_em": "2026-12-10",
+   "horario": "20h",
+   "media_id": "18098835272269264",
+   "video": "episodios/ep15.mp4",
+   "story_video": "episodios/ep15_story.mp4",
+   "historia": "episodios/ep15_historia.json",
+   "duracao_video_s": 42.4,
+   "formato": "curto",
+   "motor": "3d",
+   "acabamento": "sem anúncio e sem cartão Seguir (formato curto, Igor 05/12)",
+   "escolha": {
+    "pergunta": "Leva o filhote ou deixa?",
+    "a": "Levar o filhote",
+    "a_sub": "Desce sem mana pra proteger",
+    "b": "Deixar com o Vorgath",
+    "b_sub": "Desce sozinho, filhote fica"
+   },
+   "pedido": "salvar",
+   "pedido_legenda": "manda pra aquele amigo",
+   "creditos_elevenlabs": 370,
+   "story_id": "18385815736215250",
+   "gancho": "E se seu fogo não parasse o lobo?",
+   "gancho_tela": "O Vorgath parou pelo *filhote*. Leva ou deixa?",
+   "formula": "#27 E se...?",
+   "nota_gancho": 87.0,
+   "ganchos_testados": {
+    "#27 (mais longo)": "E se seu último fogo não parasse o lobo? (100,0; passou de 3 s)",
+    "#3 Ninguém te conta": "Ninguém te conta por que o Vorgath parou. (81,4; repetiria o ep. 14)",
+    "#18 Abre na ação": "Olha só: o Vorgath levou fogo e levantou. (80,2)",
+    "#21 Começa no meio da frase": "...e o Vorgath parou na frente do filhote. (39,2)"
+   },
+   "misterio": "E se o Vorgath for o pai do filhote?",
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8"
+   },
+   "mudancas_testadas": [
+    "mistério para teoria nos comentários (o Vorgath é o pai do filhote?)",
+    "gancho #27 com 'você' e a bola de fogo no Vorgath nos 3 primeiros s (no lugar do #3 do ep. 14)"
+   ],
+   "legenda_1a_linha": "E se seu fogo não parasse o lobo? Andar 5: o Ren gastou a última bola de fogo no Vorgath, e ele levantou.",
+   "link": "https://www.instagram.com/tronoabissal/"
   }
  ],
  "promo": [
