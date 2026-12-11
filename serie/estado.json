@@ -1141,6 +1141,53 @@
     "obs": "havendo voto, o público decide (regra do Igor)"
    },
    "vencedora": "A"
+  },
+  {
+   "n": 17,
+   "titulo": "O Filhote Virando Trevas",
+   "arco": "A FORJA · PARTE 5 DE 6",
+   "publicado_em": "2026-12-11",
+   "horario": "20h",
+   "media_id": "17992373673106398",
+   "video": "episodios/ep17.mp4",
+   "story_video": "episodios/ep17_story.mp4",
+   "historia": "episodios/ep17_historia.json",
+   "duracao_video_s": 41.7,
+   "formato": "curto",
+   "motor": "3d",
+   "acabamento": "sem anúncio e sem cartão Seguir (formato curto, Igor 05/12)",
+   "escolha": {
+    "pergunta": "Gasta a runa ou guarda?",
+    "a": "Gastar a última runa",
+    "a_sub": "Salva o filhote, fica sem nada",
+    "b": "Guardar pra forja",
+    "b_sub": "Runa salva, filhote vira trevas"
+   },
+   "pedido": "salvar",
+   "pedido_legenda": "manda pra aquele amigo",
+   "creditos_elevenlabs": 365,
+   "story_id": "18105192923552378",
+   "gancho": "E se o seu filhote virasse o monstro?",
+   "gancho_tela": "O filhote está virando *trevas*. Gasta a runa?",
+   "formula": "#27 E se...?",
+   "nota_gancho": 87.0,
+   "ganchos_testados": {
+    "#27 (sem 'seu')": "E se o filhote virasse um Vorgath? (59,6)",
+    "#3 Ninguém te conta": "Ninguém te conta o que o lobo faz com seu filhote. (81,4)",
+    "#18 Abre na ação": "Olha só: o seu filhote tá virando trevas. (52,2)",
+    "#21 Começa no meio da frase": "...e o filhote que você salvou tá virando trevas. (37,8)"
+   },
+   "misterio": "Será que o Vorgath também já foi filhote?",
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8"
+   },
+   "mudancas_testadas": [
+    "resposta ao mistério na tela (filhote virando trevas: pelo escuro, aura roxa, fumaça) + mistério novo para teoria",
+    "dilema com o último recurso da ficha (a única runa)"
+   ],
+   "legenda_1a_linha": "E se o seu filhote virasse o monstro? Andar 5: o filhote que o Ren deixou está ficando preto perto do Vorgath.",
+   "link": "https://www.instagram.com/tronoabissal/"
   }
  ],
  "promo": [
