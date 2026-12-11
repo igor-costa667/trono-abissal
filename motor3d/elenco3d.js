@@ -15,6 +15,10 @@ const OLHOS = { castanho: 0x3a2618, azul: 0x2a5a9a, verde: 0x2f6a3a, vermelho: 0
 const cor = (tab, v, padrao) => (v && tab[v] !== undefined ? tab[v] : padrao);
 
 function paletaDe(f) {
+  if (f.tipo === 'esqueleto') {   // morto-vivo do castelo (andares 6 e 7): osso por inteiro, olhos vermelhos
+    const osso = 0xd8d0b6, sujo = 0xb3aa8e;
+    return { pele: osso, cabelo: 0x1b1b24, tunica: osso, tunica2: sujo, calca: osso, bota: 0x3a3a40, cinto: 0x2b2b30, mochila: null, olho: 0x0b0b0e };
+  }
   if (f.id === 'ren' || f.nome === 'Ren') {
     const base = (f.roupa === 'moletom' || f.fase === 'moletom') ? PALETAS.ren_moletom : PALETAS.ren_f1;
     return { ...base };
@@ -41,6 +45,7 @@ export function criarDoElenco(id, f = {}) {
   const altura = { crianca: 0.75, baixo: 0.92, alto: 1.08 }[f.altura] || 1;
   raiz.scale.setScalar(altura);
   per.altura = altura;
+  if (f.tipo === 'esqueleto') montarEsqueleto(per, f);
   // careca: esconde o cabelo (as mechas ficam num grupo filho da cabeça)
   if (f.cabelo === 'careca') {
     B.cabelo.visible = false;
@@ -84,6 +89,38 @@ export function criarDoElenco(id, f = {}) {
     }
   }
   return per;
+}
+
+// esqueleto (Igor, 05/12: todo inimigo aparece em 3D). Mesmo corpo de cápsulas, em osso:
+// membros finos, costelas e esterno escuros no peito, órbitas pretas com brilho vermelho, sem cabelo nem sobrancelha.
+function montarEsqueleto(per, f) {
+  const { B } = per;
+  B.cabelo.visible = false;
+  for (const s of ['L', 'R']) if (B.sob && B.sob[s]) B.sob[s].visible = false;
+  for (const k of ['uaL', 'uaR', 'faL', 'faR', 'thL', 'thR', 'shL', 'shR']) B[k].children.forEach(o => { if (o.isMesh) { o.scale.x *= 0.55; o.scale.z *= 0.55; } });
+  for (const k of ['spine']) B[k].children.forEach(o => { if (o.isMesh) { o.scale.x *= 0.7; o.scale.z *= 0.75; } });
+  const escuro = toon(0x2a2620);
+  for (const [i, y] of [0.03, 0.08, 0.13].entries()) {
+    for (const lado of [1, -1]) {
+      const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.09 - i * 0.008, 4, 8), escuro);
+      c.rotation.z = Math.PI / 2 + lado * 0.25; c.position.set(lado * 0.075, y, 0.148 + 0.004 * i); B.chest.add(c);
+    }
+  }
+  const esterno = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.02), escuro); esterno.position.set(0, 0.09, 0.15); B.chest.add(esterno);
+  for (const lado of [1, -1]) {   // vão entre as costelas e a bacia
+    const v = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.08, 4, 8), escuro); v.position.set(lado * 0.06, 0.02, 0.135); B.spine.add(v);
+  }
+  const brilho = new THREE.MeshBasicMaterial({ color: 0xff2a1a });
+  for (const s of ['L', 'R']) {
+    const g = B.olhos[s];
+    g.traverse(o => { if (o.isMesh) o.material = toon(0x0b0b0e); }); g.scale.multiplyScalar(1.45);
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), brilho); p.position.set(0, 0, 0.02); g.add(p);
+  }
+  const nariz = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.04, 3), toon(0x1a1814)); nariz.position.set(0, 0.12, 0.165); nariz.rotation.x = Math.PI; B.head.add(nariz);
+  const dentes = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.025, 0.02), toon(0xefe9d6)); dentes.position.set(0, 0.06, 0.158); B.head.add(dentes);
+  for (let i = -2; i <= 2; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.026, 0.022), escuro); d.position.set(i * 0.018, 0.06, 0.16); B.head.add(d); }
+  const luz = new THREE.PointLight(0xff3020, 0.15, 0.6); luz.position.set(0, 0.16, 0.3); B.head.add(luz);
+  per.esqueleto = true;
 }
 
 // objetos na mão (acoes.md: espada, machado, cajado, tocha, escudo)

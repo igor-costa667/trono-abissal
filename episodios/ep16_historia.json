@@ -1,0 +1,245 @@
+{
+ "titulo": "O Choro no Andar 6",
+ "parte": 16,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "arco": "A FORJA · PARTE 4 DE 6",
+ "ficha": {
+  "nivel": 7,
+  "mana": "0",
+  "runas": 1,
+  "ouro": 0,
+  "extra": "🔥 tocha: 10 min"
+ },
+ "gancho_tela": "O *filhote* chora lá atrás. Volta ou segue?",
+ "cauda": 1.5,
+ "escolha": {
+  "pergunta": "Volta ou segue?",
+  "a": "Voltar pelo filhote",
+  "a_sub": "Sobe sem mana até o Vorgath",
+  "b": "Seguir pra forja",
+  "b_sub": "Esqueleto na frente, só a tocha",
+  "a_curta": "Voltar pelo filhote",
+  "b_curta": "Seguir pra forja",
+  "pedido": "Manda pra quem voltaria"
+ },
+ "elenco": {
+  "ren": {
+   "nome": "Ren",
+   "voz": "ren",
+   "corpo": "magro",
+   "altura": 1.65,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "preto",
+   "olhos": "castanho",
+   "roupa": "tunica",
+   "roupa_cor": "oliva",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "esqueleto": {
+   "nome": "Esqueleto",
+   "tipo": "esqueleto",
+   "corpo": "magro",
+   "altura": "alto"
+  },
+  "vorgath": {
+   "nome": "Vorgath",
+   "tipo": "lobo",
+   "cor": "preto",
+   "olhos": "vermelho",
+   "tamanho": 1.8
+  },
+  "filhote": {
+   "nome": "Filhote",
+   "tipo": "lobo_pecas",
+   "cor": "cinza",
+   "olhos": "amarelo",
+   "tamanho": 0.42,
+   "corrompido": false
+  }
+ },
+ "cenas": [
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.15,
+     "olhando": "direita",
+     "segura": "tocha"
+    },
+    {
+     "id": "esqueleto",
+     "x": 0.85,
+     "olhando": "esquerda",
+     "segura": "espada"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "E se seu fogo acabasse no andar 6?",
+     "acao": [
+      {
+       "id": "esqueleto",
+       "tipo": "investida",
+       "dist": 0.08,
+       "em": -1.4
+      },
+      {
+       "id": "ren",
+       "tipo": "impacto",
+       "palavra": "fogo"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Volta pelo filhote? Ou segue pra forja?",
+     "acao": {
+      "id": "esqueleto",
+      "tipo": "impacto",
+      "palavra": "forja"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Andar 6. Mana zero. E a tocha acabando.",
+     "ficha": {
+      "extra": "🔥 tocha: 3 min"
+     },
+     "acao": {
+      "id": "ren",
+      "tipo": "ofegante",
+      "palavra": "tocha",
+      "dur": 1.5
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Um esqueleto do castelo avançou de espada.",
+     "etiqueta": "Esqueleto · andar 6",
+     "acao": {
+      "id": "esqueleto",
+      "tipo": "investida",
+      "dist": 0.18,
+      "palavra": "avançou"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Sem fogo... vai ter que ser na tocha!",
+     "expressao": "bravo",
+     "acao": {
+      "id": "ren",
+      "tipo": "golpe",
+      "arma": "tocha",
+      "alvo": "esqueleto",
+      "palavra": "tocha"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "A tocha acertou. O esqueleto nem sentiu.",
+     "acao": {
+      "id": "esqueleto",
+      "tipo": "impacto",
+      "palavra": "sentiu"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Tá, isso não tava no tutorial.",
+     "expressao": "surpreso",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "em": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "filhote",
+     "x": 0.4,
+     "z": 0.1,
+     "olhando": "direita"
+    },
+    {
+     "id": "vorgath",
+     "x": 1.15,
+     "z": -1.2,
+     "olhando": "esquerda"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "Lá em cima, o filhote chorava.",
+     "acao": {
+      "id": "filhote",
+      "tipo": "recua",
+      "dist": 0.04,
+      "palavra": "chorava"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "E o Vorgath rosnava do lado dele.",
+     "acao": {
+      "id": "vorgath",
+      "tipo": "rosna",
+      "palavra": "rosnava"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Não atacou. Mas também não saiu de perto.",
+     "acao": {
+      "id": "vorgath",
+      "tipo": "rosna",
+      "palavra": "perto"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Se ele é o pai, por que o filhote chora?",
+     "acao": {
+      "id": "vorgath",
+      "tipo": "uivo",
+      "palavra": "chora"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O que o Ren faz?",
+     "le_escolha": "pergunta"
+    },
+    {
+     "quem": "narrador",
+     "txt": "A: volta pelo filhote, e sobe sem mana.",
+     "le_escolha": "a"
+    },
+    {
+     "quem": "narrador",
+     "txt": "B: segue pra forja, só com a tocha.",
+     "le_escolha": "b"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Comenta A ou B. E manda pra quem voltaria por ele.",
+     "le_escolha": "comenta"
+    }
+   ]
+  }
+ ]
+}
