@@ -1063,6 +1063,53 @@
     "obs": "havendo voto, o público decide (regra do Igor)"
    },
    "vencedora": "B"
+  },
+  {
+   "n": 16,
+   "titulo": "O Choro no Andar 6",
+   "arco": "A FORJA · PARTE 4 DE 6",
+   "publicado_em": "2026-12-11",
+   "horario": "12h",
+   "media_id": "18123437810004713",
+   "video": "episodios/ep16.mp4",
+   "story_video": "episodios/ep16_story.mp4",
+   "historia": "episodios/ep16_historia.json",
+   "duracao_video_s": 40.9,
+   "formato": "curto",
+   "motor": "3d",
+   "acabamento": "sem anúncio e sem cartão Seguir (formato curto, Igor 05/12)",
+   "escolha": {
+    "pergunta": "Volta ou segue?",
+    "a": "Voltar pelo filhote",
+    "a_sub": "Sobe sem mana até o Vorgath",
+    "b": "Seguir pra forja",
+    "b_sub": "Esqueleto na frente, só a tocha"
+   },
+   "pedido": "mandar",
+   "pedido_legenda": "segue pra ver o fim da Forja",
+   "creditos_elevenlabs": 338,
+   "story_id": "18144595459630001",
+   "gancho": "E se seu fogo acabasse no andar 6?",
+   "gancho_tela": "O *filhote* chora lá atrás. Volta ou segue?",
+   "formula": "#27 E se...?",
+   "nota_gancho": 81.4,
+   "ganchos_testados": {
+    "#27 (mais longo)": "E se você descesse pro andar 6 sem mana? (87,0; 3,4 s, passou de 3 s)",
+    "#3 Ninguém te conta": "Ninguém te conta o que mora no andar 6. (81,4)",
+    "#18 Abre na ação": "Olha só: o esqueleto do andar 6 acordou. (80,2)",
+    "#21 Começa no meio da frase": "...e no andar 6, o esqueleto levantou. (47,6)"
+   },
+   "misterio": "Se o Vorgath é o pai, por que o filhote chora?",
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8"
+   },
+   "mudancas_testadas": [
+    "consequência do voto vira dilema moral (o filhote deixado chora: voltar ou seguir) com o mistério do ep. 15 continuando",
+    "inimigo novo em 3D: esqueleto do castelo (tipo esqueleto em elenco3d.js)"
+   ],
+   "legenda_1a_linha": "E se seu fogo acabasse no andar 6? Mana zero, a tocha no fim, um esqueleto na frente e o filhote chorando lá atrás.",
+   "link": "https://www.instagram.com/tronoabissal/"
   }
  ],
  "promo": [
