@@ -1,0 +1,265 @@
+{
+ "titulo": "O Filhote Virando Trevas",
+ "parte": 17,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "arco": "A FORJA · PARTE 5 DE 6",
+ "ficha": {
+  "nivel": 7,
+  "mana": "0",
+  "runas": 1,
+  "ouro": 0,
+  "extra": "🔥 tocha: 3 min"
+ },
+ "gancho_tela": "O filhote está virando *trevas*. Gasta a runa?",
+ "cauda": 1.5,
+ "escolha": {
+  "pergunta": "Gasta a runa ou guarda?",
+  "a": "Gastar a última runa",
+  "a_sub": "Salva o filhote, fica sem nada",
+  "b": "Guardar pra forja",
+  "b_sub": "Runa salva, filhote vira trevas",
+  "a_curta": "Gastar a runa",
+  "b_curta": "Guardar a runa",
+  "pedido": "Salva pra votar amanhã"
+ },
+ "elenco": {
+  "ren": {
+   "nome": "Ren",
+   "voz": "ren",
+   "corpo": "magro",
+   "altura": 1.65,
+   "pele": "clara",
+   "cabelo": "curto",
+   "cabelo_cor": "preto",
+   "olhos": "castanho",
+   "roupa": "tunica",
+   "roupa_cor": "oliva",
+   "baixo": "calca",
+   "baixo_cor": "marrom"
+  },
+  "vorgath": {
+   "nome": "Vorgath",
+   "tipo": "lobo",
+   "cor": "preto",
+   "olhos": "vermelho",
+   "tamanho": 1.8
+  },
+  "filhote": {
+   "nome": "Filhote",
+   "tipo": "lobo_pecas",
+   "cor": "cinza",
+   "olhos": "amarelo",
+   "tamanho": 0.42,
+   "corrompido": false
+  },
+  "filhote_sombra": {
+   "nome": "Filhote",
+   "tipo": "lobo_pecas",
+   "cor": "preto",
+   "olhos": "amarelo",
+   "tamanho": 0.42
+  }
+ },
+ "cenas": [
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.1,
+     "olhando": "direita",
+     "segura": "tocha"
+    },
+    {
+     "id": "filhote",
+     "x": 0.45,
+     "z": 0.1,
+     "olhando": "esquerda"
+    },
+    {
+     "id": "vorgath",
+     "x": 1.15,
+     "z": -1.2,
+     "olhando": "esquerda"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "E se o seu filhote virasse o monstro?",
+     "acao": [
+      {
+       "id": "vorgath",
+       "tipo": "rosna",
+       "em": -1.4
+      },
+      {
+       "id": "filhote",
+       "tipo": "recua",
+       "dist": 0.04,
+       "palavra": "filhote"
+      },
+      {
+       "id": "vorgath",
+       "tipo": "rosna",
+       "palavra": "monstro"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Gasta a última runa? Ou guarda pra forja?",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "azul",
+      "palavra": "runa",
+      "dur": 2
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Andar 5 de novo. Mana zero. Tocha pra 1 minuto.",
+     "ficha": {
+      "extra": "🔥 tocha: 1 min"
+     },
+     "acao": {
+      "id": "ren",
+      "tipo": "ofegante",
+      "palavra": "Mana",
+      "dur": 1.6
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "E o Ren viu por que o filhote chorava.",
+     "acao": {
+      "id": "filhote",
+      "tipo": "recua",
+      "dist": 0.03,
+      "palavra": "chorava"
+     }
+    }
+   ]
+  },
+  {
+   "cenario": "masmorra",
+   "luz": "noite",
+   "personagens": [
+    {
+     "id": "ren",
+     "x": 0.1,
+     "olhando": "direita",
+     "segura": "tocha"
+    },
+    {
+     "id": "filhote_sombra",
+     "x": 0.45,
+     "z": 0.1,
+     "olhando": "esquerda",
+     "aura": "roxo"
+    },
+    {
+     "id": "vorgath",
+     "x": 1.15,
+     "z": -1.2,
+     "olhando": "esquerda"
+    }
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "txt": "O pelo dele tava ficando preto, igual ao do Vorgath.",
+     "acao": {
+      "id": "filhote_sombra",
+      "tipo": "aura",
+      "cor": "roxo",
+      "palavra": "preto",
+      "dur": 3
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "Quanto mais perto do lobo, mais trevas ele bebe.",
+     "acao": {
+      "id": "vorgath",
+      "tipo": "rosna",
+      "palavra": "trevas"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Ele não tá protegendo. Tá contaminando!",
+     "expressao": "surpreso",
+     "acao": {
+      "id": "ren",
+      "tipo": "impacto",
+      "palavra": "contaminando"
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O Vorgath rosnou e entrou na frente.",
+     "acao": [
+      {
+       "id": "vorgath",
+       "tipo": "rosna",
+       "palavra": "rosnou"
+      },
+      {
+       "id": "vorgath",
+       "tipo": "investida",
+       "dist": 0.06,
+       "palavra": "frente"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "txt": "Será que o Vorgath também já foi filhote?",
+     "acao": {
+      "id": "vorgath",
+      "tipo": "uivo",
+      "palavra": "filhote"
+     }
+    },
+    {
+     "quem": "ren",
+     "txt": "Uma runa. Um golpe só. E acabou.",
+     "expressao": "bravo",
+     "acao": {
+      "id": "ren",
+      "tipo": "aura",
+      "cor": "azul",
+      "palavra": "runa",
+      "dur": 2.5
+     }
+    },
+    {
+     "quem": "narrador",
+     "txt": "O que o Ren faz?",
+     "le_escolha": "pergunta"
+    },
+    {
+     "quem": "narrador",
+     "txt": "A: gasta a runa e salva o filhote. Fica sem nada.",
+     "le_escolha": "a"
+    },
+    {
+     "quem": "narrador",
+     "txt": "B: guarda a runa. E o filhote vira trevas.",
+     "le_escolha": "b"
+    },
+    {
+     "quem": "narrador",
+     "txt": "Comenta A ou B. E salva pra votar amanhã.",
+     "le_escolha": "comenta"
+    }
+   ]
+  }
+ ]
+}
