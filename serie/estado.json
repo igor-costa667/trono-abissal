@@ -145,7 +145,9 @@
    "runas": 1,
    "ouro": 0,
    "extra": "🔥 tocha: 1 min",
-   "definida_em": "2026-12-05 (plano da Forja, Igor)"
+   "definida_em": "2026-12-05 (plano da Forja, Igor)",
+   "vida": 70,
+   "vida_definida_em": "2026-12-12 (Igor aprovou a proposta do Bruno: 10 HP por nível)"
   }
  },
  "episodios": [
@@ -1274,17 +1276,16 @@
   ]
  },
  "agenda": {
-  "postagens_por_dia": 2,
+  "postagens_por_dia": 1,
   "horarios": [
-   "12:00",
-   "20:00"
+   "12:00"
   ],
   "inicio_da_rotina": [
-   "11:31",
-   "19:31"
+   "11:31"
   ],
-  "desde": "2026-11-26",
-  "motivo": "Igor pediu 2 por dia; meio-dia (pico do almoço e janela de Reels de manhã) e 20h (pico geral 19-21h e público gamer 18-23h)"
+  "desde": "2026-12-13",
+  "motivo": "Igor, 12/12/2026: 1 por dia às 12h para bater com a bio (avaliação do Bruno pediu horário fixo); a tarefa das 20h foi desligada",
+  "antes": "3 a cada 2 dias (12h e 20h nos dias ímpares, 20h nos pares), de 05 a 11/12"
  },
  "monitor": {
   "intervalo": "a cada 2 h, 7h13 a 23h13 (sem 11h, 19h e madrugada)",
@@ -2467,7 +2468,18 @@
    }
   ],
   "resumo_diario": [],
-  "ajustes_para_o_proximo": [],
+  "ajustes_para_o_proximo": [
+   {
+    "criado_em": "2026-12-12",
+    "motivo": "Ep. 16 abriu com o esqueleto novo e foi mostrado a público frio: 817 views, mas 67,8% pularam nos 3 s e o tempo médio caiu para 4,5 s. O ep. 15 (bola de fogo no Vorgath aos 0-2 s, dilema dito na 1ª frase) teve 36,6%. Avaliação do Bruno de 12/12.",
+    "ajuste": "Abrir como o ep. 15: ação forte no Vorgath já no quadro 0 (feitiço, golpe ou bote com alvo; nunca só rosnar), o dilema falado na 1ª frase e escrito na tela desde o 1º quadro."
+   },
+   {
+    "criado_em": "2026-12-12",
+    "motivo": "Salvamentos: 2 em 30 dias. O Bruno pede um fato curioso por episódio para dar motivo de salvar e compartilhar.",
+    "ajuste": "Fato do lobo entre ~27 e 35 s e na legenda com #curiosidades: lobos têm cerca de 280 milhões de receptores de cheiro, contra 5 a 6 milhões de um humano (fonte indicada pelo Bruno: https://www.paulawild.ca/how-keen-is-a-wolfs-sense-of-smell/; conferir antes de usar)."
+   }
+  ],
   "ajustes_aplicados": [
    {
     "criado_em": "2026-11-26T15:10-03:00",
@@ -2529,5 +2541,11 @@
   "partes": 6,
   "inicio": "2026-12-05",
   "plano": "serie/plano_forja.md"
- }
+ },
+ "votos_respondidos": [
+  "18102590546416924",
+  "18129235823290495",
+  "18004249215045401"
+ ],
+ "votos_respondidos_obs": "IDs dos comentários de voto já respondidos pela rotina (desde 12/12/2026). Ep. 15 (B de @yago46001 e @lisandrathaina) ficou sem resposta de propósito: votação antiga."
 }

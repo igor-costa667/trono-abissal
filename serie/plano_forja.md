@@ -50,3 +50,9 @@ Plano que o Igor mandou em 05/12/2026, juntando ideias de dois criadores de refe
 - Muitas views e poucos comentários → o dilema não era debatível: dilema moral.
 - Muitos comentários e poucos seguidores novos → pedir para seguir na legenda e lembrar o Igor de fixar o Episódio 1.
 - 11/12: comparar os eps. 13 a 23 com o 12 e mandar a decisão sugerida ao Igor.
+
+## 8. Depois do teste (Igor, 12/12/2026, com a avaliação do Bruno)
+- Frequência: 1 episódio por dia às 12h (bate com a bio). Votação fecha às 11h do dia seguinte, igual no vídeo, na legenda e no Story.
+- A rotina responde cada voto pelo nome (CLAUDE.md, passo 2). Fixar um comentário com o placar parcial e a enquete A/B no Story ficam com o Igor no app (a API não faz).
+- Um fato curioso conferido por episódio (CLAUDE.md, passo 4) e hashtags #tronoabissal #vocedecide #forja + até 2 do episódio.
+- Ficha com VIDA 70 (10 HP por nível).
