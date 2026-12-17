@@ -1137,6 +1137,54 @@
     "obs": "havendo voto, o público decide (regra do Igor)"
    },
    "vencedora": "A"
+  },
+  {
+   "n": 18,
+   "titulo": "A Runa no Vorgath",
+   "arco": "A FORJA · PARTE 6 DE 6",
+   "publicado_em": "2026-12-17",
+   "horario": "12h",
+   "media_id": "18155313166477666",
+   "video": "episodios/ep18.mp4",
+   "story_video": "episodios/ep18_story.mp4",
+   "historia": "episodios/ep18_historia.json",
+   "duracao_video_s": 45.3,
+   "formato": "curto",
+   "motor": "3d",
+   "acabamento": "sem anúncio e sem cartão Seguir (formato curto, Igor 05/12)",
+   "escolha": {
+    "pergunta": "Desce pra forja ou sobe?",
+    "a": "Descer pra forja",
+    "a_sub": "O filhote vai junto no escuro",
+    "b": "Subir com o filhote",
+    "b_sub": "A forja fica pra depois"
+   },
+   "pedido": "mandar",
+   "pedido_legenda": "segue pra ver o que a Forja guarda",
+   "creditos_elevenlabs": 356,
+   "story_id": "18128204099007252",
+   "gancho": "Olha só: sua última runa no Vorgath.",
+   "gancho_tela": "Filhote salvo. Desce pra *forja* com ele?",
+   "formula": "#18 Abre na ação",
+   "nota_gancho": 100.0,
+   "ganchos_testados": {
+    "#27 E se...?": "E se a forja custasse o seu filhote? (52,2)",
+    "#27 (concreto)": "E se o seu filhote descesse 3 andares no escuro? (87,0)",
+    "#3 Ninguém te conta": "Ninguém te conta o preço da última runa. (87,0)",
+    "#21 Começa no meio da frase": "...e a runa queimou no braço do Ren. (39,2)"
+   },
+   "fato": "Filhote de lobo nasce cego e surdo; os olhos abrem com 10 a 14 dias.",
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/graywolf/reproduction-development (San Diego Zoo Wildlife Alliance, Kreeger 2003)",
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8"
+   },
+   "mudancas_testadas": [
+    "gancho #18 Abre na ação com golpe do Ren no Vorgath na 1ª fala (no lugar do #27)",
+    "fato curioso conferido no vídeo (~19 s) e na legenda (#curiosidades)"
+   ],
+   "legenda_1a_linha": "Olha só: a última runa do Ren no Vorgath. Andar 5, vida 55, mana zero e um filhote de lobo salvo.",
+   "link": "https://www.instagram.com/tronoabissal/"
   }
  ],
  "promo": [
