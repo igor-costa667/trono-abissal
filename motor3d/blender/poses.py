@@ -97,3 +97,31 @@ OFEGANTE = p(raiz=(0, -.02, -.12), spine=(0, -.45, 1), chest=(0, -.6, 1), head=(
              upper_arm_L=(.25, -.6, -1), forearm_L=(-.1, -.15, -1), hand_L=(-.1, -.2, -1),
              upper_arm_R=(-.25, -.6, -1), forearm_R=(.1, -.15, -1), hand_R=(.1, -.2, -1),
              thigh_L=(.1, -.35, -1), shin_L=(.04, .3, -1), thigh_R=(-.1, -.35, -1), shin_R=(-.04, .3, -1))
+
+# ------------------- mão fechada (VRoid tem dedos): dobra cada falange em direção à palma
+DOBRA = {1: 70, 2: 90, 3: 60}; DOBRA_POL = {1: 40, 2: 50, 3: 40}
+def fecha_mao(arm, s, quanto=1.0):
+    P = arm.pose.bones
+    mao = P.get(f'J_Bip_{s}_Hand')
+    if mao is None: return
+    Rh = mao.matrix.to_3x3() @ mao.bone.matrix_local.to_3x3().inverted()
+    palma = (Rh @ V((0, 0, -1))).normalized()                    # no T-pose do VRoid a palma olha para baixo
+    for dedo in ('Index', 'Middle', 'Ring', 'Little', 'Thumb'):
+        for j in (1, 2, 3):
+            pb = P.get(f'J_Bip_{s}_{dedo}{j}')
+            if pb is None: continue
+            filho = P.get(f'J_Bip_{s}_{dedo}{j + 1}')
+            alvo = filho.bone.head_local if filho else pb.bone.tail_local
+            dl = (pb.bone.matrix_local.to_3x3().inverted() @ (alvo - pb.bone.head_local)).normalized()
+            M = pb.matrix.copy(); d = (M.to_3x3() @ dl).normalized()
+            if dedo == 'Thumb':
+                eixo = d.cross(palma).normalized(); ang = DOBRA_POL[j]
+            else:
+                eixo = d.cross(palma).normalized(); ang = DOBRA[j]
+            q = mathutils.Quaternion(eixo, math.radians(ang * quanto))
+            R = (q.to_matrix() @ M.to_3x3()).to_4x4(); R.translation = M.translation; pb.matrix = R
+            bpy.context.view_layer.update()
+_aplica_dir = aplica
+def aplica(arm, pose):
+    _aplica_dir(arm, pose)
+    for s in pose.get('fecha', ()): fecha_mao(arm, s)

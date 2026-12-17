@@ -12,22 +12,24 @@ def mat(nome, cor, emis=0):
     m = bpy.data.materials.new(nome); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = cor
     if emis: b.inputs['Emission Color'].default_value = cor; b.inputs['Emission Strength'].default_value = emis
     return m
-P.aplica(ren, P.BASE)
-hb = ren.pose.bones['J_Bip_R_Hand']; Mh = ren.matrix_world @ hb.matrix
-d = P.dir_local(P.ossos(ren), 'hand.R', True); fr = (Mh.to_3x3() @ d).normalized()
-lado = (Mh.to_3x3() @ V((0, 0, 1))).normalized(); eixo = fr.cross(lado).normalized()
-if eixo.dot(V((0, -1, 0)).cross(V((0, 0, 1))) * 0 + (ren.matrix_world.to_3x3() @ V((0, -1, 0)))) < 0: eixo = -eixo   # para a frente do personagem
-base = Mh.translation + fr * 0.05
+def F(pose): return dict(pose) | {'fecha': ('R',)}                 # a mão direita fica fechada na tocha
+P.aplica(ren, F(P.BASE))
+B_ = ren.pose.bones; MW = ren.matrix_world
+idx1, mid1, mid2, lit1 = (MW @ B_[f'J_Bip_R_{n}'].head for n in ('Index1', 'Middle1', 'Middle2', 'Little1'))
+mao = B_['J_Bip_R_Hand']; Rh = mao.matrix.to_3x3() @ mao.bone.matrix_local.to_3x3().inverted()
+palma = (MW.to_3x3() @ Rh @ V((0, 0, -1))).normalized()
+centro = (mid1 + mid2) / 2 + palma * 0.012                       # dentro do punho fechado
+eixo = (idx1 - lit1).normalized()                                 # o cabo atravessa a mão do indicador ao mindinho
 pecas = []
-for forma, r, prof, off, m in (('cyl', .016, .5, .12, mat('madeira', (0.18, 0.1, 0.05, 1))), ('cyl', .03, .09, .36, mat('pano', (.12, .09, .06, 1))),
-                               ('cone', .045, .16, .47, mat('fogo', (1, .38, .05, 1), 6)), ('cone', .025, .1, .45, mat('miolo', (1, .8, .3, 1), 10))):
-    if forma == 'cyl': bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=prof, location=base + eixo * off)
-    else: bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=r, depth=prof, location=base + eixo * off)
+for forma, r, prof, off, m in (('cyl', .014, .46, .1, mat('madeira', (0.18, 0.1, 0.05, 1))), ('cyl', .026, .08, .34, mat('pano', (.12, .09, .06, 1))),
+                               ('cone', .04, .15, .44, mat('fogo', (1, .38, .05, 1), 6)), ('cone', .022, .09, .42, mat('miolo', (1, .8, .3, 1), 10))):
+    if forma == 'cyl': bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=r, depth=prof, location=centro + eixo * off)
+    else: bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=r, depth=prof, location=centro + eixo * off)
     o = bpy.context.object; o.rotation_euler = eixo.to_track_quat('Z', 'Y').to_euler(); o.data.materials.append(m); pecas.append(o)
 for o in pecas:
     mw = o.matrix_world.copy(); o.parent = ren; o.parent_type = 'BONE'; o.parent_bone = 'J_Bip_R_Hand'; o.matrix_world = mw
-P.anima(ren, [(1, P.GUARDA), (34, P.GUARDA), (44, P.ATINGIDO), (52, P.ATINGIDO), (68, P.GUARDA), (82, P.GOLPE_ARMA),
-              (90, P.GOLPE_FIM), (100, P.GOLPE_FIM), (116, P.OFEGANTE), (150, P.OFEGANTE)], 'ren_vroid')
+P.anima(ren, [(q, F(po)) for q, po in [(1, P.GUARDA), (34, P.GUARDA), (44, P.ATINGIDO), (52, P.ATINGIDO), (68, P.GUARDA), (82, P.GOLPE_ARMA),
+              (90, P.GOLPE_FIM), (100, P.GOLPE_FIM), (116, P.OFEGANTE), (150, P.OFEGANTE)]], 'ren_vroid')
 for q, x in ((1, -.55), (40, -.55), (48, -.7), (78, -.7), (90, -.45), (150, -.45)):
     ren.location.x = x; ren.keyframe_insert('location', index=0, frame=q)
 # rosto: expressões e piscadas

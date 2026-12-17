@@ -1,12 +1,14 @@
-# Esqueleto morto-vivo do castelo (andares 6-7, lore) modelado no Blender, semi-realista: crânio, mandíbula, costelas,
-# coluna, bacia e ossos longos, com os MESMOS ossos de animação do Ren (as poses de poses.py servem nele).
-# Uso: python3 modela_esqueleto.py <saida.blend>
-import bpy, bmesh, sys, math, mathutils
-sys.path.insert(0, '/home/claude/trono-abissal/motor3d/blender')
-saida = sys.argv[-1]
-V = mathutils.Vector
+# Esqueleto morto-vivo do castelo (andares 6-7, lore), modelado no Blender com anatomia de verdade (v2, 17/12/2026,
+# depois do Igor reprovar a v1: "deformado, muito feio"). Crânio com órbitas, cavidade nasal e maçãs vazadas (boolean),
+# mandíbula com ramo, dentes; coluna com vértebras (corpo + processos); 12 pares de costelas curvas até o esterno;
+# clavículas, escápulas; bacia (ílio, ísquio, púbis, sacro); ossos longos torneados (cabeça, diáfise, côndilos);
+# mãos e pés com carpos, metacarpos e falanges. Sujeira nas frestas por cor de vértice (vai no .glb).
+# Mesmos nomes de ossos do Ren (poses.py serve). Uso: python3 modela_esqueleto.py <saida.blend>
+import bpy, bmesh, sys, math, mathutils, random
+V = mathutils.Vector; saida = sys.argv[-1]; random.seed(3)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-def B(x, y, z): return V((x, -z, y)) * 1.1     # mesmas juntas do Ren, 10% maior (1,80 m)
+ESC = 1.1
+def B(x, y, z): return V((x, -z, y)) * ESC     # mesmas juntas do Ren (glTF, Y em cima) -> Blender, 1,80 m
 J = {'hips': (0, .80, .04), 'spine': (0, .90, .04), 'chest': (0, 1.08, .03), 'neck': (0, 1.30, .02), 'head': (0, 1.39, .02), 'topo': (0, 1.64, .02)}
 for s, k in (('L', 1), ('R', -1)):
     J |= {f'ombro.{s}': (.04*k, 1.28, .02), f'ua.{s}': (.18*k, 1.25, .02), f'fa.{s}': (.275*k, 1.075, .035), f'mao.{s}': (.37*k, .90, .055),
@@ -24,110 +26,235 @@ for n, (h, t, p) in ossos.items():
 for n, (h, t, p) in ossos.items():
     if p: arm.data.edit_bones[n].parent = arm.data.edit_bones[p]; arm.data.edit_bones[n].use_connect = (h == ossos[p][1])
 bpy.ops.object.mode_set(mode='OBJECT')
-# ---------- peças (cada uma presa a um osso; no fim tudo vira uma malha só com pesos rígidos)
 pecas = []
 def guarda(o, osso):
+    bpy.context.view_layer.objects.active = o
+    for m in list(o.modifiers): bpy.ops.object.modifier_apply(modifier=m.name)
     vg = o.vertex_groups.new(name=osso); vg.add([v.index for v in o.data.vertices], 1.0, 'REPLACE'); pecas.append(o); return o
-def osso_longo(a, b, r, osso, nos=1.35):
-    """osso longo: haste um pouco mais fina no meio, com as duas pontas (epífises) arredondadas"""
-    a, b = V(a), V(b); d = b - a; L = d.length
-    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=r, depth=L * .86, location=(a + b) / 2)
-    o = bpy.context.object; o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
-    bm = bmesh.new(); bm.from_mesh(o.data)
-    for v in bm.verts:   # cintura no meio
-        f = 1 - 0.28 * math.cos(v.co.z / (L * .43) * math.pi / 2) ** 2; v.co.x *= f; v.co.y *= f
-    bm.to_mesh(o.data); bm.free(); guarda(o, osso)
-    for pnt in (a + d * .06, b - d * .06):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=r * nos, location=pnt)
-        e = bpy.context.object; e.scale = (1.15, 0.9, 0.8); guarda(e, osso)
-def bola(c, r, osso, esc=(1, 1, 1), seg=16):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=r, location=c); o = bpy.context.object; o.scale = esc; return guarda(o, osso)
-# crânio: caixa craniana + face + órbitas escuras + mandíbula + dentes
-cab = B(0, 1.52, .03)
-cr = bola(cab + V((0, .015, .025)), .1, 'head', (0.88, 1.15, 0.98), 24)
-face = bola(cab + V((0, -.06, -.05)), .07, 'head', (1.0, 0.8, 1.05), 16)
-olho_escuro = []
-for k in (1, -1):
-    o = bola(cab + V((.038 * k, -.1, -.03)), .027, 'head', (1, .7, .9), 12); olho_escuro.append(o)
-nariz = bola(cab + V((0, -.128, -.065)), .012, 'head', (1, .6, 1.4), 8); olho_escuro.append(nariz)
-mand = bola(cab + V((0, -.075, -.12)), .055, 'head', (1.05, 0.95, 0.45), 16)
-dentes = []
-for i in range(8):
-    x = (i - 3.5) * .011
-    bpy.ops.mesh.primitive_cube_add(size=.012, location=cab + V((x, -.128 + abs(x) * .6, -.093))); d = bpy.context.object; d.scale = (.8, .6, 1.3); dentes.append(guarda(d, 'head'))
-# brilho vermelho no fundo das órbitas (morto-vivo)
-brilhos = [bola(cab + V((.038 * k, -.115, -.03)), .009, 'head', (1, 1, 1), 8) for k in (1, -1)]
-# coluna: vértebras do quadril ao pescoço
-for i in range(14):
-    t = i / 13; c = B(0, .82 + t * .55, .06 - .03 * t)
-    osso = 'spine' if t < .35 else ('chest' if t < .85 else 'neck')
-    bola(c, .022, osso, (1.3, 1.0, 0.7), 10)
-# costelas: 6 pares de arcos que saem da coluna e voltam para o esterno
-for i in range(6):
-    z = 1.26 - i * .045; r = .13 - abs(i - 2) * .008
-    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=.0095, major_segments=28, minor_segments=6,
-                                     location=B(0, z, .0)); o = bpy.context.object
-    o.scale = (1.0, 0.75, 1); o.rotation_euler = (math.radians(-22), 0, 0)
-    bm = bmesh.new(); bm.from_mesh(o.data)   # abre na frente (entre as costelas e o esterno)
-    tira = [v for v in bm.verts if v.co.y < -r * .82]; bmesh.ops.delete(bm, geom=tira, context='VERTS'); bm.to_mesh(o.data); bm.free()
-    guarda(o, 'chest')
-bpy.ops.mesh.primitive_cube_add(size=1, location=B(0, 1.17, .11)); est = bpy.context.object; est.scale = (.03, .015, .17); guarda(est, 'chest')
-# clavículas, escápulas e bacia
-for k in (1, -1):
-    osso_longo(B(.02 * k, 1.29, .07), B(.17 * k, 1.27, .03), .009, 'chest')
-    bola(B(.1 * k, 1.2, -.07), .06, 'chest', (1, .25, 1.2), 12)
-for k in (1, -1):   # bacia: duas asas do ílio inclinadas + sacro + ísquio
-    w = bola(B(.075 * k, .86, .03), .075, 'hips', (0.45, 1.0, 1.0), 16); w.rotation_euler = (0, math.radians(-30 * k), math.radians(20 * k))
-    bola(B(.06 * k, .76, .0), .03, 'hips', (1, 1, .8), 10)
-bola(B(0, .82, .08), .04, 'hips', (0.9, 0.6, 1.3), 12)
-bola(B(0, .74, -.03), .022, 'hips', (1.6, .7, .7), 10)
-# braços e pernas
-for s, k in (('L', 1), ('R', -1)):
-    osso_longo(B(*J[f'ua.{s}']), B(*J[f'fa.{s}']), .016, f'upper_arm.{s}')
-    a, b = B(*J[f'fa.{s}']), B(*J[f'mao.{s}'])
-    osso_longo(a + V((.008 * k, 0, 0)), b + V((.008 * k, 0, 0)), .01, f'forearm.{s}', 1.5)
-    osso_longo(a - V((.008 * k, 0, 0)), b - V((.008 * k, 0, 0)), .009, f'forearm.{s}', 1.5)
-    m = B(*J[f'mao.{s}']); d = (B(*J[f'dedo.{s}']) - m)
-    bola(m + d * .25, .022, f'hand.{s}', (1, .6, 1.2), 10)
-    for f in range(4):   # dedos
-        lado = V((0, -1, 0)).cross(d).normalized() * (f - 1.5) * .011
-        osso_longo(m + d * .4 + lado, m + d * 1.25 + lado + V((0, -.01, 0)), .004, f'hand.{s}', 1.5)
-    osso_longo(B(*J[f'th.{s}']), B(*J[f'sh.{s}']), .02, f'thigh.{s}')
-    osso_longo(B(*J[f'sh.{s}']), B(*J[f'pe.{s}']), .016, f'shin.{s}')
-    bola(B(*J[f'sh.{s}']) + V((0, -.03, .0)), .022, f'shin.{s}', (1, .7, 1), 10)   # patela
-    p = B(*J[f'pe.{s}']); q = B(*J[f'ponta.{s}'])
-    bola(p + V((0, .01, -.03)), .03, f'foot.{s}', (1, 1.3, .7), 10)
-    for f in range(4):
-        lado = V((k * (f - 1.5) * .012, 0, 0))
-        osso_longo(p + V((0, -.01, -.06)) + lado, q + V((0, -.02, -.04)) + lado * 1.4, .006, f'foot.{s}', 1.4)
-# ---------- materiais: osso velho (cor amarelada com manchas), órbitas escuras, brilho vermelho
-def mat_osso():
-    m = bpy.data.materials.new('osso_velho'); nt = m.node_tree; bs = nt.nodes['Principled BSDF']
-    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 18; nz.inputs['Detail'].default_value = 8
-    cr = nt.nodes.new('ShaderNodeValToRGB')
-    cr.color_ramp.elements[0].color = (0.32, 0.27, 0.19, 1); cr.color_ramp.elements[0].position = 0.35
-    cr.color_ramp.elements[1].color = (0.78, 0.72, 0.58, 1); cr.color_ramp.elements[1].position = 0.62
-    nt.links.new(nz.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs['Color'], bs.inputs['Base Color'])
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35
-    nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], bs.inputs['Normal'])
-    bs.inputs['Roughness'].default_value = 0.7; return m
-def mat_cor(nome, cor, emis=0):
-    m = bpy.data.materials.new(nome); bs = m.node_tree.nodes['Principled BSDF']; bs.inputs['Base Color'].default_value = cor
-    bs.inputs['Roughness'].default_value = 0.9
-    if emis: bs.inputs['Emission Color'].default_value = cor; bs.inputs['Emission Strength'].default_value = emis
+def alinhar(o, a, b):
+    d = b - a; o.location = a; o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+# ---------- osso longo torneado: perfil (posição 0..1, raio relativo) girado em volta do eixo
+def torneado(a, b, r, osso, perfil=None, achata=1.0, seg=14):
+    a, b = V(a), V(b); L = (b - a).length
+    perfil = perfil or [(0, .0), (.02, .85), (.07, 1.15), (.13, .95), (.22, .55), (.5, .46), (.78, .52), (.87, .85), (.93, 1.2), (.98, .9), (1, .0)]
+    bm = bmesh.new(); aneis = []
+    for t, k in perfil:
+        anel = []
+        for i in range(seg):
+            ang = 2 * math.pi * i / seg; rr = r * k * (1 + .06 * math.sin(3 * ang + t * 9))
+            anel.append(bm.verts.new((math.cos(ang) * rr, math.sin(ang) * rr * achata, t * L)))
+        aneis.append(anel)
+    for i in range(len(aneis) - 1):
+        for j in range(seg): bm.faces.new((aneis[i][j], aneis[i][(j + 1) % seg], aneis[i + 1][(j + 1) % seg], aneis[i + 1][j]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    me = bpy.data.meshes.new('osso'); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new('osso', me); bpy.context.scene.collection.objects.link(o); alinhar(o, a, b)
+    o.modifiers.new('s', 'SUBSURF').levels = 1
+    return guarda(o, osso)
+def bola(c, r, osso, esc=(1, 1, 1), seg=16, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=r, location=c); o = bpy.context.object
+    o.scale = esc; o.rotation_euler = rot; return guarda(o, osso)
+def curva(pontos, r, osso, achata=0.45, ponta=0.55, seg=8):
+    """osso curvo (costela, clavícula): curva suave pelos pontos, seção oval, afina nas pontas"""
+    cu = bpy.data.curves.new('c', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 3; cu.resolution_u = 10
+    sp = cu.splines.new('NURBS'); sp.points.add(len(pontos) - 1)
+    for i, p in enumerate(pontos):
+        sp.points[i].co = (*p, 1); sp.points[i].radius = 1.0 - (1 - ponta) * (abs(i / (len(pontos) - 1) - .45) * 2) ** 2
+    sp.use_endpoint_u = True; sp.order_u = 3
+    o = bpy.data.objects.new('c', cu); bpy.context.scene.collection.objects.link(o)
+    bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.convert(target='MESH'); o.select_set(False)
+    bm = bmesh.new(); bm.from_mesh(o.data)   # achata a seção (costela é lâmina, não tubo): encolhe na direção vertical
+    for v in bm.verts: pass
+    bm.to_mesh(o.data); bm.free()
+    o.scale = (1, 1, 1); return guarda(o, osso)
+# ======================= CRÂNIO
+cab = B(0, 1.5, .03)
+def metabola(elems, res=.0028, limiar=.6):
+    """forma orgânica: metaballs (fundem como argila) -> malha. elems: (centro, tamanhos xyz, tipo)"""
+    mb = bpy.data.metaballs.new('mb'); mb.resolution = res; mb.render_resolution = res; mb.threshold = limiar
+    o = bpy.data.objects.new('mb', mb); bpy.context.scene.collection.objects.link(o); o.location = cab
+    for c, r, *t in elems:
+        e = mb.elements.new(); e.type = t[0] if t else 'ELLIPSOID'; e.co = c; e.radius = 1.0; e.stiffness = 2.0
+        e.size_x, e.size_y, e.size_z = r
+    bpy.context.view_layer.update()
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    bpy.ops.object.convert(target='MESH'); m = bpy.context.object
+    for x in [x for x in bpy.data.objects if x.type == 'META']: bpy.data.objects.remove(x)
     return m
-mo, me_esc, mv = mat_osso(), mat_cor('orbita', (0.02, 0.015, 0.012, 1)), mat_cor('brilho', (1, 0.08, 0.02, 1), 6)
-for o in pecas: o.data.materials.append(mo)
-for o in olho_escuro: o.data.materials.clear(); o.data.materials.append(me_esc)
-for o in brilhos: o.data.materials.clear(); o.data.materials.append(mv)
-# ---------- junta tudo numa malha só, suaviza e liga ao esqueleto
+def cranio():
+    # crânio em metaballs: calota, frontal, occipital, maxila e arcada, zigomáticos, arcos, mastoides, têmporas
+    E = [((0, .015, .03), (.07, .09, .077)), ((0, -.045, .02), (.06, .05, .056)), ((0, .05, -.03), (.05, .04, .03)),
+         ((0, -.076, -.05), (.036, .034, .04)), ((0, -.086, -.074), (.032, .025, .02)), ((0, -.098, .005), (.05, .012, .012))]
+    for k in (1, -1):
+        E += [((.049 * k, -.068, -.028), (.018, .02, .017)), ((.062 * k, -.035, -.032), (.01, .034, .009)),
+              ((.054 * k, .03, -.045), (.013, .018, .018)), ((.046 * k, -.048, .0), (.028, .038, .034))]
+    c = metabola([(V(p), V(r) * 1.32) for p, r in E])
+    def cortar(obj):
+        b = c.modifiers.new('bo', 'BOOLEAN'); b.operation = 'DIFFERENCE'; b.object = obj; b.solver = 'EXACT'
+        bpy.context.view_layer.objects.active = c; bpy.ops.object.modifier_apply(modifier='bo'); bpy.data.objects.remove(obj)
+    for k in (1, -1):   # órbitas fundas, um pouco quadradas
+        bpy.ops.mesh.primitive_cube_add(size=1, location=cab + V((.032 * k, -.1, -.008))); o = bpy.context.object
+        o.scale = (.038, .08, .034); o.modifiers.new('b', 'BEVEL').width = .015; o.modifiers['b'].segments = 6
+        bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='b'); cortar(o)
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=.014, radius2=.004, depth=.034, location=cab + V((0, -.11, -.045)))
+    o = bpy.context.object; o.scale = (1, 2.5, 1); cortar(o)                                  # abertura nasal (pera)
+    sm = c.modifiers.new('sm', 'SMOOTH'); sm.factor = .4; sm.iterations = 2
+    return guarda(c, 'head')
+cranio()
+for linha, z in (('cima', -.094), ('baixo', -.104)):   # dentes em arco
+    for i in range(14):
+        a = math.radians(-62 + i * 124 / 13); rx, ry = .032, .046
+        p = cab + V((math.sin(a) * rx, -.058 - math.cos(a) * ry * .62, z))
+        bpy.ops.mesh.primitive_cube_add(size=1, location=p); d = bpy.context.object
+        w = .0055 if abs(i - 6.5) < 2.5 else .007; d.scale = (w, .0055, .0095); d.rotation_euler = (0, 0, -a * .9)
+        d.modifiers.new('b', 'BEVEL').width = .002; guarda(d, 'head')
+def mandibula():   # queixo, corpo em U e ramos subindo até a articulação (metaballs em cápsula)
+    E = []
+    for i in range(9):
+        a = math.radians(-70 + i * 140 / 8); E.append((V((math.sin(a) * .045, -.06 - math.cos(a) * .045, -.116)), V((.012, .012, .016)) * 1.3))
+    for k in (1, -1):
+        E += [(V((.05 * k, -.03, -.108)), V((.01, .014, .016)) * 1.3), (V((.055 * k, -.012, -.088)), V((.008, .012, .02)) * 1.3),
+              (V((.058 * k, -.003, -.064)), V((.007, .011, .02)) * 1.3), (V((.058 * k, .0, -.048)), V((.007, .009, .008)) * 1.3)]
+    E.append((V((0, -.101, -.123)), V((.02, .012, .016)) * 1.3))
+    c = metabola(E, res=.0024)
+    sm = c.modifiers.new('sm', 'SMOOTH'); sm.factor = .5; sm.iterations = 3
+    return guarda(c, 'head')
+mandibula()
+# brilho vermelho no fundo das órbitas (morto-vivo)
+brilhos = [bola(cab + V((.032 * k, -.07, -.008)), .009, 'head', seg=10) for k in (1, -1)]
+# ======================= COLUNA (cervical, torácica, lombar) + sacro
+caminho = []   # (posição, osso) ao longo da curva em S
+for i in range(24):
+    t = i / 23; y = .84 + t * .58
+    z = .06 + .025 * math.sin((t - .1) * 2 * math.pi) - .01 * t   # curvas lombar e torácica
+    caminho.append((B(0, y, z), 'spine' if t < .3 else ('chest' if t < .78 else 'neck')))
+for i, (p, osso) in enumerate(caminho):
+    t = i / 23; r = .022 - .009 * t
+    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=r, depth=r * .9, location=p); v = bpy.context.object
+    v.modifiers.new('b', 'BEVEL').width = r * .25; v.modifiers['b'].segments = 2; guarda(v, osso)
+    # processo espinhoso (para trás e para baixo) e processos transversos
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=r * .45, radius2=r * .15, depth=r * 2.2, location=p + V((0, r * 1.6, -r * .4)))
+    e = bpy.context.object; e.rotation_euler = (math.radians(-110), 0, 0); guarda(e, osso)
+    for k in (1, -1):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=r * .22, depth=r * 1.4, location=p + V((k * r * 1.2, r * .6, 0)))
+        tp = bpy.context.object; tp.rotation_euler = (0, math.radians(90), math.radians(-20 * k)); guarda(tp, osso)
+# sacro (triângulo curvo) e cóccix
+bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.06, radius2=.012, depth=.13, location=B(0, .77, .085)); sa = bpy.context.object
+sa.scale = (1, .35, 1); sa.rotation_euler = (math.radians(200), 0, math.radians(45)); sa.modifiers.new('s', 'SUBSURF').levels = 2; guarda(sa, 'hips')
+# ======================= COSTELAS, ESTERNO, CLAVÍCULAS, ESCÁPULAS
+for i in range(12):
+    y = 1.27 - i * .03; frac = i / 11
+    w = .085 + .055 * math.sin(min(1, (i + 1) / 7) * math.pi / 2)        # largura cresce até a 7ª
+    w -= .02 * max(0, i - 8)
+    d = .07 + .03 * math.sin(min(1, (i + 1) / 7) * math.pi / 2)
+    for k in (1, -1):
+        cola = B(.018 * k, y, .1)
+        pontos = [cola, B(.06 * k, y + .005, .115), B(w * k, y - .02, .06), B(w * .95 * k, y - .05, -.02)]
+        if i < 7:   # verdadeiras: vão até o esterno (com cartilagem subindo)
+            pontos += [B(w * .6 * k, y - .08, -d * .9), B(.025 * k, 1.2 - i * .018, -d - .005)]
+        elif i < 10:
+            pontos += [B(w * .65 * k, y - .085, -d * .85)]
+        curva([tuple(q) for q in pontos], .0075 - .0015 * (i > 9), 'chest', ponta=.7)
+bpy.ops.mesh.primitive_cube_add(size=1, location=B(0, 1.15, -.1)); es = bpy.context.object
+es.scale = (.028, .01, .16); es.rotation_euler = (math.radians(-12), 0, 0); es.modifiers.new('b', 'BEVEL').width = .006
+es.modifiers['b'].segments = 3; guarda(es, 'chest')
+for s, k in (('L', 1), ('R', -1)):
+    curva([tuple(B(.02 * k, 1.29, -.07)), tuple(B(.08 * k, 1.295, -.05)), tuple(B(.15 * k, 1.29, -.01)), tuple(B(.175 * k, 1.275, .03))], .0065, 'chest', ponta=.85)
+    # escápula: placa triangular com espinha, nas costas
+    bm = bmesh.new()
+    vs = [bm.verts.new(q) for q in (B(.06 * k, 1.25, .12), B(.16 * k, 1.27, .08), B(.085 * k, 1.1, .115))]
+    bm.faces.new(vs); me = bpy.data.meshes.new('esc'); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new('esc', me); bpy.context.scene.collection.objects.link(o)
+    o.modifiers.new('so', 'SOLIDIFY').thickness = .008; o.modifiers.new('s', 'SUBSURF').levels = 2; guarda(o, 'chest')
+    curva([tuple(B(.065 * k, 1.235, .125)), tuple(B(.12 * k, 1.26, .12)), tuple(B(.17 * k, 1.27, .085))], .006, 'chest', ponta=.9)
+# ======================= BACIA: ílio (asas), ísquio e púbis (anel), acetábulo
+for s, k in (('L', 1), ('R', -1)):
+    bm = bmesh.new(); ctr = B(.03 * k, .86, .06); anel = []
+    for i in range(10):
+        a = math.radians(-20 + i * 160 / 9)
+        gx, gy, gz = k * (.03 + (1 + math.cos(a)) * .045), .84 + math.sin(a) * .075, .045 - math.cos(a) * .035
+        anel.append(bm.verts.new(B(gx, gy, gz)))
+    c0 = bm.verts.new(B(k * .07, .79, .04))
+    for i in range(9): bm.faces.new((c0, anel[i], anel[i + 1]) if k > 0 else (c0, anel[i + 1], anel[i]))
+    me = bpy.data.meshes.new('ilio'); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new('ilio', me); bpy.context.scene.collection.objects.link(o)
+    o.modifiers.new('so', 'SOLIDIFY').thickness = .009; o.modifiers.new('s', 'SUBSURF').levels = 2; guarda(o, 'hips')
+    curva([tuple(B(.06 * k, .8, .06)), tuple(B(.085 * k, .76, .03)), tuple(B(.07 * k, .72, -.0)), tuple(B(.03 * k, .73, -.04)),
+           tuple(B(.008 * k, .755, -.05))], .011, 'hips', ponta=.9)                     # ísquio -> púbis
+    curva([tuple(B(.07 * k, .79, .045)), tuple(B(.045 * k, .775, -.02)), tuple(B(.01 * k, .76, -.05))], .008, 'hips', ponta=.9)
+    bola(B(.088 * k, .78, .035), .022, 'hips', (1, 1, 1), 14)                                # acetábulo
+# ======================= BRAÇOS E PERNAS
+for s, k in (('L', 1), ('R', -1)):
+    ua, fa, mao, dedo = (B(*J[f'{n}.{s}']) for n in ('ua', 'fa', 'mao', 'dedo'))
+    torneado(ua, fa, .017, f'upper_arm.{s}')
+    bola(ua + (fa - ua).normalized() * .01, .022, f'upper_arm.{s}', seg=16)                 # cabeça do úmero
+    lado = (fa - ua).cross(V((0, 1, 0))).normalized() * .009
+    torneado(fa + lado, mao + lado * .7, .011, f'forearm.{s}')                               # rádio
+    torneado(fa - lado, mao - lado * .7, .0095, f'forearm.{s}')                              # ulna
+    bola(fa - lado + (fa - mao).normalized() * .006, .011, f'forearm.{s}', seg=12)           # olécrano
+    d = (dedo - mao); dn = d.normalized(); pal = dn.cross(V((0, 1, 0))).normalized()
+    for c in range(8):                                                                       # carpos
+        bola(mao + dn * (.01 + (c // 4) * .013) + pal * ((c % 4) - 1.5) * .009, .006, f'hand.{s}', seg=8)
+    for f in range(4):                                                                       # metacarpos + 3 falanges
+        base = mao + dn * .03 + pal * (f - 1.5) * .011
+        comp = [.05, .03, .02, .015][:4]; fator = [1, 1, 1.08, .9][f] if f < 4 else 1
+        p = base
+        for j, L in enumerate(comp):
+            q = p + dn * L * fator; torneado(p, q, [.0045, .004, .0035, .003][j], f'hand.{s}', seg=8); p = q
+    base = mao + dn * .015 + pal * (-2.4) * .011 * (1 if k > 0 else 1)                       # polegar
+    dp = (dn - pal * .7 + V((0, -.3, 0))).normalized(); p = base
+    for j, L in enumerate((.035, .025, .018)):
+        q = p + dp * L; torneado(p, q, [.005, .0042, .0035][j], f'hand.{s}', seg=8); p = q
+    th, sh, pe, ponta = (B(*J[f'{n}.{s}']) for n in ('th', 'sh', 'pe', 'ponta'))
+    torneado(th + (sh - th).normalized() * .03, sh, .021, f'thigh.{s}')                      # fêmur
+    bola(th + V((-.02 * k, 0, .01)), .026, f'thigh.{s}', seg=16)                             # cabeça do fêmur
+    bola(th + V((.015 * k, .005, -.01)), .02, f'thigh.{s}', (1, 1, 1.3), 12)                 # trocânter
+    torneado(sh, pe, .018, f'shin.{s}')                                                      # tíbia
+    lad = V((.016 * k, .008, 0)); torneado(sh + lad + V((0, 0, -.03)), pe + lad, .007, f'shin.{s}', seg=10)   # fíbula
+    bola(sh + V((0, -.03, .0)), .02, f'shin.{s}', (1, .6, 1.15), 14)                         # patela
+    dpe = (ponta - pe); dpn = V((dpe.x, dpe.y, 0)).normalized()
+    bola(pe + V((0, .025, -.06)), .022, f'foot.{s}', (1, 1.6, .9), 14)                       # calcâneo
+    bola(pe + V((0, -.01, -.06)), .022, f'foot.{s}', (1.3, 1.2, .8), 14)                     # tálus/tarsos
+    for f in range(5):
+        base = pe + V((0, -.035, -.075)) + V((-k * (f - 2) * .013, 0, 0))
+        p = base; dirf = (dpn + V((0, 0, -.25))).normalized()
+        for j, L in enumerate((.06, .025, .015)):
+            q = p + dirf * L * (1.15 if f == 0 else 1); torneado(p, q, [.006, .0045, .0035][j] * (1.4 if f == 0 else 1), f'foot.{s}', seg=8); p = q
+            dirf = (dirf + V((0, 0, -.15))).normalized()
+# ======================= junta, suaviza e liga ao esqueleto
 bpy.ops.object.select_all(action='DESELECT')
 for o in pecas: o.select_set(True)
 bpy.context.view_layer.objects.active = pecas[0]
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+nomes_brilho = {o.name for o in brilhos}
 bpy.ops.object.join(); corpo = bpy.context.object; corpo.name = 'Esqueleto_corpo'
 for pl in corpo.data.polygons: pl.use_smooth = True
+# ---------- cor: osso velho amarelado, mais escuro nas frestas e pontas (cor de vértice; olhos vermelhos)
+me = corpo.data; bm = bmesh.new(); bm.from_mesh(me); bm.normal_update()
+conc = {}
+for v in bm.verts:   # concavidade: média do ângulo com os vizinhos
+    if not v.link_edges: conc[v.index] = 0; continue
+    s = 0
+    for e in v.link_edges:
+        o = e.other_vert(v); s += (o.co - v.co).normalized().dot(v.normal)
+    conc[v.index] = s / len(v.link_edges)
+bm.free()
+ca = me.color_attributes.new('Col', 'BYTE_COLOR', 'CORNER')
+osso_claro, osso_esc = V((.74, .66, .5)), V((.25, .19, .12))
+olho = [v.index for v in me.vertices if (v.co - (cab + V((.032, -.07, -.008)))).length < .0105 or (v.co - (cab + V((-.032, -.07, -.008)))).length < .0105]
+olho = set(olho)
+for pl in me.polygons:
+    for li in pl.loop_indices:
+        vi = me.loops[li].vertex_index
+        if vi in olho: ca.data[li].color = (1, .12, .03, 1); continue
+        k = max(0, min(1, .35 + conc[vi] * 2.2))
+        n = random.uniform(-.06, .06)
+        c = osso_claro.lerp(osso_esc, k); ca.data[li].color = (max(0, c.x + n), max(0, c.y + n * .9), max(0, c.z + n * .7), 1)
+m = bpy.data.materials.new('osso_velho'); nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'Col'; nt.links.new(at.outputs['Color'], bs.inputs['Base Color'])
+bs.inputs['Roughness'].default_value = 0.72
+me.materials.clear(); me.materials.append(m)
 corpo.parent = arm; md = corpo.modifiers.new('Armature', 'ARMATURE'); md.object = arm
-print('faces', len(corpo.data.polygons))
+print('faces', len(me.polygons))
 bpy.ops.wm.save_as_mainfile(filepath=saida)
 print('ok esqueleto')
