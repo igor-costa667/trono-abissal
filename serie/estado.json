@@ -4,16 +4,17 @@
  "instagram_account_id": "17841427440990578",
  "lore_artifact": "https://claude.ai/artifact/DqHo74VRsZN6cv5rv9yhkp",
  "estado_do_ren": {
-  "etica": 2,
+  "etica": 3,
   "usou_arma_abissal": false,
-  "local": "Mor'Drakath, andar 5: voltou pelo filhote (ep. 16, A), sem mana e com a tocha no fim; o filhote está virando trevas perto do Vorgath (ep. 17)",
+  "local": "Mor'Drakath, andar 5: gastou a última runa no Vorgath e tirou o filhote de perto dele (ep. 17, A); o pelo do filhote voltou a ficar cinza; sem mana, sem runa, tocha apagando, vida 55 (ep. 18)",
   "inimigos": [
    "Kuroha e Kagegakure: Ren recusou a missão de matar o desertor; reputação local caiu e Kuroha o expulsou (ep. 5)"
   ],
   "aliados": [
    "Bjorn, líder de Frostheim: treina o Ren; viu que a mana exata dele é dom de runa (ep. 7); em dívida com o Ren por trazer o Leif (ep. 10)",
    "Desertor (cunhado de Kuroha): ofereceu as sombras, mas o Ren foi para Frostheim; ficou na floresta (ep. 6)",
-   "Leif, filho de Bjorn: Ren o tirou vivo do andar 1; Leif rompeu com o pai (ep. 10), desceu com o Ren (ep. 11), confessou querer uma arma da forja (ep. 12) e foi mandado de volta para Frostheim (ep. 12, B)"
+   "Leif, filho de Bjorn: Ren o tirou vivo do andar 1; Leif rompeu com o pai (ep. 10), desceu com o Ren (ep. 11), confessou querer uma arma da forja (ep. 12) e foi mandado de volta para Frostheim (ep. 12, B)",
+   "Filhote de lobo (olhos amarelos): salvo das trevas do Vorgath com a última runa do Ren; anda com o Ren (ep. 18)"
   ],
   "itens": [
    "Túnica de mana (mais mana máxima, feitiço mais barato, nenhuma defesa)"
@@ -34,7 +35,8 @@
    "O Vorgath levou a bola de fogo, caiu e levantou; quando o filhote ficou na frente do Ren, o Vorgath rosnou, não atacou e uivou. Mistério do arco: o Vorgath é o pai do filhote? (ep. 15)",
    "Deixado com o Vorgath, o filhote chora no andar 5; o Vorgath rosna ao lado dele, não ataca e não sai de perto (ep. 16)",
    "Andar 6: o primeiro esqueleto do castelo (morto-vivo, lore) levou a tocha do Ren e nem sentiu (ep. 16)",
-   "O Ren voltou ao andar 5: o pelo do filhote está ficando preto; quanto mais perto do Vorgath, mais trevas ele bebe. O Vorgath não protege: contamina. Mistério novo: o Vorgath também já foi filhote? (ep. 17)"
+   "O Ren voltou ao andar 5: o pelo do filhote está ficando preto; quanto mais perto do Vorgath, mais trevas ele bebe. O Vorgath não protege: contamina. Mistério novo: o Vorgath também já foi filhote? (ep. 17)",
+   "O Ren gastou a última runa (força de viking) e bateu a tocha no Vorgath; o lobo mordeu de volta (vida 70 → 55). Longe do Vorgath, o pelo do filhote voltou a ficar cinza: as trevas dele vêm da proximidade do lobo (ep. 18)"
   ],
   "historico_etica": [
    {
@@ -132,6 +134,12 @@
     "escolha": "A",
     "etica": "sobe (2): voltou pelo filhote em vez de seguir pra forja (2 votos, @yago46001 e @lisandrathaina)",
     "arma_abissal": false
+   },
+   {
+    "ep": 17,
+    "escolha": "A",
+    "etica": "sobe (3): gastou a última runa para salvar o filhote em vez de guardá-la para a forja (1 voto, @yago46001)",
+    "arma_abissal": false
    }
   ],
   "habilidades": [
@@ -142,11 +150,11 @@
   "ficha": {
    "nivel": 7,
    "mana": "0",
-   "runas": 1,
+   "runas": 0,
    "ouro": 0,
-   "extra": "🔥 tocha: 1 min",
+   "extra": "🔥 tocha: apagando",
    "definida_em": "2026-12-05 (plano da Forja, Igor)",
-   "vida": 70,
+   "vida": 55,
    "vida_definida_em": "2026-12-12 (Igor aprovou a proposta do Bruno: 10 HP por nível)"
   }
  },
@@ -173,20 +181,15 @@
    },
    "vencedora": "B",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 338,
     "alcance": 291,
-    "tempo_medio_s": 5.51,
-    "tempo_medio": 5.51,
-    "skip_rate": 0.805,
-    "pulo_3s": 0.805,
-    "compartilhamentos": 0,
+    "tempo_medio_s": 5.5,
+    "pulo_3s": 80.5,
     "compart": 0,
-    "salvamentos": 1,
     "salvos": 1,
     "curtidas": 5,
-    "comentarios": 1,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 1
    },
    "creditos_elevenlabs": 968,
    "story_id": "18159285514517251"
@@ -216,20 +219,15 @@
    },
    "vencedora": "B",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 272,
     "alcance": 245,
-    "tempo_medio_s": 28.75,
-    "tempo_medio": 28.75,
-    "skip_rate": 0.476,
-    "pulo_3s": 0.476,
-    "compartilhamentos": 0,
+    "tempo_medio_s": 28.8,
+    "pulo_3s": 47.6,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 5,
-    "comentarios": 0,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 0
    },
    "creditos_elevenlabs": 1049,
    "story_id": "18320978512304307",
@@ -265,20 +263,15 @@
    },
    "vencedora": "A",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 216,
     "alcance": 185,
     "tempo_medio_s": 11.1,
-    "tempo_medio": 11.1,
-    "skip_rate": 0.444,
-    "pulo_3s": 0.444,
-    "compartilhamentos": 0,
+    "pulo_3s": 44.4,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 4,
-    "comentarios": 1,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 1
    },
    "creditos_elevenlabs": 1067,
    "story_id": "17997263322055541",
@@ -318,20 +311,15 @@
    },
    "vencedora": "A",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 180,
     "alcance": 160,
-    "tempo_medio_s": 9.83,
-    "tempo_medio": 9.83,
-    "skip_rate": 0.503,
-    "pulo_3s": 0.503,
-    "compartilhamentos": 0,
+    "tempo_medio_s": 9.8,
+    "pulo_3s": 50.3,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 4,
-    "comentarios": 0,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 0
    },
    "creditos_elevenlabs": 972,
    "story_id": "17916908889560503",
@@ -370,20 +358,15 @@
    },
    "vencedora": "A",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 311,
     "alcance": 268,
-    "tempo_medio_s": 9.54,
-    "tempo_medio": 9.54,
-    "skip_rate": 0.518,
-    "pulo_3s": 0.518,
-    "compartilhamentos": 1,
+    "tempo_medio_s": 9.5,
+    "pulo_3s": 51.8,
     "compart": 1,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 7,
-    "comentarios": 0,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 0
    },
    "creditos_elevenlabs": 1066,
    "story_id": "18097178375485587",
@@ -456,20 +439,15 @@
    },
    "refeito": "27/11 ~12h45: flashback na vila (ninja avança, Kuroha golpeia, ninja responde com fogo, aura protegendo o filho), sem ataques durante diálogo, sem teleporte",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 183,
     "alcance": 149,
     "tempo_medio_s": 8.9,
-    "tempo_medio": 8.9,
-    "skip_rate": 0.532,
-    "pulo_3s": 0.532,
-    "compartilhamentos": 8,
+    "pulo_3s": 53.2,
     "compart": 8,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 8,
-    "comentarios": 1,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 1
    }
   },
   {
@@ -518,20 +496,15 @@
     "vida em jogo na escolha (Leif)"
    ],
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 201,
     "alcance": 176,
-    "tempo_medio_s": 8.92,
-    "tempo_medio": 8.92,
-    "skip_rate": 0.586,
-    "pulo_3s": 0.586,
-    "compartilhamentos": 0,
+    "tempo_medio_s": 8.9,
+    "pulo_3s": 58.6,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 5,
-    "comentarios": 0,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 0
    }
   },
   {
@@ -580,20 +553,15 @@
    ],
    "legenda_1a_linha": "O pai mandou o Leif sozinho pro Abismo. E o Ren ficou treinando.",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 196,
     "alcance": 170,
-    "tempo_medio_s": 9.87,
-    "tempo_medio": 9.87,
-    "skip_rate": 0.565,
-    "pulo_3s": 0.565,
-    "compartilhamentos": 1,
+    "tempo_medio_s": 9.9,
+    "pulo_3s": 56.5,
     "compart": 1,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 6,
-    "comentarios": 2,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 2
    },
    "votos_parcial": {
     "A": 1,
@@ -651,20 +619,15 @@
    ],
    "legenda_1a_linha": "Ren desceu sozinho pro Abismo com uma runa só. O Leif tinha três e não conseguiu subir.",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 233,
     "alcance": 210,
     "tempo_medio_s": 7.1,
-    "tempo_medio": 7.1,
-    "skip_rate": 0.618,
-    "pulo_3s": 0.618,
-    "compartilhamentos": 0,
+    "pulo_3s": 61.8,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 7,
-    "comentarios": 2,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 2
    }
   },
   {
@@ -716,20 +679,15 @@
    ],
    "legenda_1a_linha": "E se seu pai te mandasse pro Abismo? O Leif voltou vivo e disse tudo na cara do Bjorn.",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 207,
     "alcance": 176,
-    "tempo_medio_s": 9.89,
-    "tempo_medio": 9.89,
-    "skip_rate": 0.561,
-    "pulo_3s": 0.561,
-    "compartilhamentos": 0,
+    "tempo_medio_s": 9.9,
+    "pulo_3s": 56.1,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 7,
-    "comentarios": 1,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 1
    },
    "link": "https://www.instagram.com/reel/Dgdq8LABrBZ/"
   },
@@ -784,20 +742,15 @@
    "legenda_1a_linha": "E se uma espada deixasse seus olhos vermelhos? O Ren foi atrás da forja amaldiçoada do Abismo.",
    "link": "https://www.instagram.com/reel/Dgh_ASqIPpu/",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 173,
     "alcance": 149,
-    "tempo_medio_s": 10.76,
-    "tempo_medio": 10.76,
-    "skip_rate": 0.404,
-    "pulo_3s": 0.404,
-    "compartilhamentos": 0,
+    "tempo_medio_s": 10.8,
+    "pulo_3s": 40.4,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 3,
-    "comentarios": 0,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 0
    }
   },
   {
@@ -850,20 +803,15 @@
    "legenda_1a_linha": "E se seu amigo quisesse uma espada maldita? O Leif contou por que desceu ao Abismo da primeira vez.",
    "link": "https://www.instagram.com/reel/Dgi0YOOg3Wc/",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 161,
     "alcance": 139,
-    "tempo_medio_s": 7.53,
-    "tempo_medio": 7.53,
-    "skip_rate": 0.664,
-    "pulo_3s": 0.664,
-    "compartilhamentos": 0,
+    "tempo_medio_s": 7.5,
+    "pulo_3s": 66.4,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 4,
-    "comentarios": 2,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 2
    }
   },
   {
@@ -909,20 +857,15 @@
    "legenda_1a_linha": "E se o lobo já sentiu seu cheiro? Andar 5, Vorgath na frente, e o Ren com mana pra 1 bola de fogo só.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 161,
     "alcance": 144,
-    "tempo_medio_s": 9.83,
-    "tempo_medio": 9.83,
-    "skip_rate": 0.383,
-    "pulo_3s": 0.383,
-    "compartilhamentos": 0,
+    "tempo_medio_s": 9.8,
+    "pulo_3s": 38.3,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 4,
-    "comentarios": 0,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 0
    },
    "votos": {
     "A": 0,
@@ -978,20 +921,15 @@
    "legenda_1a_linha": "Ninguém te conta quem o Vorgath caça. Andar 5: um filhote de lobo sem trevas correu direto pro Ren.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
+    "lido_em": "2026-12-17 11h35",
     "views": 136,
-    "alcance": 116,
-    "tempo_medio_s": 9.34,
-    "tempo_medio": 9.34,
-    "skip_rate": 0.415,
-    "pulo_3s": 0.415,
-    "compartilhamentos": 0,
+    "alcance": 117,
+    "tempo_medio_s": 9.3,
+    "pulo_3s": 41.5,
     "compart": 0,
-    "salvamentos": 1,
     "salvos": 1,
     "curtidas": 1,
-    "comentarios": 0,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 0
    },
    "votos": {
     "A": 0,
@@ -1049,20 +987,15 @@
    "legenda_1a_linha": "E se seu fogo não parasse o lobo? Andar 5: o Ren gastou a última bola de fogo no Vorgath, e ele levantou.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
-    "views": 465,
-    "alcance": 419,
-    "tempo_medio_s": 9.43,
-    "tempo_medio": 9.43,
-    "skip_rate": 0.365,
-    "pulo_3s": 0.365,
-    "compartilhamentos": 2,
+    "lido_em": "2026-12-17 11h35",
+    "views": 467,
+    "alcance": 422,
+    "tempo_medio_s": 9.4,
+    "pulo_3s": 36.8,
     "compart": 2,
-    "salvamentos": 0,
     "salvos": 0,
     "curtidas": 8,
-    "comentarios": 2,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "comentarios": 2
    },
    "votos": {
     "A": 0,
@@ -1120,20 +1053,15 @@
    "legenda_1a_linha": "E se seu fogo acabasse no andar 6? Mana zero, a tocha no fim, um esqueleto na frente e o filhote chorando lá atrás.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "coletado_em": "2026-12-11T19:40-03:00",
-    "views": 163,
-    "alcance": 138,
-    "tempo_medio_s": 11.9,
-    "tempo_medio": 11.9,
-    "skip_rate": 0.439,
-    "pulo_3s": 0.439,
-    "compartilhamentos": 0,
+    "lido_em": "2026-12-17 11h35",
+    "views": 1002,
+    "alcance": 921,
+    "tempo_medio_s": 4.1,
+    "pulo_3s": 71.9,
     "compart": 0,
-    "salvamentos": 0,
     "salvos": 0,
-    "curtidas": 2,
-    "comentarios": 2,
-    "obs": "leitura de 11/12 19h40 (Windsor)"
+    "curtidas": 3,
+    "comentarios": 4
    },
    "votos": {
     "A": 2,
@@ -1189,7 +1117,26 @@
     "dilema com o último recurso da ficha (a única runa)"
    ],
    "legenda_1a_linha": "E se o seu filhote virasse o monstro? Andar 5: o filhote que o Ren deixou está ficando preto perto do Vorgath.",
-   "link": "https://www.instagram.com/tronoabissal/"
+   "link": "https://www.instagram.com/tronoabissal/",
+   "metricas": {
+    "lido_em": "2026-12-17 11h35",
+    "views": 533,
+    "alcance": 471,
+    "tempo_medio_s": 5.4,
+    "pulo_3s": 64.0,
+    "compart": 0,
+    "salvos": 0,
+    "curtidas": 2,
+    "comentarios": 3
+   },
+   "votos": {
+    "A": 1,
+    "B": 0,
+    "total_pessoas": 1,
+    "detalhe": "'Gasta' (@yago46001, 11/12 19h54 BRT: repete o texto da opção A). 'Valeu' (@yago46001) não é voto.",
+    "obs": "havendo voto, o público decide (regra do Igor)"
+   },
+   "vencedora": "A"
   }
  ],
  "promo": [
@@ -1272,6 +1219,11 @@
     "data": "2026-12-11",
     "seguidores": 19,
     "obs": "rodada das 20h"
+   },
+   {
+    "data": "2026-12-17",
+    "seguidores": 20,
+    "obs": "rodada das 12h; meta de 100 mil venceu em 11/12"
    }
   ]
  },
@@ -2468,18 +2420,7 @@
    }
   ],
   "resumo_diario": [],
-  "ajustes_para_o_proximo": [
-   {
-    "criado_em": "2026-12-12",
-    "motivo": "Ep. 16 abriu com o esqueleto novo e foi mostrado a público frio: 817 views, mas 67,8% pularam nos 3 s e o tempo médio caiu para 4,5 s. O ep. 15 (bola de fogo no Vorgath aos 0-2 s, dilema dito na 1ª frase) teve 36,6%. Avaliação do Bruno de 12/12.",
-    "ajuste": "Abrir como o ep. 15: ação forte no Vorgath já no quadro 0 (feitiço, golpe ou bote com alvo; nunca só rosnar), o dilema falado na 1ª frase e escrito na tela desde o 1º quadro."
-   },
-   {
-    "criado_em": "2026-12-12",
-    "motivo": "Salvamentos: 2 em 30 dias. O Bruno pede um fato curioso por episódio para dar motivo de salvar e compartilhar.",
-    "ajuste": "Fato do lobo entre ~27 e 35 s e na legenda com #curiosidades: lobos têm cerca de 280 milhões de receptores de cheiro, contra 5 a 6 milhões de um humano (fonte indicada pelo Bruno: https://www.paulawild.ca/how-keen-is-a-wolfs-sense-of-smell/; conferir antes de usar)."
-   }
-  ],
+  "ajustes_para_o_proximo": [],
   "ajustes_aplicados": [
    {
     "criado_em": "2026-11-26T15:10-03:00",
@@ -2532,6 +2473,20 @@
     "motivo": "Sugestão da IA da Meta repassada pelo Igor em 05/12 (B venceu o ep. 12 com 1 voto; ep. 12 teve pulo nos 3 s de 65,4% e tempo médio de 7,9 s); o Igor discordou só do tempo curto: cerca de 45 s",
     "ajuste": "Ep. 13 (12h): o Leif voltou para Frostheim e o Ren desceu SOZINHO ao andar 5, com o Vorgath no caminho da forja. Escolha: A = 'Enfrentar o Vorgath' (força total, mas a mana pode acabar no meio da luta) / B = 'Passar sem lutar' (economiza mana; se for descoberto, não tem pra onde fugir). a_curta 'Enfrentar o Vorgath', b_curta 'Passar sem lutar'. gancho_tela: 'Sozinho no andar 5. O *Vorgath* já sentiu o cheiro dele.' Gancho falado até 3 s (ex.: 'O Ren desceu sozinho pro andar 5.'), sem recap: 'B venceu, o Leif voltou pra Frostheim' vai só na legenda. 3-15 s: consequência de A (Ren encara o Vorgath com a bola de fogo crescendo na mão). O VORGATH APARECE em 3D (Igor, 05/12): elenco {\"nome\": \"Vorgath\", \"tipo\": \"lobo\", \"cor\": \"preto\", \"olhos\": \"vermelho\", \"tamanho\": 1.8}, na cena em x 1.15 e z -1.2 (Ren em x 0.12), com rosna/uivo/golpe(bote) e o Ren com feitiço de alvo nele, conforme o que o narrador diz. 15-27 s: consequência de B (passar quieto guardando mana, com o Vorgath ali, rosnando: sem 'sumir nas sombras', que o motor não mostra; use investida curta do Ren ou nenhuma ação). 27-40 s: Ren no meio da ação, sem resumo. Duração total de cerca de 45 s (o Igor não quer o vídeo curtinho de 35-40 s que a IA da Meta sugeriu). Fim: pergunta + A + B lidas e 'Comenta A ou B. E salva pra não perder o Episódio 14 às 20h.' (pedido = salvar), corte seco. Legenda do Igor como base: 'EPISÓDIO 13 🟣 B venceu: o Leif voltou pra Frostheim e o Ren desceu sozinho pro andar 5. Agora o Vorgath está no caminho da forja.' + A/B + 'Comenta A ou B 👇 Salva pra não perder o Episódio 14, que sai hoje às 20h.' (ajustar para passar no legenda.py). Teste contra o ep. 12: pulo nos 3 s abaixo de 65,4% e tempo médio acima de 7,9 s. PLANO DA FORJA (05/12): este é \"A FORJA · PARTE 1 DE 6\" (campo arco) com a ficha do Ren na tela (estado_do_ren.ficha: LV 7, mana para 1 bola de fogo, 1 runa, 0 ouro, tocha 10 min; se ele gastar a bola de fogo, \"ficha\": {\"mana\": \"0\"} na fala). Legenda em 5 partes (serie/plano_forja.md): 'Andar 5. Vorgath na frente. Ren com mana pra 1 fogo só.'; A/B com o preço entre parênteses; 'E você, no lugar do Ren, faria o quê?'; 'A @lisandrathaina decidiu sozinha o Episódio 12.'; 'Comenta A ou B: a votação fecha hoje às 19h. Manda pra aquele amigo que sempre escolhe lutar.'; hashtags #tronoabissal #vorgath #lobo #rpg #darkfantasy.",
     "aplicado_em": "2026-12-05 (ep. 13)"
+   },
+   {
+    "criado_em": "2026-12-12",
+    "motivo": "Ep. 16 abriu com o esqueleto novo e foi mostrado a público frio: 817 views, mas 67,8% pularam nos 3 s e o tempo médio caiu para 4,5 s. O ep. 15 (bola de fogo no Vorgath aos 0-2 s, dilema dito na 1ª frase) teve 36,6%. Avaliação do Bruno de 12/12.",
+    "ajuste": "Abrir como o ep. 15: ação forte no Vorgath já no quadro 0 (feitiço, golpe ou bote com alvo; nunca só rosnar), o dilema falado na 1ª frase e escrito na tela desde o 1º quadro.",
+    "aplicado_em": "2026-12-17 (ep. 18)",
+    "como": "Golpe do Ren com a tocha (aura dourada da runa) no Vorgath já na 1ª fala, Vorgath rosnando desde o quadro 0; dilema escrito na tela e dito na 2ª frase (até 5 s): a 1ª frase é o gancho #18 'Olha só: sua última runa no Vorgath.' (100)"
+   },
+   {
+    "criado_em": "2026-12-12",
+    "motivo": "Salvamentos: 2 em 30 dias. O Bruno pede um fato curioso por episódio para dar motivo de salvar e compartilhar.",
+    "ajuste": "Fato do lobo entre ~27 e 35 s e na legenda com #curiosidades: lobos têm cerca de 280 milhões de receptores de cheiro, contra 5 a 6 milhões de um humano (fonte indicada pelo Bruno: https://www.paulawild.ca/how-keen-is-a-wolfs-sense-of-smell/; conferir antes de usar).",
+    "aplicado_em": "2026-12-17 (ep. 18)",
+    "como": "O fato do olfato do lobo não foi usado: a página indicada pelo Bruno não abriu e não achei fonte confiável para os números. No lugar, fato conferido no zoológico de San Diego: filhote de lobo nasce cego e surdo, olhos abrem com 10 a 14 dias (19 a 24 s e na legenda com #curiosidades)."
    }
   ]
  },
