@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+// Teste A (17/12/2026): os personagens modelados e animados no Blender (.glb com a animação de keyframes)
+// dentro do motor 3D atual (three.js, cenário de masmorra do motor), com os mesmos cortes de câmera do teste B.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { criarCenario, animarCenario } from '../cenarios3d.js';
+const W = 1080, H = 1920;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+document.body.appendChild(r.domElement);
+const cena = new THREE.Scene();
+const set = criarCenario('masmorra', 'noite'); cena.add(set);
+const fria = new THREE.DirectionalLight(0x8899ff, 0.5); fria.position.set(-2, 4, 3); cena.add(fria);
+cena.add(new THREE.HemisphereLight(0xffe2c0, 0x201820, 0.7));
+const B = (x, y, z) => new THREE.Vector3(x, z, -y);          // Blender (Z em cima) -> three (Y em cima)
+const cams = [[1, [0.1, -4.2, 1.25], [0, 0.4, 0.85], 30], [40, [-2.1, -1.5, 1.5], [0.2, 0.1, 1.0], 26],
+              [76, [0.9, -2.3, 1.3], [-0.1, 0, 1.1], 32], [104, [0.1, -4.2, 1.25], [0, 0.4, 0.85], 30]];
+const cam = new THREE.PerspectiveCamera(36, W / H, 0.05, 100);
+const mixers = []; let tochaLuz = null, fogo = null;
+const ld = new GLTFLoader(); let falta = 3;
+const REN = new URLSearchParams(location.search).get('ren') === 'vroid' ? 'ren_vroid' : 'ren';
+for (const nome of [REN, 'esqueleto', 'filhote']) {
+  ld.load(`glb/${nome}.glb`, (g) => {
+    g.scene.traverse(o => {
+      if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+        // o VRoid vem com material sem luz (MToon -> unlit): troca por um que recebe a luz da masmorra
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        const novos = ms.map(m => m && m.isMeshBasicMaterial ? new THREE.MeshStandardMaterial({ map: m.map, color: m.color, transparent: m.transparent, alphaTest: m.alphaTest, side: m.side, roughness: 0.85, metalness: 0 }) : m);
+        o.material = Array.isArray(o.material) ? novos : novos[0]; }
+      if (o.isLight) { o.intensity = 0; }
+      if (o.isMesh && o.material && o.material.emissiveIntensity > 1 && o.material.name === 'fogo') fogo = o;
+    });
+    cena.add(g.scene);
+    if (nome === REN) {
+      tochaLuz = new THREE.PointLight(0xff8a3a, 6, 7, 1.6); tochaLuz.castShadow = true; tochaLuz.shadow.mapSize.set(1024, 1024); cena.add(tochaLuz);
+    }
+    const mx = new THREE.AnimationMixer(g.scene);
+    for (const c of g.animations) mx.clipAction(c).play();
+    mixers.push(mx);
+    if (--falta === 0) window.pronto = true;
+  });
+}
+const _v = new THREE.Vector3();
+window.quadro = (t) => {
+  const f = t * 30 + 1;
+  for (const m of mixers) m.setTime(t);
+  let c = cams[0]; for (const k of cams) if (f >= k[0]) c = k;
+  cam.position.copy(B(...c[1])); cam.lookAt(B(...c[2])); cam.fov = 2 * Math.atan(18 / c[3]) * 180 / Math.PI; cam.updateProjectionMatrix();
+  if (fogo && tochaLuz) { fogo.getWorldPosition(_v); tochaLuz.position.copy(_v); tochaLuz.intensity = 5 + 2 * Math.abs(Math.sin(t * 13) * Math.cos(t * 5)); }
+  animarCenario(set, t);
+  r.render(cena, cam);
+};
+</script></body></html>
