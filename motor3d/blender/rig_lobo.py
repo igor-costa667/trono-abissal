@@ -136,7 +136,7 @@ for mat in me.data.materials:
     if not mat or not mat.node_tree: continue
     for nd in mat.node_tree.nodes:
         if nd.type == 'TEX_IMAGE' and nd.image and 'normal' not in nd.image.name.lower() and cl != 1.0:
-            px = _np.array(nd.image.pixels[:], dtype=_np.float32).reshape(-1, 4); px[:, :3] = _np.clip(px[:, :3] * cl, 0, 1)
+            px = _np.array(nd.image.pixels[:], dtype=_np.float32).reshape(-1, 4); px[:, :3] = _np.clip(px[:, :3], 0, 1) ** (1.0 / cl)   # clareia pela curva (gama), sem estourar
             nd.image.pixels = px.ravel().tolist(); nd.image.pack()
         if nd.type == 'BSDF_PRINCIPLED':
             for inp in ('Metallic', 'Roughness'):

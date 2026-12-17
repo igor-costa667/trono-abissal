@@ -41,3 +41,8 @@ Blender roda como módulo Python: `pip install --break-system-packages bpy` (5.3
 - `rig_lobo.py <glb> <saida.glb> --frente=+x --ombro=0.32 --clarear=2.2`: ossos com os nomes do Vorgath (o motor anima com as animações de lobo que já existem), juntas achadas no corpo (patas, ombro, quadril, cabeça, cauda caída), cabeça firme e mandíbula só no queixo. Saída copiada para `../modelos/filhote.glb`; no motor: `"tipo": "filhote"` (ex.: `"tamanho": 0.32`).
 - Ren do VRoid (o do Igor): `importa_vroid.py Ren_VRoid.vrm ren_vroid.blend Ren`; mão direita fecha na tocha com `{'fecha': ('R',)}` na pose. O Ren antigo (Hunyuan) ganhou ossos de dedos (`dedos1`, `dedos2`, `polegar`) em `rig_ren.py`.
 - `cena_teste2.py`: esqueleto e filhote gerados + Ren; vídeo do teste no motor: `testes/teste_ren_vroid.mp4`.
+
+## Personagens com modelo próprio NO MOTOR (17/12/2026, Igor: "usa as animações do Mixamo" + efeitos de impacto)
+- `../modelo3d.js`: no elenco, `{"modelo": "modelos/ren_vroid.vrm"}` ou `{"modelo": "modelos/esqueleto.glb"}`. O modelo usa as mesmas animações do Mixamo do motor (retarget pelo T-pose do próprio arquivo; cada osso calculado a partir do pai de verdade, então o cotovelo não vira para fora), os mesmos efeitos de golpe (rastro, estrela de impacto, linhas, tremida), dedos fechados em punho segurando o objeto, e as expressões do VRoid (raiva, tristeza, susto, piscar, boca falando).
+- O Ren do VRoid (`modelos/ren_vroid.vrm`) NÃO vai para o repositório (público; a licença do .vrm é "só o autor"). Para a rotina diária usar, ele precisa ficar num lugar privado (repositório privado ou Drive).
+- Filhote no motor: `{"tipo": "filhote", "tamanho": 0.32}` (sem as luzes vermelhas e de preenchimento do Vorgath).

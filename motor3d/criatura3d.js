@@ -202,10 +202,13 @@ async function criarLoboModelo(id, f) {
     const esc = 0.16 / (S * cabeca.getWorldScale(new THREE.Vector3()).x / S); gl.scale.set(esc * 1.1 / S, esc * 0.6 / S, 1); cabeca.add(gl);
     const nucleo = sprite(manchaMacia(0xffd0c0), true); nucleo.position.copy(pl); nucleo.scale.set(esc * 0.3 / S, esc * 0.16 / S, 1); cabeca.add(nucleo);
   }
-  const luzOlho = new THREE.PointLight(corOlho, f.modelo ? 0 : 0.8, 1.6 * S, 2); if (cabeca) { cabeca.add(luzOlho); }
-  const SL = f.modelo ? Math.max(S, 1.2) : S;   // filhote pequeno: luz de preenchimento com alcance de bicho normal
-  const fill = new THREE.PointLight(0xc4ccdf, 2.2, 3.4 * SL, 1.6); fill.position.set(0.3, 1.9, 1.6); raiz.add(fill);
-  const recorte = new THREE.PointLight(0x9aa6c8, 2.4, 3.2 * SL, 1.6); recorte.position.set(-0.2, 1.9, -1.4); raiz.add(recorte);
+  // brilho vermelho dos olhos só no Vorgath (no filhote a luz vermelha pintava as patas e o chão)
+  const luzOlho = f.modelo ? null : new THREE.PointLight(corOlho, 0.8, 1.6 * S, 2); if (cabeca && luzOlho) { cabeca.add(luzOlho); }
+  // luzes próprias do Vorgath (preenchimento e recorte); no filhote, que é pequeno, elas ficariam coladas no corpo e estourariam a cor
+  if (!f.modelo) {
+    const fill = new THREE.PointLight(0xc4ccdf, 2.2, 3.4 * S, 1.6); fill.position.set(0.3, 1.9, 1.6); raiz.add(fill);
+    const recorte = new THREE.PointLight(0x9aa6c8, 2.4, 3.2 * S, 1.6); recorte.position.set(-0.2, 1.9, -1.4); raiz.add(recorte);
+  }
   const { chao, fumaca } = corrupcao(raiz, S, f);
   const pernas = [['0LeftLimb', false], ['0RightLimb', false], ['1LeftLimb', true], ['1RightLimb', true]]
     .map(([n, tras]) => ({ a: pega(n + '0'), b: pega(n + '1'), c: pega(n + '2'), tras }));
