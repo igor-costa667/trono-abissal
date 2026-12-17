@@ -149,17 +149,24 @@ function criarLobo(id, f) {
 // Frente do modelo: +X (no GLB); viramos para +Z como os outros personagens.
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 let _gltfLobo = null, _olhosLobo = null;
-async function carregarLobo() {
+const _modelos = {};
+// arquivo: modelos/vorgath.glb (padrão) ou outro lobo com os mesmos ossos (ex.: modelos/filhote.glb, montado no Blender por blender/rig_lobo.py)
+async function carregarLobo(arquivo = 'modelos/vorgath.glb') {
+  if (arquivo !== 'modelos/vorgath.glb') {
+    if (!_modelos[arquivo]) _modelos[arquivo] = await new GLTFLoader().loadAsync(arquivo);
+    _olhosLobo = null; return _modelos[arquivo];
+  }
   if (!_gltfLobo) {
     _gltfLobo = await new GLTFLoader().loadAsync('modelos/vorgath.glb');
     _olhosLobo = await (await fetch('modelos/vorgath_olhos.json')).json();
   }
+  _olhosLobo = _olhosLobo || await (await fetch('modelos/vorgath_olhos.json')).json();
   return _gltfLobo;
 }
 const limpa = (n) => n.replace(/[^A-Za-z0-9]/g, '').replace(/^tripo/, '');
 async function criarLoboModelo(id, f) {
   const S = (f.tamanho || 1.8);
-  const g = await carregarLobo();
+  const g = await carregarLobo(f.modelo);
   const { clone } = await import('three/addons/utils/SkeletonUtils.js');
   const modelo = clone(g.scene);
   const raiz = new THREE.Group(); raiz.scale.setScalar(S * 0.78);   // no tamanho 1,8 a cabeça fica ~1,6x a altura do Ren (referência do Igor)
@@ -195,9 +202,10 @@ async function criarLoboModelo(id, f) {
     const esc = 0.16 / (S * cabeca.getWorldScale(new THREE.Vector3()).x / S); gl.scale.set(esc * 1.1 / S, esc * 0.6 / S, 1); cabeca.add(gl);
     const nucleo = sprite(manchaMacia(0xffd0c0), true); nucleo.position.copy(pl); nucleo.scale.set(esc * 0.3 / S, esc * 0.16 / S, 1); cabeca.add(nucleo);
   }
-  const luzOlho = new THREE.PointLight(corOlho, 0.8, 1.6 * S, 2); if (cabeca) { cabeca.add(luzOlho); }
-  const fill = new THREE.PointLight(0xc4ccdf, 2.2, 3.4 * S, 1.6); fill.position.set(0.3, 1.9, 1.6); raiz.add(fill);
-  const recorte = new THREE.PointLight(0x9aa6c8, 2.4, 3.2 * S, 1.6); recorte.position.set(-0.2, 1.9, -1.4); raiz.add(recorte);
+  const luzOlho = new THREE.PointLight(corOlho, f.modelo ? 0 : 0.8, 1.6 * S, 2); if (cabeca) { cabeca.add(luzOlho); }
+  const SL = f.modelo ? Math.max(S, 1.2) : S;   // filhote pequeno: luz de preenchimento com alcance de bicho normal
+  const fill = new THREE.PointLight(0xc4ccdf, 2.2, 3.4 * SL, 1.6); fill.position.set(0.3, 1.9, 1.6); raiz.add(fill);
+  const recorte = new THREE.PointLight(0x9aa6c8, 2.4, 3.2 * SL, 1.6); recorte.position.set(-0.2, 1.9, -1.4); raiz.add(recorte);
   const { chao, fumaca } = corrupcao(raiz, S, f);
   const pernas = [['0LeftLimb', false], ['0RightLimb', false], ['1LeftLimb', true], ['1RightLimb', true]]
     .map(([n, tras]) => ({ a: pega(n + '0'), b: pega(n + '1'), c: pega(n + '2'), tras }));
@@ -205,7 +213,7 @@ async function criarLoboModelo(id, f) {
   return {
     id, raiz, criatura: 'lobo', modelo: true, escala: S, mats,
     B: { head: cabeca, hips: pega('Spine1') || corpo, handR: focinho, cabelo: new THREE.Group() },
-    partes: { corpo, osso, pernas, cauda, pescoco: [pega('Head0'), pega('bone15')], cab: cabeca, mandibula: pega('Mandibula'), luzOlho, chao, fumaca, y0: 0.92, modelo: true },
+    partes: { corpo, osso, pernas, cauda, pescoco: [pega('Head0'), pega('bone15')], cab: cabeca, mandibula: pega('Mandibula'), luzOlho, chao, fumaca, y0: 0.92, modelo: true, bocaFechada: !!f.modelo },
     molas() {},
   };
 }
@@ -227,7 +235,8 @@ function aplicarModelo(per, p, t) {
   girar(A.cab, [['z', -(p.cab - p.pesc * 0.2)], ['y', tr]]);
   // mandíbula (osso criado em 05/12): o modelo vem com a boca aberta. boca 0 = fechada (+0,42 rad), 0,85 = como o modelo veio, 1 = escancarada
   const bo = Math.max(0, Math.min(1.05, p.boca));
-  girar(A.mandibula, [['z', bo <= 0.85 ? 0.42 * (1 - bo / 0.85) : -0.44 * (bo - 0.85) / 0.15]]);
+  // filhote (bocaFechada): o modelo já vem de boca fechada, então 0 = como veio e abrir é girar para baixo
+  girar(A.mandibula, [['z', A.bocaFechada ? -0.5 * bo : (bo <= 0.85 ? 0.42 * (1 - bo / 0.85) : -0.44 * (bo - 0.85) / 0.15)]]);
   const bal = Math.sin(t * 3.1) * p.caudaBal;
   A.cauda.forEach((b, i) => girar(b, [['z', -p.cauda * (i < 2 ? 0.35 : 0.15)], ['y', bal * (0.15 + i * 0.08)]]));
   A.pernas.forEach((L, i) => {
@@ -240,7 +249,10 @@ function aplicarModelo(per, p, t) {
   fumacaEChao(A, p, t);
 }
 
-const TIPOS = { lobo: criarLoboModelo, vorgath: criarLoboModelo, warg: criarLoboModelo, lobo_pecas: criarLobo, cao: criarLobo };
+// filhote (Igor, 17/12/2026): modelo próprio gerado da referência (serie/referencias/filhote_referencia.png) e montado no
+// Blender com os ossos do Vorgath, então usa as mesmas animações. "tamanho": 0.32 dá um filhote de ~30 cm de ombro.
+const criarFilhote = (id, f) => criarLoboModelo(id, { ...f, modelo: 'modelos/filhote.glb', corrompido: f.corrompido === true, tamanho: f.tamanho || 0.32 });
+const TIPOS = { lobo: criarLoboModelo, vorgath: criarLoboModelo, warg: criarLoboModelo, filhote: criarFilhote, lobo_pecas: criarLobo, cao: criarLobo };
 export const eCriatura = (f) => !!(f && f.tipo && TIPOS[f.tipo]);
 export async function criarCriatura(id, f) { return await TIPOS[f.tipo](id, f); }
 

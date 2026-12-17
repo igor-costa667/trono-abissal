@@ -33,3 +33,11 @@ Blender roda como módulo Python: `pip install --break-system-packages bpy` (5.3
 - Filhote: reprovado pelo Igor (17/12): musculoso demais para filhote (é o Vorgath encolhido). Precisa de modelo próprio: corpo redondo, pelo fofo, patas curtas e grossas, cabeça grande. E o Vorgath é gigante (não pode aparecer pequeno).
 - Ren, Eldoran e NPCs: o Igor já tem tudo no VRoid, no projeto do Trono Abissal. Falta ele exportar cada um em .vrm e mandar; aí entram pelo `importa_vroid.py`.
 - Ligar os .glb no `episodio.html` (no lugar dos bonecos de cápsulas) e trocar os clipes do Mixamo pelas poses do Blender.
+
+## Modelos gerados (17/12/2026, depois do Igor reprovar o filhote e o esqueleto feitos à mão)
+- Referência → TRELLIS (Hugging Face, com o token do Igor numa variável de ambiente, nunca no repositório) → ossos no Blender.
+- Referências em `serie/referencias/`: `filhote_referencia.png` (filhote real de ~10 semanas) e `esqueleto_referencia.png` (**sempre em T-pose**: braço colado no quadril faz a malha deformar a bacia, Igor 17/12).
+- `rig_humano.py <glb> <saida.blend> --altura=1.8 --frente=-y --nome=Esqueleto --clarear=1.6`: ossos iguais aos do Ren, mãos/joelhos achados na malha, pesos por distância (braço só pega o que está fora do tronco).
+- `rig_lobo.py <glb> <saida.glb> --frente=+x --ombro=0.32 --clarear=2.2`: ossos com os nomes do Vorgath (o motor anima com as animações de lobo que já existem), juntas achadas no corpo (patas, ombro, quadril, cabeça, cauda caída), cabeça firme e mandíbula só no queixo. Saída copiada para `../modelos/filhote.glb`; no motor: `"tipo": "filhote"` (ex.: `"tamanho": 0.32`).
+- Ren do VRoid (o do Igor): `importa_vroid.py Ren_VRoid.vrm ren_vroid.blend Ren`; mão direita fecha na tocha com `{'fecha': ('R',)}` na pose. O Ren antigo (Hunyuan) ganhou ossos de dedos (`dedos1`, `dedos2`, `polegar`) em `rig_ren.py`.
+- `cena_teste2.py`: esqueleto e filhote gerados + Ren; vídeo do teste no motor: `testes/teste_ren_vroid.mp4`.

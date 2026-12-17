@@ -100,10 +100,22 @@ OFEGANTE = p(raiz=(0, -.02, -.12), spine=(0, -.45, 1), chest=(0, -.6, 1), head=(
 
 # ------------------- mão fechada (VRoid tem dedos): dobra cada falange em direção à palma
 DOBRA = {1: 70, 2: 90, 3: 60}; DOBRA_POL = {1: 40, 2: 50, 3: 40}
+def fecha_mao_ren(arm, s, quanto=1.0):
+    # Ren (modelo próprio): dedos1/dedos2 (quatro dedos juntos) e polegar; palma olha para o corpo no descanso
+    P = arm.pose.bones; mao = P.get(f'hand.{s}')
+    if mao is None or f'dedos1.{s}' not in P: return
+    k = 1 if s == 'L' else -1
+    Rh = mao.matrix.to_3x3() @ mao.bone.matrix_local.to_3x3().inverted()
+    palma = (Rh @ V((-k, 0, 0))).normalized()
+    for n, ang in ((f'dedos1.{s}', 85), (f'dedos2.{s}', 95), (f'polegar.{s}', 45)):
+        pb = P[n]; bpy.context.view_layer.update(); M = pb.matrix.copy(); d = M.to_3x3().col[1].normalized()
+        eixo = d.cross(palma).normalized(); q = mathutils.Quaternion(eixo, math.radians(ang * quanto))
+        R = (q.to_matrix() @ M.to_3x3()).to_4x4(); R.translation = M.translation; pb.matrix = R
+    bpy.context.view_layer.update()
 def fecha_mao(arm, s, quanto=1.0):
     P = arm.pose.bones
     mao = P.get(f'J_Bip_{s}_Hand')
-    if mao is None: return
+    if mao is None: return fecha_mao_ren(arm, s, quanto)
     Rh = mao.matrix.to_3x3() @ mao.bone.matrix_local.to_3x3().inverted()
     palma = (Rh @ V((0, 0, -1))).normalized()                    # no T-pose do VRoid a palma olha para baixo
     for dedo in ('Index', 'Middle', 'Ring', 'Little', 'Thumb'):

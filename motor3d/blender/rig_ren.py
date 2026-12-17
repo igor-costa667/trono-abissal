@@ -51,3 +51,37 @@ except Exception as e:
 sem = sum(1 for v in me.data.vertices if not v.groups)
 print('vertices sem osso', sem)
 bpy.ops.wm.save_as_mainfile(filepath=saida)
+# --- dedos (17/12/2026): o modelo do Ren não tinha ossos nos dedos; a mão não fechava na tocha.
+# Cria dedos1/dedos2 (os quatro dedos juntos, duas falanges) e polegar em cada mão, com pesos pela posição ao longo da mão.
+import numpy as np
+bpy.ops.object.mode_set(mode='OBJECT')
+co = np.array([(me.matrix_world @ v.co)[:] for v in me.data.vertices])
+gi = {g.index: g.name for g in me.vertex_groups}
+info = {}
+for s, k in (('L', 1), ('R', -1)):
+    gi = {g.index: g.name for g in me.vertex_groups}
+    hb = arm.data.bones[f'hand.{s}']; h0 = np.array(hb.head_local[:]); ax = np.array((hb.tail_local - hb.head_local).normalized()[:])
+    peso_mao = np.array([sum(g.weight for g in v.groups if gi[g.group] == f'hand.{s}') for v in me.data.vertices])
+    sel = peso_mao > .5; t = (co - h0) @ ax; L = t[sel].max()
+    frente = np.array((0., -1., 0.)); frente -= ax * (frente @ ax); frente /= np.linalg.norm(frente)   # polegar fica para a frente
+    lado = np.cross(ax, frente)                                                                       # direção da largura da palma
+    pal = -lado * k if True else lado                                                                  # palma olha para o corpo
+    off_f = (co - h0) @ frente
+    info[s] = (h0, ax, L, frente, pal)
+    bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT'); E = arm.data.edit_bones
+    hV, aV, fV = mathutils.Vector(h0), mathutils.Vector(ax), mathutils.Vector(frente)
+    d1 = E.new(f'dedos1.{s}'); d1.head = hV + aV * L * .5; d1.tail = hV + aV * L * .75; d1.parent = E[f'hand.{s}']
+    d2 = E.new(f'dedos2.{s}'); d2.head = d1.tail; d2.tail = hV + aV * L; d2.parent = d1; d2.use_connect = True
+    po = E.new(f'polegar.{s}'); po.head = hV + aV * L * .22 + fV * .02; po.tail = hV + aV * L * .55 + fV * .045; po.parent = E[f'hand.{s}']
+    bpy.ops.object.mode_set(mode='OBJECT')
+    g1, g2, gp = [me.vertex_groups.new(name=n) for n in (f'dedos1.{s}', f'dedos2.{s}', f'polegar.{s}')]
+    gh = me.vertex_groups[f'hand.{s}']
+    polegar_sel = sel & (off_f > np.percentile(off_f[sel], 80)) & (t > L * .2) & (t < L * .62)
+    for vi in np.where(sel)[0]:
+        w = peso_mao[vi]; tt = t[vi] / L
+        if polegar_sel[vi]:
+            gp.add([int(vi)], w, 'REPLACE'); gh.add([int(vi)], 0.0, 'REPLACE'); continue
+        a1 = np.clip((tt - .45) / .12, 0, 1); a2 = np.clip((tt - .7) / .1, 0, 1)
+        gh.add([int(vi)], w * (1 - a1), 'REPLACE'); g1.add([int(vi)], w * a1 * (1 - a2), 'REPLACE'); g2.add([int(vi)], w * a1 * a2, 'REPLACE')
+    print('mão', s, 'comprimento', round(float(L), 3), 'vértices', int(sel.sum()), 'polegar', int(polegar_sel.sum()))
+bpy.ops.wm.save_as_mainfile(filepath=saida)
