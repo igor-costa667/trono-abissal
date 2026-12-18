@@ -1,0 +1,68 @@
+{
+ "titulo": "O Esqueleto Que Levanta",
+ "parte": 19,
+ "rotulo_parte": "Episódio",
+ "clima": "suspense",
+ "ritmo": "rapido",
+ "protagonista": "ren",
+ "arco": "ANDAR 7 · RUMO À FORJA",
+ "ficha": {"nivel": 7, "vida": 55, "mana": "0", "runas": 0, "ouro": 0, "extra": "🔥 tocha: apagando"},
+ "gancho_tela": "Esqueleto *levanta*. Gasta a última chama?",
+ "cauda": 1.5,
+ "escolha": {
+  "pergunta": "Queima ou foge?",
+  "a": "Queimar o esqueleto",
+  "a_sub": "Ele não volta, mas fica tudo escuro",
+  "b": "Fugir com a chama",
+  "b_sub": "Tem luz, mas o esqueleto vem atrás",
+  "a_curta": "Queimar o esqueleto",
+  "b_curta": "Fugir com a chama",
+  "pedido": "Salva pra votar amanhã"
+ },
+ "elenco": {
+  "ren": {"nome": "Ren", "voz": "ren", "modelo": "modelos/ren_vroid.vrm", "corpo": "magro", "altura": 1.65, "pele": "clara", "cabelo": "curto", "cabelo_cor": "preto", "olhos": "castanho", "roupa": "tunica", "roupa_cor": "oliva", "baixo": "calca", "baixo_cor": "marrom"},
+  "esqueleto": {"nome": "Esqueleto", "modelo": "modelos/esqueleto.glb"},
+  "filhote": {"nome": "Filhote", "tipo": "filhote", "tamanho": 0.32}
+ },
+ "cenas": [
+  {
+   "cenario": "masmorra", "luz": "noite",
+   "personagens": [
+    {"id": "ren", "x": 0.15, "olhando": "direita", "segura": "tocha"},
+    {"id": "filhote", "x": 0.4, "z": 0.15, "olhando": "direita"},
+    {"id": "esqueleto", "x": 0.82, "olhando": "esquerda", "segura": "espada"}
+   ],
+   "falas": [
+    {"quem": "narrador", "txt": "Olha só: a espada do esqueleto no Ren.",
+     "acao": [
+      {"id": "esqueleto", "tipo": "investida", "dist": 0.1, "em": -1.4},
+      {"id": "esqueleto", "tipo": "golpe", "arma": "espada", "alvo": "ren", "palavra": "espada"}
+     ]},
+    {"quem": "narrador", "txt": "Queima ele com a última chama? Ou foge com ela?",
+     "acao": {"id": "ren", "tipo": "aura", "cor": "vermelho", "palavra": "chama", "dur": 1.6}},
+    {"quem": "narrador", "txt": "Andar 7. Pegou no ombro. Vida: 45.",
+     "ficha": {"vida": 45},
+     "acao": {"id": "ren", "tipo": "ofegante", "palavra": "ombro", "dur": 1.4}},
+    {"quem": "ren", "txt": "Sai de perto dele!", "expressao": "bravo",
+     "acao": {"id": "ren", "tipo": "golpe", "arma": "tocha", "alvo": "esqueleto", "palavra": "Sai"}},
+    {"quem": "narrador", "txt": "A tocha partiu os ossos. O esqueleto caiu.",
+     "acao": {"id": "esqueleto", "tipo": "queda", "palavra": "caiu"}},
+    {"quem": "narrador", "txt": "E os ossos se juntaram de novo.",
+     "etiqueta": "Esqueleto · andar 7",
+     "acao": {"id": "esqueleto", "tipo": "aura", "cor": "roxo", "palavra": "juntaram", "dur": 2}},
+    {"quem": "narrador", "txt": "O filhote mordeu a canela dele.",
+     "acao": {"id": "filhote", "tipo": "golpe", "alvo": "esqueleto", "palavra": "mordeu"}},
+    {"quem": "ren", "txt": "Boa, garoto! Agora sai!", "expressao": "decidido",
+     "acao": {"id": "filhote", "tipo": "recua", "dist": 0.08, "palavra": "sai"}},
+    {"quem": "narrador", "txt": "A tocha tá no fim. Uma chama só.",
+     "ficha": {"extra": "🔥 tocha: 1 chama"},
+     "acao": {"id": "ren", "tipo": "impacto", "palavra": "chama"}},
+    {"quem": "narrador", "txt": "Olho de lobo tem um espelho atrás da retina. Por isso ele enxerga no escuro."},
+    {"quem": "narrador", "txt": "O que o Ren faz?", "le_escolha": "pergunta"},
+    {"quem": "narrador", "txt": "A: queima o esqueleto. Ele não levanta, mas fica tudo escuro.", "le_escolha": "a"},
+    {"quem": "narrador", "txt": "B: foge com a chama acesa. O esqueleto vem atrás.", "le_escolha": "b"},
+    {"quem": "narrador", "txt": "Comenta A ou B. E salva pra votar amanhã.", "le_escolha": "comenta"}
+   ]
+  }
+ ]
+}
