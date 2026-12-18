@@ -73,6 +73,7 @@ import { carregarClipe, prepararRen, poseDoClipe, misturarPoses, aplicarPose } f
 import { criarDoElenco, criarObjeto } from './elenco3d.js';
 import { criarCenario, animarCenario } from './cenarios3d.js';
 import { eCriatura, criarCriatura, animarCriatura } from './criatura3d.js';
+import { criarDoModelo } from './modelo3d.js';
 
 const W = 1080, H = 1920;
 const q = new URLSearchParams(location.search);
@@ -104,6 +105,10 @@ const PER = {};
 for (const id of usados) {
   const f = (HS.elenco || {})[id] || {};
   if (eCriatura(f)) { const per = await criarCriatura(id, f); cena.add(per.raiz); PER[id] = per; continue; }   // bicho/inimigo modelado (criatura3d.js)
+  if (f.modelo) {   // modelo próprio (VRoid / Blender): modelo3d.js. Se o arquivo não estiver aqui, cai no boneco antigo e avisa no log
+    try { const per = await criarDoModelo(id, f); cena.add(per.raiz); PER[id] = per; continue; }
+    catch (e) { console.log('AVISO modelo indisponivel', id, f.modelo, String(e).slice(0, 120)); }
+  }
   const per = criarDoElenco(id, f);
   cena.add(per.raiz); prepararRen(per);
   per.molas = criarMolas(per);
@@ -614,15 +619,16 @@ window.quadro = (t) => {
       animarCriatura(per, t, EVC[id], movendo); per.raiz.updateMatrixWorld(true); continue;
     }
     const { p, s } = poseEm(id, t);
-    aplicarPose(per, p, b);
+    if (per.modelo3d) per.aplicar(p, b); else aplicarPose(per, p, b);
     per.raiz.position.y = puloAltura(id, t);
     const L = lugarNaCena(id, ci);
     objetoNaMao(id, s.arma || (L && L.segura) || null);
     if (L && L.aura) FX.some(e => e.tipo === 'aura' && e.id === id && e.fixa) || FX.push({ tipo: 'aura', t: TL.cenas[ci].start, dur: TL.cenas[ci].end - TL.cenas[ci].start, id, cor: L.aura, fixa: true });
     let e = exprAgora(id, t, ci);
     const pis = ((t + id.length * 0.7) % 3.3) < 0.13 ? Math.sin(Math.PI * ((t + id.length * 0.7) % 3.3) / 0.13) : 0;
-    rosto(per, e, pis, 0, t);
-    if (falandoAgora(id, t)) { const v = ENV[Math.min(ENV.length - 1, Math.round(t * 30))] || 0; per.B.boca.scale.y = e.boca[1] * (0.5 + 2.6 * v); }
+    const vfala = falandoAgora(id, t) ? (ENV[Math.min(ENV.length - 1, Math.round(t * 30))] || 0) : 0;
+    if (per.modelo3d) per.rosto(e, pis, vfala * 2.6);
+    else { rosto(per, e, pis, 0, t); if (vfala || falandoAgora(id, t)) per.B.boca.scale.y = e.boca[1] * (0.5 + 2.6 * vfala); }
     per.raiz.updateMatrixWorld(true);
     if (t < ultimo) per.molas(-1);
     per.molas(t);

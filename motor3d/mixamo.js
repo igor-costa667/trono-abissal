@@ -94,13 +94,14 @@ export function poseDoClipe(per, s, desloc = [0, 0]) {
     local[r] = p ? mundo[p].clone().invert().multiply(w) : w;
   }
   const hips = new THREE.Vector3(s.hips.x * k + desloc[0], s.hips.y * k, s.hips.z * k + desloc[1]);
-  return { local, hips };
+  return { local, hips, mundo };
 }
 
 export function misturarPoses(a, b, u) {
   const local = {};
-  for (const [r] of MAPA) local[r] = a.local[r].clone().slerp(b.local[r], u);
-  return { local, hips: a.hips.clone().lerp(b.hips, u) };
+  const mundo = {};
+  for (const [r] of MAPA) { local[r] = a.local[r].clone().slerp(b.local[r], u); if (a.mundo && b.mundo) mundo[r] = a.mundo[r].clone().slerp(b.mundo[r], u); }
+  return { local, hips: a.hips.clone().lerp(b.hips, u), mundo };
 }
 
 export function aplicarPose(per, p, base) {

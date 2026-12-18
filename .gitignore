@@ -1,2 +1,5 @@
 motor3d/node_modules/
 motor3d/trabalho/
+
+# modelo do Ren (VRoid, do Igor): licença 'só o autor', não vai para o repositório público
+motor3d/modelos/ren_vroid.vrm
