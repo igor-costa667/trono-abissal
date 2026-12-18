@@ -23,6 +23,7 @@ modelo de voz: eleven_v4 (aceita direção de tom entre colchetes, ex.: [narrand
 como gerar as vozes: o narrador em texto corrido, um arquivo por cena (junte depois num voz_narrador); cada personagem num arquivo com todas as falas dele, uma por parágrafo; 1 take só. O episódio 1 gastou ~970 créditos.
 
 personagens:
+- MODELOS 3D (Igor, 17/12/2026): Ren = Ren do VRoid do Igor (motor3d/modelos/ren_vroid.vrm); esqueleto e filhote = gerados por referência e montados no Blender (motor3d/modelos/esqueleto.glb, filhote.glb); Vorgath = modelo do Tripo do Igor. Personagem novo precisa de modelo próprio (CLAUDE.md, passo 6-3D). As descrições abaixo valem só para o boneco antigo e para escrever a história.
 - ren: {"nome": "Ren", "corpo": "magro", "pele": "clara", "cabelo": "curto", "cabelo_cor": "preto", "olhos": "castanho", "roupa": "moletom", "roupa_cor": "preto", "baixo": "calca", "baixo_cor": "cinza", "acessorio": "fone"}
   (em Oregon, depois de comprar equipamento: roupa conforme a escolha do público; com arma abissal: olhos vermelhos e aura roxa)
   visual oficial (Igor, 22/11/2026), folhas de personagem em serie/referencias/:
