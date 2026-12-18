@@ -43,6 +43,8 @@ me.scale = (k, k, k); me.location = -V((mn2.x, (mn2.y + mx2.y) / 2, mn2.z)) * k
 bpy.ops.object.transform_apply(location=True, rotation=False, scale=True)
 if len(me.data.polygons) > faces:
     d = me.modifiers.new('d', 'DECIMATE'); d.ratio = faces / len(me.data.polygons); bpy.ops.object.modifier_apply(modifier='d')
+bpy.context.view_layer.objects.active = me; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+bpy.ops.mesh.remove_doubles(threshold=0.0004); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode='OBJECT')
 mn2, mx2 = caixa([me]); tam2 = mx2 - mn2
 # 3) juntas achadas no próprio corpo: patas (fatias baixas), ombro/quadril, coluna, cabeça (focinho = ponta da frente), cauda
 import numpy as np
@@ -124,11 +126,21 @@ for v in me.data.vertices:
         w['bone_16'] = w.get('bone_16', 0) + w.pop('Mandibula')
     elif v.co.x > boca.x and v.co.z < linha_boca(v.co.x) - .01 * H and v.co.z > .45 * H and v.co.x > cab_c.x:
         tot = sum(w.values()) or 1; w = {k: x * .2 / tot for k, x in w.items()}; w['Mandibula'] = w.get('Mandibula', 0) + .8
+    if not w or sum(w.values()) < 1e-6: w = {'bone_16': 1.0} if v.co.x > cab_c.x - .05 * (X1 - X0) else {}
     tot = sum(w.values()) or 1
     for nome_g in list(gi.values()):
         if nome_g in w: G[nome_g].add([v.index], w[nome_g] / tot, 'REPLACE')
         elif nome_g in ('bone_17', 'bone_18', 'Mandibula', 'bone_16'): G[nome_g].remove([v.index])
-sem = sum(1 for v in me.data.vertices if not v.groups); print('vertices sem osso', sem, 'de', len(me.data.vertices))
+# vértices que ficaram sem peso nenhum: copiam os pesos do vizinho mais perto que tem peso (no motor, sem peso = vai para a origem e rasga)
+import numpy as _n
+gi2 = {g.index: g.name for g in me.vertex_groups}
+tem = [v for v in me.data.vertices if sum(g.weight for g in v.groups) > 1e-4]; sem_l = [v for v in me.data.vertices if sum(g.weight for g in v.groups) <= 1e-4]
+if sem_l:
+    P_ = _n.array([v.co[:] for v in tem])
+    for v in sem_l:
+        j = int(_n.argmin(((P_ - _n.array(v.co[:])) ** 2).sum(1))); fonte = tem[j]
+        for g in fonte.groups: me.vertex_groups[gi2[g.group]].add([v.index], g.weight, 'REPLACE')
+sem = sum(1 for v in me.data.vertices if sum(g.weight for g in v.groups) <= 1e-4); print('vertices sem osso', sem, '(consertados', len(sem_l), ') de', len(me.data.vertices))
 # clarear a textura (o TRELLIS escurece) e material fosco
 import numpy as _np
 cl = float(opt.get('clarear', '1.0'))
@@ -142,6 +154,7 @@ for mat in me.data.materials:
             for inp in ('Metallic', 'Roughness'):
                 for l in list(nd.inputs[inp].links): mat.node_tree.links.remove(l)
             nd.inputs['Metallic'].default_value = 0; nd.inputs['Roughness'].default_value = .85
+    mat.use_backface_culling = False
 # 4) volta à escala do Vorgath no motor (o motor multiplica pelo 'tamanho'): ombro 1,22 = tamanho 1
 kk = 1.22 / ombro; arm.scale = (kk, kk, kk)
 bpy.ops.object.select_all(action='SELECT'); bpy.context.view_layer.objects.active = arm

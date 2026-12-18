@@ -208,6 +208,10 @@ async function criarLoboModelo(id, f) {
   if (!f.modelo) {
     const fill = new THREE.PointLight(0xc4ccdf, 2.2, 3.4 * S, 1.6); fill.position.set(0.3, 1.9, 1.6); raiz.add(fill);
     const recorte = new THREE.PointLight(0x9aa6c8, 2.4, 3.2 * S, 1.6); recorte.position.set(-0.2, 1.9, -1.4); raiz.add(recorte);
+  } else {   // filhote: as mesmas duas luzes, mas a ~1 m dele no mundo (a raiz é pequena, então divide a posição pela escala)
+    const k = S * 0.78;
+    const fill = new THREE.PointLight(0xe8e2d8, 2.0, 3.2, 1.4); fill.position.set(0.5 / k, 1.0 / k, 1.1 / k); raiz.add(fill);
+    const recorte = new THREE.PointLight(0xa8b2d0, 1.8, 3.0, 1.4); recorte.position.set(-0.4 / k, 0.9 / k, -1.0 / k); raiz.add(recorte);
   }
   const { chao, fumaca } = corrupcao(raiz, S, f);
   const pernas = [['0LeftLimb', false], ['0RightLimb', false], ['1LeftLimb', true], ['1RightLimb', true]]
