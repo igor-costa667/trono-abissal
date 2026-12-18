@@ -6,7 +6,7 @@
  "estado_do_ren": {
   "etica": 3,
   "usou_arma_abissal": false,
-  "local": "Mor'Drakath, andar 5: gastou a última runa no Vorgath e tirou o filhote de perto dele (ep. 17, A); o pelo do filhote voltou a ficar cinza; sem mana, sem runa, tocha apagando, vida 55 (ep. 18)",
+  "local": "Mor'Drakath, andar 7: desceu com o filhote rumo à forja (ep. 18, A); um esqueleto feriu o Ren no ombro (vida 45), caiu com a tocha e juntou os ossos de novo; resta 1 chama na tocha (ep. 19)",
   "inimigos": [
    "Kuroha e Kagegakure: Ren recusou a missão de matar o desertor; reputação local caiu e Kuroha o expulsou (ep. 5)"
   ],
@@ -36,7 +36,8 @@
    "Deixado com o Vorgath, o filhote chora no andar 5; o Vorgath rosna ao lado dele, não ataca e não sai de perto (ep. 16)",
    "Andar 6: o primeiro esqueleto do castelo (morto-vivo, lore) levou a tocha do Ren e nem sentiu (ep. 16)",
    "O Ren voltou ao andar 5: o pelo do filhote está ficando preto; quanto mais perto do Vorgath, mais trevas ele bebe. O Vorgath não protege: contamina. Mistério novo: o Vorgath também já foi filhote? (ep. 17)",
-   "O Ren gastou a última runa (força de viking) e bateu a tocha no Vorgath; o lobo mordeu de volta (vida 70 → 55). Longe do Vorgath, o pelo do filhote voltou a ficar cinza: as trevas dele vêm da proximidade do lobo (ep. 18)"
+   "O Ren gastou a última runa (força de viking) e bateu a tocha no Vorgath; o lobo mordeu de volta (vida 70 → 55). Longe do Vorgath, o pelo do filhote voltou a ficar cinza: as trevas dele vêm da proximidade do lobo (ep. 18)",
+   "Andar 7: os esqueletos do castelo juntam os ossos de novo depois de cair; o filhote morde e enfrenta (ep. 19)"
   ],
   "historico_etica": [
    {
@@ -140,6 +141,12 @@
     "escolha": "A",
     "etica": "sobe (3): gastou a última runa para salvar o filhote em vez de guardá-la para a forja (1 voto, @yago46001)",
     "arma_abissal": false
+   },
+   {
+    "ep": 18,
+    "escolha": "A",
+    "etica": "mantém (3): desceu rumo à forja com o filhote (1 voto, @lisandrathaina)",
+    "arma_abissal": false
    }
   ],
   "habilidades": [
@@ -152,9 +159,9 @@
    "mana": "0",
    "runas": 0,
    "ouro": 0,
-   "extra": "🔥 tocha: apagando",
+   "extra": "🔥 tocha: 1 chama",
    "definida_em": "2026-12-05 (plano da Forja, Igor)",
-   "vida": 55,
+   "vida": 45,
    "vida_definida_em": "2026-12-12 (Igor aprovou a proposta do Bruno: 10 HP por nível)"
   }
  },
@@ -181,7 +188,7 @@
    },
    "vencedora": "B",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 338,
     "alcance": 291,
     "tempo_medio_s": 5.5,
@@ -219,7 +226,7 @@
    },
    "vencedora": "B",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 272,
     "alcance": 245,
     "tempo_medio_s": 28.8,
@@ -263,7 +270,7 @@
    },
    "vencedora": "A",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 216,
     "alcance": 185,
     "tempo_medio_s": 11.1,
@@ -311,7 +318,7 @@
    },
    "vencedora": "A",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 180,
     "alcance": 160,
     "tempo_medio_s": 9.8,
@@ -358,7 +365,7 @@
    },
    "vencedora": "A",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 311,
     "alcance": 268,
     "tempo_medio_s": 9.5,
@@ -439,7 +446,7 @@
    },
    "refeito": "27/11 ~12h45: flashback na vila (ninja avança, Kuroha golpeia, ninja responde com fogo, aura protegendo o filho), sem ataques durante diálogo, sem teleporte",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 183,
     "alcance": 149,
     "tempo_medio_s": 8.9,
@@ -496,7 +503,7 @@
     "vida em jogo na escolha (Leif)"
    ],
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 201,
     "alcance": 176,
     "tempo_medio_s": 8.9,
@@ -553,7 +560,7 @@
    ],
    "legenda_1a_linha": "O pai mandou o Leif sozinho pro Abismo. E o Ren ficou treinando.",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 196,
     "alcance": 170,
     "tempo_medio_s": 9.9,
@@ -619,7 +626,7 @@
    ],
    "legenda_1a_linha": "Ren desceu sozinho pro Abismo com uma runa só. O Leif tinha três e não conseguiu subir.",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 233,
     "alcance": 210,
     "tempo_medio_s": 7.1,
@@ -679,7 +686,7 @@
    ],
    "legenda_1a_linha": "E se seu pai te mandasse pro Abismo? O Leif voltou vivo e disse tudo na cara do Bjorn.",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 207,
     "alcance": 176,
     "tempo_medio_s": 9.9,
@@ -742,7 +749,7 @@
    "legenda_1a_linha": "E se uma espada deixasse seus olhos vermelhos? O Ren foi atrás da forja amaldiçoada do Abismo.",
    "link": "https://www.instagram.com/reel/Dgh_ASqIPpu/",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 173,
     "alcance": 149,
     "tempo_medio_s": 10.8,
@@ -803,14 +810,14 @@
    "legenda_1a_linha": "E se seu amigo quisesse uma espada maldita? O Leif contou por que desceu ao Abismo da primeira vez.",
    "link": "https://www.instagram.com/reel/Dgi0YOOg3Wc/",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
-    "views": 161,
-    "alcance": 139,
+    "lido_em": "2026-12-18 11h35",
+    "views": 162,
+    "alcance": 140,
     "tempo_medio_s": 7.5,
-    "pulo_3s": 66.4,
+    "pulo_3s": 66.0,
     "compart": 0,
     "salvos": 0,
-    "curtidas": 4,
+    "curtidas": 5,
     "comentarios": 2
    }
   },
@@ -857,11 +864,11 @@
    "legenda_1a_linha": "E se o lobo já sentiu seu cheiro? Andar 5, Vorgath na frente, e o Ren com mana pra 1 bola de fogo só.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
-    "views": 161,
-    "alcance": 144,
+    "lido_em": "2026-12-18 11h35",
+    "views": 163,
+    "alcance": 145,
     "tempo_medio_s": 9.8,
-    "pulo_3s": 38.3,
+    "pulo_3s": 38.7,
     "compart": 0,
     "salvos": 0,
     "curtidas": 4,
@@ -921,7 +928,7 @@
    "legenda_1a_linha": "Ninguém te conta quem o Vorgath caça. Andar 5: um filhote de lobo sem trevas correu direto pro Ren.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 136,
     "alcance": 117,
     "tempo_medio_s": 9.3,
@@ -987,15 +994,15 @@
    "legenda_1a_linha": "E se seu fogo não parasse o lobo? Andar 5: o Ren gastou a última bola de fogo no Vorgath, e ele levantou.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
-    "views": 467,
-    "alcance": 422,
-    "tempo_medio_s": 9.4,
-    "pulo_3s": 36.8,
+    "lido_em": "2026-12-18 11h35",
+    "views": 471,
+    "alcance": 423,
+    "tempo_medio_s": 9.5,
+    "pulo_3s": 36.9,
     "compart": 2,
     "salvos": 0,
-    "curtidas": 8,
-    "comentarios": 2
+    "curtidas": 9,
+    "comentarios": 3
    },
    "votos": {
     "A": 0,
@@ -1053,8 +1060,8 @@
    "legenda_1a_linha": "E se seu fogo acabasse no andar 6? Mana zero, a tocha no fim, um esqueleto na frente e o filhote chorando lá atrás.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
-    "views": 1002,
+    "lido_em": "2026-12-18 11h35",
+    "views": 1005,
     "alcance": 921,
     "tempo_medio_s": 4.1,
     "pulo_3s": 71.9,
@@ -1119,7 +1126,7 @@
    "legenda_1a_linha": "E se o seu filhote virasse o monstro? Andar 5: o filhote que o Ren deixou está ficando preto perto do Vorgath.",
    "link": "https://www.instagram.com/tronoabissal/",
    "metricas": {
-    "lido_em": "2026-12-17 11h35",
+    "lido_em": "2026-12-18 11h35",
     "views": 533,
     "alcance": 471,
     "tempo_medio_s": 5.4,
@@ -1184,6 +1191,79 @@
     "fato curioso conferido no vídeo (~19 s) e na legenda (#curiosidades)"
    ],
    "legenda_1a_linha": "Olha só: a última runa do Ren no Vorgath. Andar 5, vida 55, mana zero e um filhote de lobo salvo.",
+   "link": "https://www.instagram.com/tronoabissal/",
+   "metricas": {
+    "views": 98,
+    "alcance": 97,
+    "tempo_medio_s": 9.8,
+    "pulo_3s": 53.4,
+    "compart": 0,
+    "salvos": 0,
+    "curtidas": 2,
+    "comentarios": 1,
+    "lido_em": "2026-12-18 11h35"
+   },
+   "votos": {
+    "A": 1,
+    "B": 0,
+    "detalhe": "'A' (@lisandrathaina, 17/12 16h10 BRT)",
+    "obs": "havendo voto, o público decide (regra do Igor)",
+    "total_pessoas": 1
+   },
+   "vencedora": "A"
+  },
+  {
+   "n": 19,
+   "titulo": "O Esqueleto Que Levanta",
+   "arco": "ANDAR 7 · RUMO À FORJA",
+   "formato": "curto",
+   "motor": "3d",
+   "horario": "12h",
+   "publicado_em": "2026-12-18",
+   "media_id": "18109871066547684",
+   "story_id": "17962669017321842",
+   "story_video": "episodios/ep19_story.mp4",
+   "video": "episodios/ep19.mp4",
+   "historia": "episodios/ep19_historia.json",
+   "duracao_video_s": 39.4,
+   "escolha": {
+    "pergunta": "Queima ou foge?",
+    "a": "Queimar o esqueleto",
+    "a_sub": "Ele não volta, mas fica tudo escuro",
+    "b": "Fugir com a chama",
+    "b_sub": "Tem luz, mas o esqueleto vem atrás"
+   },
+   "gancho_tela": "Esqueleto *levanta*. Gasta a última chama?",
+   "gancho": "Olha só: a espada do esqueleto no Ren.",
+   "formula": "#18 Abre na ação",
+   "nota_gancho": 83.2,
+   "ganchos_testados": {
+    "#18 (andar 7)": "Olha só: o esqueleto do andar 7 levantou de novo. (80,2)",
+    "#27 E se...?": "E se o seu inimigo levantasse toda vez? (55,8)",
+    "#3 Ninguém te conta": "Ninguém te conta que esqueleto levanta. (52,2)",
+    "#21 Começa no meio da frase": "...e o esqueleto juntou os ossos de novo. (30,0)"
+   },
+   "luta": "esqueleto x Ren e filhote, 4 golpes (esqueleto acerta o Ren, Ren revida com a tocha, esqueleto cai e levanta, filhote morde)",
+   "fato": "O olho do lobo tem uma camada que reflete a luz atrás da retina (tapetum lucidum): enxerga no escuro e o olho brilha.",
+   "fonte": "https://nywolf.org/2018/08/why-do-wolves-eyes-glow-in-the-dark/ (Wolf Conservation Center)",
+   "pedido": "salvar",
+   "pedido_legenda": "manda pra aquele amigo",
+   "legenda_1a_linha": "Olha só: a espada do esqueleto no Ren. Andar 7, vida 45, uma chama na tocha e um filhote de lobo do lado.",
+   "mudancas_testadas": [
+    "luta curta desde o 1º segundo (regra do Igor, 17/12), dilema nascido da luta",
+    "esqueleto e filhote com modelo próprio no motor (Ren do VRoid ausente: boneco antigo)"
+   ],
+   "modelos": {
+    "ren": "boneco antigo (modelos/ren_vroid.vrm não está no repositório)",
+    "esqueleto": "modelos/esqueleto.glb",
+    "filhote": "modelos/filhote.glb"
+   },
+   "creditos_elevenlabs": 318,
+   "vozes": {
+    "narrador": "acdKA5HckGxoxxvy40dA",
+    "ren": "gzQG1wjdcAjdmmsny6Y8"
+   },
+   "acabamento": "sem anúncio e sem cartão Seguir (formato curto, Igor 05/12)",
    "link": "https://www.instagram.com/tronoabissal/"
   }
  ],
@@ -1272,6 +1352,11 @@
     "data": "2026-12-17",
     "seguidores": 20,
     "obs": "rodada das 12h; meta de 100 mil venceu em 11/12"
+   },
+   {
+    "data": "2026-12-18",
+    "seguidores": 20,
+    "obs": "rodada das 12h"
    }
   ]
  },
@@ -2548,7 +2633,8 @@
  "votos_respondidos": [
   "18102590546416924",
   "18129235823290495",
-  "18004249215045401"
+  "18004249215045401",
+  "17903500440397618"
  ],
  "votos_respondidos_obs": "IDs dos comentários de voto já respondidos pela rotina (desde 12/12/2026). Ep. 15 (B de @yago46001 e @lisandrathaina) ficou sem resposta de propósito: votação antiga."
 }
